@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TPTools: ba phương án giao diện mới</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ba bản dựng thử giao diện mới cho TPTools, chưa phải website chính thức.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--brand:#800020;--brand-d:#5c0017;--soft:#f7e6ea;--ink:#111827;--mute:#6b7280;--line:#e5e7eb;--bg:#f9fafb;--sur:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{background:var(--brand);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:68px}
+.top img{height:36px;width:auto;display:block}
+.top span{margin-left:auto;font-size:13px;font-weight:500;color:#f1cdd5}
+.intro{padding:56px 0 36px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);margin:0 0 12px}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 16px;max-width:17em;text-wrap:balance}
+.intro p{margin:0;max-width:62ch;color:var(--mute);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 0 64px}
+.card{display:flex;flex-direction:column;background:var(--sur);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);border-color:#d9c2c8;box-shadow:0 14px 34px -18px rgba(92,0,23,.45)}
+.card:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.shot{aspect-ratio:16/10;background:var(--soft);border-bottom:1px solid var(--line);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.num{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:.04em;text-transform:uppercase}
+h2{font-size:20px;line-height:1.3;font-weight:700;margin:0}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.go{margin-top:auto;padding-top:12px;font-weight:600;color:var(--brand);display:inline-flex;align-items:center;gap:.4em}
+.go svg{transition:transform .18s ease}
+.card:hover .go svg{transform:translateX(3px)}
+.note{border-top:1px solid var(--line);padding:24px 0 48px;color:var(--mute);font-size:14px}
+.note p{margin:0;max-width:78ch}
+@media (max-width:900px){.grid{grid-template-columns:1fr;gap:18px}.intro{padding:36px 0 26px}.top span{display:none}}
+@media (prefers-reduced-motion:reduce){.card,.go svg{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="img/logo-white.png" alt="TP Tools"><span>Bản dựng thử, chưa phải website chính thức</span></div></header>
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Đề xuất giao diện mới</p>
+    <h1>Ba phương án giao diện cho tptoolsvn.com</h1>
+    <p>Cả ba dùng chung màu đỏ đô, logo, tên sản phẩm, giá và thông tin liên hệ của website hiện tại. Mỗi phương án có trang chủ, trang danh mục có bộ lọc và trang chi tiết sản phẩm, xem được trên máy tính và điện thoại.</p>
+  </section>
+  <section class="grid" aria-label="Các phương án">
+    <a class="card" href="phuong-an-1.html">
+      <div class="shot"><img src="img/thumb-1.webp" alt="Ảnh chụp trang chủ phương án 1" width="800" height="500" loading="lazy"></div>
+      <div class="body"><span class="num">Phương án 1</span><h2>Sống động</h2><p>Header và hero màu đỏ đô, ảnh sản phẩm lớn, phần công đoạn gia công chạy theo thao tác cuộn.</p>
+        <span class="go">Xem phương án 1 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+    <a class="card" href="phuong-an-2.html">
+      <div class="shot"><img src="img/thumb-2.webp" alt="Ảnh chụp trang chủ phương án 2" width="800" height="500" loading="lazy"></div>
+      <div class="body"><span class="num">Phương án 2</span><h2>Ảnh toàn màn, tìm kiếm trước</h2><p>Hero là ảnh toàn màn hình với ô tìm mã hàng ở giữa, danh mục xếp dạng ô lớn nhỏ.</p>
+        <span class="go">Xem phương án 2 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+    <a class="card" href="phuong-an-3.html">
+      <div class="shot"><img src="img/thumb-3.webp" alt="Ảnh chụp trang chủ phương án 3" width="800" height="500" loading="lazy"></div>
+      <div class="body"><span class="num">Phương án 3</span><h2>Header trắng, báo giá ở hero</h2><p>Header trắng, nền sáng, form xin báo giá nằm ngay trên hero, danh mục dạng hàng gọn.</p>
+        <span class="go">Xem phương án 3 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+  </section>
+  <footer class="note"><p>Đây là bản dựng thử để xem bố cục và thao tác. Giỏ hàng, tìm kiếm và form báo giá chạy trên dữ liệu mẫu lấy từ website hiện tại, chưa gửi đơn hay yêu cầu nào đi.</p></footer>
+</main>
+</body>
+</html>

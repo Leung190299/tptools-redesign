@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>TPTools phương án 2</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Bản dựng thử giao diện mới cho TPTools, chưa phải website chính thức.">
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: graphite header and quote-first hero, then a dense part-number catalogue on a cool steel ground.
+   One signature detail: the caliper tick scale. Red and green are taken from the TP Tools logo. */
+:root{
+  --bg:#f2f3f5; --surface:#ffffff; --surface-2:#e9ecef; --ink:#14181d; --ink-2:#47505a; --ink-3:#66717d;
+  --line:#d8dce1; --line-2:#b8bfc7;
+  --brand:#cf1820; --brand-hover:#ad1218; --on-brand:#ffffff; --brand-soft:#fcebec;
+  --go:#0a8748; --go-soft:#e3f4ea; --zalo:#0068ff; --on-zalo:#ffffff; --price:#c2131a; --focus:#1a73e8;
+  --head:#161a1f; --head-2:#242a32; --head-line:#353c46; --head-ink:#f0f2f5; --head-mute:#a6afba; --tick:#5d6772; --head-accent:#ff5a60;
+  --well:#ffffff; --well-ink:#14181d; --scrim:rgba(12,14,17,.55);
+  --shadow:0 1px 2px rgba(20,24,29,.06),0 10px 28px rgba(20,24,29,.10);
+  --f-display:'Barlow Semi Condensed','Arial Narrow',system-ui,sans-serif;
+  --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --wrap:1240px; --r:6px; --bar-h:60px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1215; --surface:#181c21; --surface-2:#21262d; --ink:#e9edf1; --ink-2:#b6bfc9; --ink-3:#8e99a5;
+    --line:#2b323a; --line-2:#434c57;
+    --brand:#e0343b; --brand-hover:#ea4a50; --on-brand:#ffffff; --brand-soft:#33161a;
+    --go:#3ac07d; --go-soft:#12301f; --zalo:#3d8bff; --on-zalo:#06101f; --price:#ff6d72; --focus:#7db4ff;
+    --head:#0a0c0f; --head-2:#181c21; --head-line:#2b323a; --head-ink:#f0f2f5; --head-mute:#98a2ad; --tick:#4c5560;
+    --well:#f4f5f6; --well-ink:#14181d; --scrim:rgba(0,0,0,.65);
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1215; --surface:#181c21; --surface-2:#21262d; --ink:#e9edf1; --ink-2:#b6bfc9; --ink-3:#8e99a5;
+  --line:#2b323a; --line-2:#434c57;
+  --brand:#e0343b; --brand-hover:#ea4a50; --on-brand:#ffffff; --brand-soft:#33161a;
+  --go:#3ac07d; --go-soft:#12301f; --zalo:#3d8bff; --on-zalo:#06101f; --price:#ff6d72; --focus:#7db4ff;
+  --head:#0a0c0f; --head-2:#181c21; --head-line:#2b323a; --head-ink:#f0f2f5; --head-mute:#98a2ad; --tick:#4c5560;
+  --well:#f4f5f6; --well-ink:#14181d; --scrim:rgba(0,0,0,.65);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--head)}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+img{display:block;height:auto}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:3px}
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.ico{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:4px;font-weight:600;font-size:15px;white-space:nowrap;transition:background-color .15s,border-color .15s}
+.btn-primary{background:var(--brand);color:var(--on-brand)}
+.btn-primary:hover{background:var(--brand-hover)}
+.btn-line{border:1px solid var(--line-2);background:var(--surface);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink-2)}
+.btn-zalo{background:var(--zalo);color:var(--on-zalo)}
+.btn-ghost{border:1px solid var(--head-line);color:var(--head-ink)}
+.btn-ghost:hover{border-color:var(--head-mute)}
+.btn-block{width:100%}
+
+/* prototype strip */
+.proto{background:var(--surface-2);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--ink-2)}
+.proto .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding-block:7px}
+.proto b{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.proto nav{display:flex;gap:4px;margin-left:auto}
+.proto nav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:3px;font-weight:500}
+.proto nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+
+/* header */
+.util{background:var(--head);color:var(--head-mute);font-size:12.5px;border-bottom:1px solid var(--head-line)}
+.util .wrap{display:flex;justify-content:space-between;gap:24px;padding-block:7px}
+.util ul{display:flex;gap:22px}
+.util strong{color:var(--head-ink);font-weight:500}
+.head{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--head);color:var(--head-ink)}
+.head-main{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:20px;padding-block:12px}
+.logo img{height:46px;width:auto}
+.cat-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:4px;background:var(--head-2);border:1px solid var(--head-line);font-weight:600;font-size:14.5px;color:var(--head-ink)}
+.cat-btn[aria-expanded="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.search{position:relative}
+.search form{display:flex;background:var(--surface);border-radius:4px;overflow:hidden;border:2px solid transparent}
+.search form:focus-within{border-color:var(--brand)}
+.search input{flex:1;min-width:0;height:44px;border:0;background:transparent;padding:0 14px;font-size:15px;color:var(--ink);outline:0}
+.search input::placeholder{color:var(--ink-3)}
+.search button{width:52px;display:grid;place-items:center;background:var(--brand);color:var(--on-brand)}
+.suggest{position:absolute;inset:calc(100% + 6px) 0 auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;z-index:5}
+.suggest a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line)}
+.suggest a:hover,.suggest a:focus-visible{background:var(--surface-2)}
+.suggest img{width:44px;height:44px;object-fit:contain;background:var(--well);border-radius:3px}
+.suggest .sg-n{font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.suggest .sg-s{font-size:11.5px;color:var(--ink-3)}
+.suggest .sg-p{font-weight:600;font-size:13.5px;color:var(--price);white-space:nowrap}
+.suggest .sg-all{display:block;padding:11px 12px;font-weight:600;font-size:13.5px;border:0;text-align:left;width:100%}
+.suggest .sg-none{padding:14px 12px;font-size:13.5px;color:var(--ink-2)}
+.head-actions{display:flex;align-items:center;gap:8px}
+.head-link{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border-radius:4px;text-align:left;line-height:1.25}
+.head-link:hover{background:var(--head-2)}
+.head-link small{display:block;font-size:11.5px;color:var(--head-mute)}
+.head-link span{font-weight:600;font-size:14px}
+.badge{min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--brand);color:var(--on-brand);font:500 11.5px/20px var(--f-mono);text-align:center}
+.icon-btn{position:relative;display:none;width:44px;height:44px;place-items:center;border-radius:4px}
+.icon-btn .badge{position:absolute;top:2px;right:0}
+.catbar{background:var(--head-2);border-top:1px solid var(--head-line)}
+.catbar ul{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.catbar a{display:block;padding:10px 14px;font-size:13.5px;font-weight:500;color:var(--head-mute);white-space:nowrap;border-bottom:2px solid transparent}
+.catbar li:first-child a{padding-left:0}
+.catbar a:hover,.catbar a.on{color:var(--head-ink);border-bottom-color:var(--brand)}
+
+/* mega menu */
+.mega{position:absolute;inset:100% 0 auto;z-index:45}
+.mega-in{display:grid;grid-template-columns:290px minmax(0,1fr);background:var(--surface);color:var(--ink);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);box-shadow:var(--shadow);max-height:min(72vh,620px);overflow:hidden}
+.mega-tops{background:var(--surface-2);overflow-y:auto;padding:8px}
+.mega-tops button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:4px;text-align:left;font-weight:600;font-size:14.5px}
+.mega-tops button .mono{font-size:12px;font-weight:400;color:var(--ink-3)}
+.mega-tops button.on{background:var(--surface);box-shadow:inset 3px 0 0 var(--brand)}
+.mega-pane{overflow-y:auto;padding:20px 24px 24px}
+.mega-pane h3{font:600 20px/1.2 var(--f-display);margin-bottom:14px}
+.mega-cols{columns:3;column-gap:28px}
+.mega-g{break-inside:avoid;margin-bottom:18px}
+.mega-g>a{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.mega-g>a .mono{font-weight:400;font-size:12px;color:var(--ink-3)}
+.mega-g li a{display:block;padding:4px 0;font-size:13.5px;color:var(--ink-2)}
+.mega-g a:hover{color:var(--brand)}
+
+/* hero */
+.hero{background:var(--head);color:var(--head-ink)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:44px 40px}
+.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--head-mute)}
+.hero h1{font:700 clamp(32px,4.4vw,54px)/1.06 var(--f-display);letter-spacing:-.005em;margin:14px 0 16px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--head-accent)}
+.hero-lead{font-size:16.5px;color:var(--head-mute);max-width:54ch}
+.hero-lead b{color:var(--head-ink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.quote{background:var(--surface);color:var(--ink);border-radius:var(--r);padding:22px;display:grid;gap:12px}
+.quote h2{font:600 22px/1.2 var(--f-display)}
+.quote p{font-size:13.5px;color:var(--ink-2)}
+.field label{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line-2);background:var(--surface);border-radius:4px;padding:10px 12px;font-size:15px}
+.field textarea{font-family:var(--f-mono);font-size:13.5px;line-height:1.6;min-height:108px;resize:vertical}
+.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--focus);outline-offset:0;border-color:transparent}
+.form-note{font-size:13px;padding:10px 12px;border-radius:4px;background:var(--go-soft);color:var(--ink)}
+.form-note.err{background:var(--brand-soft)}
+.scale{height:30px;position:relative;overflow:hidden;background:
+  linear-gradient(to right,var(--tick) 1px,transparent 1px) 0 100%/80px 16px repeat-x,
+  linear-gradient(to right,var(--tick) 1px,transparent 1px) 0 100%/40px 11px repeat-x,
+  linear-gradient(to right,var(--tick) 1px,transparent 1px) 0 100%/8px 6px repeat-x}
+.scale ol{display:flex;position:absolute;inset:0 auto auto 0}
+.scale li{width:80px;flex:none;padding-left:4px;font:400 10px/1 var(--f-mono);color:var(--tick)}
+
+/* commitments */
+.commit{background:var(--surface);border-bottom:1px solid var(--line)}
+.commit ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.commit li{display:flex;gap:12px;align-items:center;padding:16px 16px 16px 0}
+.commit li+li{padding-left:16px;border-left:1px solid var(--line)}
+.commit .ico{width:24px;height:24px;color:var(--go)}
+.commit b{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.commit span{font-size:12.5px;color:var(--ink-3);line-height:1.35;display:block}
+
+/* sections */
+.sec{padding-block:36px}
+.sec+.sec{padding-top:8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:16px}
+.sec-head h2{font:700 28px/1.15 var(--f-display);text-wrap:balance}
+.sec-head a{font-size:14px;font-weight:600;color:var(--brand);white-space:nowrap}
+.sec-head a:hover{text-decoration:underline}
+
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.cat-img{background:var(--well);aspect-ratio:2/1;display:block}
+.cat-img img{width:100%;height:100%;object-fit:contain}
+.cat-body{padding:14px 16px 16px;border-top:1px solid var(--line);flex:1}
+.cat-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cat-title a{font:600 18px/1.25 var(--f-display)}
+.cat-title a:hover,.cat-body li a:hover{color:var(--brand)}
+.cat-title .mono{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.cat-body ul{margin-top:8px;display:grid;gap:2px}
+.cat-body li a{font-size:13.5px;color:var(--ink-2);display:block;padding:2px 0}
+
+.brands{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.brands a{background:var(--surface);padding:16px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:60px}
+.brands a:hover{background:var(--surface-2)}
+.brands b{font:600 19px/1.2 var(--f-display);letter-spacing:.01em}
+.brands .mono{font-size:12px;color:var(--ink-3)}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px}
+.tab{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line-2);background:var(--surface);font-size:14px;font-weight:500;color:var(--ink-2)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* product card */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:12px}
+.grid-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card:hover{border-color:var(--line-2)}
+.card-media{position:relative;display:block;background:var(--well);aspect-ratio:1/1}
+.card-media img{width:100%;height:100%;object-fit:contain;padding:10px}
+.off{position:absolute;top:8px;left:8px;background:var(--brand);color:var(--on-brand);font:500 12px/1 var(--f-mono);padding:5px 7px;border-radius:3px}
+.card-body{padding:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:5px;flex:1}
+.card-brand{font:500 11px/1.2 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.card-name{font-size:14px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.card-name:hover{color:var(--brand)}
+.card-sku{font-size:11.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.card-foot>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.price{font-weight:700;font-size:16.5px;color:var(--price);font-variant-numeric:tabular-nums;line-height:1.2}
+.price.ask{font-size:14px;color:var(--ink)}
+.was{display:block;font-weight:400;font-size:12px;color:var(--ink-3);text-decoration:line-through;font-variant-numeric:tabular-nums}
+.stock{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--go);font-weight:500}
+.stock::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--go)}
+.add{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:4px;border:1px solid var(--line-2);color:var(--ink)}
+.add:hover{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+
+/* applications */
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.app{position:relative;border-radius:var(--r);overflow:hidden;background:var(--head);color:var(--head-ink);display:flex;flex-direction:column}
+.app img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.app div{padding:14px 16px 18px}
+.app h3{font:600 19px/1.2 var(--f-display)}
+.app p{font-size:13.5px;color:var(--head-mute);margin-top:6px}
+.app:hover h3{text-decoration:underline}
+
+/* B2B band */
+.b2b{background:var(--surface);border-block:1px solid var(--line)}
+.b2b-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;padding-block:36px;align-items:start}
+.b2b h2{font:700 28px/1.15 var(--f-display);text-wrap:balance}
+.b2b p{color:var(--ink-2);margin-top:10px;max-width:46ch}
+.b2b .hero-cta{margin-top:18px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{counter-increment:s;padding:4px 20px 4px 20px;border-left:1px solid var(--line-2)}
+.steps li::before{content:"0" counter(s);font:500 13px/1 var(--f-mono);color:var(--brand)}
+.steps b{display:block;font:600 18px/1.25 var(--f-display);margin:8px 0 4px}
+.steps span{font-size:13.5px;color:var(--ink-2)}
+
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;border-top:1px solid var(--line)}
+.posts a{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500}
+.posts a:hover{color:var(--brand)}
+.posts time{font-size:12px;color:var(--ink-3);white-space:nowrap;padding-top:3px}
+
+/* footer */
+.foot{background:var(--head);color:var(--head-mute);margin-top:36px;font-size:14px}
+.foot-in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:32px;padding-block:40px 28px}
+.foot img{height:54px;width:auto;margin-bottom:14px}
+.foot h4{font:600 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--head-ink);margin-bottom:14px}
+.foot li{margin-bottom:8px}
+.foot a:hover{color:var(--head-ink);text-decoration:underline}
+.foot dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px}
+.foot dt{color:var(--head-ink);font-weight:500}
+.foot .tel{font:500 22px/1.2 var(--f-mono);color:var(--head-ink);display:block;margin-bottom:10px;user-select:all}
+.foot-end{border-top:1px solid var(--head-line);padding-block:14px;font-size:12.5px}
+
+/* catalogue */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--ink-3);padding-block:16px 10px}
+.crumbs a:hover{color:var(--brand)}
+.crumbs li+li::before{content:"/";margin-right:6px;color:var(--line-2)}
+.crumbs li:last-child{color:var(--ink)}
+.cat-head{display:grid;gap:8px;padding-bottom:16px}
+.cat-head h1{font:700 clamp(28px,3.4vw,40px)/1.1 var(--f-display)}
+.cat-head p{color:var(--ink-2);max-width:86ch;font-size:14.5px}
+.demo-note{font-size:12.5px;color:var(--ink-2);background:var(--surface-2);border-radius:4px;padding:8px 12px;margin-bottom:14px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:14px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border-radius:4px;border:1px solid var(--line-2);background:var(--surface);font-size:14px;font-weight:500}
+.chip .mono{font-size:11.5px;color:var(--ink-3)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed="true"] .mono{color:inherit;opacity:.7}
+.shop{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.filters{background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.filters .filters-head{display:none}
+.fgroup{padding:14px 16px;border-bottom:1px solid var(--line)}
+.fgroup:last-of-type{border-bottom:0}
+.fgroup h3{font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;color:var(--ink)}
+.fgroup small{display:block;font-size:11.5px;color:var(--ink-3);margin:-2px 0 8px}
+.opt{display:flex;align-items:center;gap:10px;min-height:34px;font-size:14px;cursor:pointer}
+.opt input{width:17px;height:17px;accent-color:var(--brand);flex:none;margin:0}
+.opt .mono{margin-left:auto;font-size:12px;color:var(--ink-3)}
+.opt.zero{color:var(--ink-3)}
+.filters-foot{display:none}
+.toolbar{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.toolbar .count{font-size:14px;color:var(--ink-2);margin-right:auto}
+.toolbar .count b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.toolbar select{height:40px;border:1px solid var(--line-2);border-radius:4px;background:var(--surface);padding:0 10px;font-size:14px}
+.seg{display:flex;border:1px solid var(--line-2);border-radius:4px;overflow:hidden}
+.seg button{display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;font-size:13.5px;font-weight:500;background:var(--surface);color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.filter-btn{display:none}
+.active{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.active button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px;border-radius:16px;background:var(--surface-2);font-size:13px}
+.active .clear{background:none;color:var(--brand);font-weight:600}
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+.tbl th{font:500 11.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:12px;border-bottom:1px solid var(--line-2);white-space:nowrap}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl .num,.tbl td.mono{white-space:nowrap}
+.tbl .num{text-align:right}
+.tbl img{width:40px;height:40px;object-fit:contain;background:var(--well);border-radius:3px}
+.tbl a:hover{color:var(--brand)}
+.tbl .price{font-size:14.5px}
+.more{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:20px;font-size:13px;color:var(--ink-3)}
+.empty{background:var(--surface);border:1px dashed var(--line-2);border-radius:var(--r);padding:36px 20px;text-align:center;color:var(--ink-2)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* product page */
+.pd{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:36px;align-items:start}
+.gal-main{background:var(--well);border:1px solid var(--line);border-radius:var(--r);aspect-ratio:1/1}
+.gal-main img{width:100%;height:100%;object-fit:contain;padding:24px}
+.gal-thumbs{display:flex;gap:8px;margin-top:8px}
+.gal-thumbs button{width:72px;height:72px;background:var(--well);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.gal-thumbs button[aria-pressed="true"]{border:2px solid var(--brand)}
+.gal-thumbs img{width:100%;height:100%;object-fit:contain;padding:4px}
+.pd-brand{font:500 12px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.pd h1{font:700 clamp(24px,2.8vw,34px)/1.15 var(--f-display);margin:8px 0 12px;text-wrap:balance}
+.pd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;font-size:13.5px;color:var(--ink-2);padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pd-meta b{color:var(--ink);font-weight:500}
+.copy{font-size:12.5px;color:var(--brand);font-weight:600;margin-left:4px;min-height:40px;padding:0 6px}
+.keyspec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:16px 0}
+.keyspec div{background:var(--surface);padding:10px 12px}
+.keyspec dt{font-size:11.5px;color:var(--ink-3)}
+.keyspec dd{font:500 15px/1.3 var(--f-mono);margin-top:2px}
+.buy{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px}
+.buy .price{font-size:30px;font-family:var(--f-display)}
+.buy .was{display:inline;font-size:14px;margin-left:8px}
+.buy-note{font-size:12.5px;color:var(--ink-3)}
+.buy-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.qty{display:flex;border:1px solid var(--line-2);border-radius:4px;overflow:hidden;background:var(--surface)}
+.qty button{width:40px;height:44px;display:grid;place-items:center}
+.qty button:hover{background:var(--surface-2)}
+.qty input{width:48px;height:44px;border:0;border-inline:1px solid var(--line);background:transparent;text-align:center;font-family:var(--f-mono);-moz-appearance:textfield}
+.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{appearance:none}
+.buy-alt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.buy-tel{font-size:13.5px;color:var(--ink-2)}
+.buy-tel b{font-family:var(--f-mono);font-weight:500;color:var(--ink);user-select:all}
+.assure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin-top:16px;font-size:13.5px}
+.assure li{display:flex;gap:8px;align-items:flex-start}
+.assure .ico{width:18px;height:18px;color:var(--go);margin-top:2px}
+.pd-nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h,112px));z-index:20;background:var(--bg);display:flex;gap:4px;border-bottom:1px solid var(--line-2);margin:36px 0 20px;overflow-x:auto;scrollbar-width:none}
+.pd-nav a{padding:12px 14px;font-weight:600;font-size:14.5px;color:var(--ink-2);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.pd-nav a:hover{color:var(--ink);border-bottom-color:var(--brand)}
+.pd-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+.pd-sec h2{font:700 24px/1.2 var(--f-display);margin-bottom:12px;scroll-margin-top:calc(var(--head-h,112px) + 64px)}
+.pd-sec+.pd-sec{margin-top:28px}
+.pd-sec p{color:var(--ink-2);max-width:68ch}
+.pd-sec p+p{margin-top:10px}
+.pd-sec ul.dots{display:grid;gap:6px;color:var(--ink-2)}
+.pd-sec ul.dots li{padding-left:16px;position:relative}
+.pd-sec ul.dots li::before{content:"";position:absolute;left:0;top:.65em;width:6px;height:2px;background:var(--brand)}
+.spec{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14px}
+.spec th,.spec td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.spec tr:last-child th,.spec tr:last-child td{border-bottom:0}
+.spec th{width:42%;font-weight:400;color:var(--ink-2);background:var(--surface-2)}
+.spec td{font-family:var(--f-mono);font-size:13.5px}
+.spec-note{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:70}
+.drawer{position:fixed;z-index:80;background:var(--surface);color:var(--ink);display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer-right{inset:0 0 0 auto;width:min(440px,100%);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer-left{inset:0 auto 0 0;width:min(380px,92%);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
+.drawer-head h2{font:700 22px/1.2 var(--f-display)}
+.x{width:44px;height:44px;display:grid;place-items:center;border-radius:4px}
+.x:hover{background:var(--surface-2)}
+.drawer-body{flex:1;overflow-y:auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.drawer-foot{border-top:1px solid var(--line);padding:14px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:grid;gap:10px}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:start}
+.line img{width:56px;height:56px;object-fit:contain;background:var(--well);border-radius:4px}
+.line-n{font-size:13.5px;font-weight:500;line-height:1.35}
+.line-s{font-size:11.5px;color:var(--ink-3)}
+.line .qty{margin-top:8px;width:max-content}
+.line .qty button{width:36px;height:36px}
+.line .qty input{width:42px;height:36px}
+.line>div:last-child{display:grid;justify-items:end;gap:2px}
+.line .price{font-size:14.5px;text-align:right}
+.rm{font-size:12px;color:var(--ink-3);text-decoration:underline;margin-top:6px;min-height:24px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:600}
+.sum .price{font-size:20px}
+.m-acc summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;font-weight:600;cursor:pointer;list-style:none;border-bottom:1px solid var(--line)}
+.m-acc summary::-webkit-details-marker{display:none}
+.m-acc summary .mono{font-size:12px;font-weight:400;color:var(--ink-3)}
+.m-acc ul{padding:6px 0 10px 12px}
+.m-acc li a{display:flex;justify-content:space-between;min-height:42px;align-items:center;font-size:14.5px;color:var(--ink-2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:4px;font-size:14px;font-weight:500;max-width:calc(100% - 32px);box-shadow:var(--shadow)}
+
+/* mobile bottom bar */
+.mbar{display:none}
+
+@media (max-width:1100px){
+  .grid-5{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid-5 .card:nth-child(n+9),.rel .card:nth-child(5){display:none}
+  .mega-cols{columns:2}
+  .util ul:first-child li:nth-child(n+3){display:none}
+  .foot-in{grid-template-columns:1fr 1fr}
+  .commit ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .commit li:nth-child(4){padding-left:0;border-left:0}
+  .commit li:nth-child(n+4){border-top:1px solid var(--line)}
+  .commit li:last-child{grid-column:span 2}
+}
+@media (max-width:860px){
+  body{font-size:15px;padding-bottom:calc(var(--bar-h) + env(safe-area-inset-bottom,0px))}
+  .util,.catbar,.cat-btn,.head-link{display:none}
+  .icon-btn{display:grid}
+  .head-main{grid-template-columns:auto minmax(0,1fr) auto;gap:8px 4px;padding-block:8px 10px}
+  .logo{justify-self:start;padding-left:4px}
+  .logo img{height:38px}
+  .search{grid-column:1/-1;grid-row:2}
+  .mega{display:none}
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:28px 28px}
+  .hero-lead{font-size:15.5px}
+  .hero-cta .btn{flex:1 1 100%}
+  .commit ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .commit li,.commit li+li{padding:12px 10px 12px 0;border-left:0;border-top:1px solid var(--line)}
+  .commit li:nth-child(-n+2){border-top:0}
+  .commit li:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}
+  .commit li:last-child{grid-column:1/-1}
+  .sec{padding-block:28px}
+  .sec-head h2,.b2b h2{font-size:24px}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .cat-body{padding:10px 12px 12px}
+  .cat-body ul{display:none}
+  .cat-title{flex-direction:column;gap:2px}
+  .cat-title a{font-size:16px}
+  .brands{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .brands a{padding:14px 12px}
+  .grid,.grid-5{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card-body{padding:10px}
+  .card-media img{padding:6px}
+  .price{font-size:15.5px}
+  .apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .app div{padding:10px 12px 14px}
+  .app h3{font-size:16.5px}
+  .app p{display:none}
+  .b2b-in{grid-template-columns:minmax(0,1fr);gap:24px;padding-block:28px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:16px}
+  .posts{grid-template-columns:minmax(0,1fr)}
+  .foot-in{grid-template-columns:minmax(0,1fr);gap:26px;padding-block:32px 20px}
+  .shop{grid-template-columns:minmax(0,1fr)}
+  .filters{display:none}
+  .filters.open{display:flex;flex-direction:column;position:fixed;inset:auto 0 0;z-index:80;max-height:86%;border-radius:12px 12px 0 0;border:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .filters.open .filters-head{display:flex}
+  .filters.open .filters-body{overflow-y:auto;flex:1}
+  .filters.open .filters-foot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px 16px;border-top:1px solid var(--line)}
+  .opt{min-height:44px}
+  .filter-btn{display:inline-flex;min-height:40px;padding:0 12px}
+  .toolbar .count{flex:1 1 100%;order:-1}
+  .toolbar select{flex:1;min-width:0}
+  .seg button span{display:none}
+  .pd{grid-template-columns:minmax(0,1fr);gap:20px}
+  .gal-main img{padding:12px}
+  .keyspec{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .buy-alt{grid-template-columns:minmax(0,1fr)}
+  .assure{grid-template-columns:minmax(0,1fr)}
+  .pd-nav{margin-top:28px}
+  .pd-cols{grid-template-columns:minmax(0,1fr);gap:28px}
+  .toast{bottom:calc(var(--bar-h) + 12px + env(safe-area-inset-bottom,0px))}
+  .mbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:50;background:var(--surface);border-top:1px solid var(--line-2);padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px))}
+  .mbar a,.mbar button{position:relative;height:var(--bar-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--ink-2)}
+  .mbar .ico{width:22px;height:22px}
+  .mbar .call{color:var(--go)}
+  .mbar .zalo{color:var(--zalo)}
+  .mbar .badge{position:absolute;top:6px;left:calc(50% + 6px)}
+  .mbar.buying{grid-template-columns:56px 56px minmax(0,1fr);gap:8px;align-items:center;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+  .mbar.buying .m-nav{display:none}
+  .mbar:not(.buying) .m-buy{display:none}
+  .mbar.buying .m-buy .ico{display:none}
+  .mbar.buying .m-buy{height:46px;flex-direction:row;gap:8px;font-size:14px;white-space:nowrap;background:var(--brand);color:var(--on-brand);border-radius:4px}
+}
+@media (min-width:861px){.mbar .m-buy{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== shared motion layer: hover and press, hero entrance, word-highlight ===== */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--ease-enter:cubic-bezier(.22,1,.36,1);--ease-io:cubic-bezier(.65,0,.35,1)}
+.card-media,.zoom,.e-media{overflow:hidden}
+@media (hover:hover) and (pointer:fine){
+  .btn{transition:transform .15s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease)}
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:translateY(1px) scale(.985);transition-duration:.09s}
+  .add{transition:transform .15s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
+  .add:active{transform:scale(.94);transition-duration:.09s}
+  .card,.lift{transition:transform .18s var(--ease),border-color .18s var(--ease),box-shadow .18s var(--ease)}
+  .card:hover,.lift:hover{transform:translateY(-2px)}
+  .card-media img,.zoom img{transition:transform .4s var(--ease)}
+  .card:hover .card-media img,.zoom:hover img,.lift:hover .zoom img{transform:scale(1.03);transition-duration:.6s}
+  .card:hover .card-name{text-decoration:underline;text-underline-offset:3px}
+}
+.draw{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .15s var(--ease);padding-bottom:3px}
+.draw:hover,.draw:focus-visible{background-size:100% 1px}
+/* hero entrance: runs once, only while .is-entering is on */
+.is-entering h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-top:.32em;margin-top:-.32em}
+.is-entering h1 .w>span{display:inline-block;animation:m-rise .7s var(--ease-enter) both;animation-delay:calc(var(--i)*35ms)}
+.is-entering .e-up{animation:m-up .52s var(--ease-enter) both;animation-delay:calc(280ms + var(--i,0)*60ms)}
+.is-entering .e-media img{animation:m-settle 1.1s var(--ease-enter) both}
+@keyframes m-rise{from{transform:translateY(125%)}to{transform:none}}
+@keyframes m-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes m-settle{from{transform:scale(1.05)}to{transform:none}}
+/* word-highlight statement: words light up as the section passes; whole and in ink without script */
+.wh{font:700 clamp(26px,3.5vw,46px)/1.22 var(--f-display);letter-spacing:-.01em;max-width:1000px;text-wrap:balance}
+.wh.live .w{color:var(--wh-rest);transition:color .2s linear}
+.wh.live .w.on{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.is-entering h1 .w>span,.is-entering .e-up,.is-entering .e-media img{animation:none}}
+.sec-head a{display:inline-flex;align-items:center;gap:.3em;min-height:40px}
+@media (max-width:860px){.cat-title a{padding-block:6px}}
+.proto .proto-opts{margin-left:0;padding-left:14px;border-left:1px solid var(--line-2);align-items:center}
+.proto-opts em{font-style:normal;margin-right:6px;color:var(--ink-3)}
+.proto-opts a,.proto-opts span{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:40px;padding:0 10px;border-radius:3px;font-weight:600}
+.proto-opts a{text-decoration:underline;text-underline-offset:3px}
+.proto-opts span{background:var(--brand);color:var(--on-brand)}
+@media (max-width:860px){.proto .proto-opts{padding-left:0;border-left:0;flex:1 1 100%}}
+
+/* ===== Option B: sống động. Graphite header and hero, the client's own machining photographs, motion that answers the visitor. ===== */
+:root{--r:12px;--wh-rest:#a2a9b1;--f-display:'Archivo','Be Vietnam Pro',system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wh-rest:#5a626b}}
+:root[data-theme="dark"]{--wh-rest:#5a626b}
+.btn{border-radius:10px}
+.cat-btn,.search form,.add,.chip,.toolbar select,.field input,.field textarea{border-radius:10px}
+.search kbd{align-self:center;margin-right:10px;padding:2px 8px;border:1px solid var(--line-2);border-radius:6px;font:500 12px/1.5 var(--f-mono);color:var(--ink-3)}
+
+/* hero */
+.b-hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding-block:48px}
+.hero h1{font:800 clamp(32px,4.3vw,58px)/1.06 var(--f-display);letter-spacing:-.025em}
+.b-quick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;font-size:13.5px;color:var(--head-mute)}
+.b-quick button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--head-line);color:var(--head-ink);font-weight:500;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.b-quick button:hover{border-color:var(--head-mute);background:var(--head-2)}
+.b-hero-media{border-radius:20px;aspect-ratio:5/6;max-height:520px;justify-self:end;width:100%;max-width:470px}
+.b-hero-media img{width:100%;height:100%;object-fit:cover}
+
+/* headings, cards, tiles */
+.sec-head h2,.b2b h2{font:800 28px/1.15 var(--f-display);letter-spacing:-.02em}
+.cat-head h1,.pd h1{font-weight:800;letter-spacing:-.02em}
+.cat:hover,.card:hover{border-color:var(--line-2);box-shadow:0 10px 24px rgba(20,24,29,.10)}
+.cat-title a,.mega-pane h3,.steps b,.quote h2,.drawer-head h2,.pd-sec h2,.brands b,.buy .price{font-family:var(--f-display);font-weight:700}
+.b-media{position:relative}
+.qv-btn{position:absolute;left:8px;right:8px;bottom:8px;min-height:40px;border-radius:8px;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);font-weight:600;font-size:13.5px;opacity:0;transform:translateY(6px);transition:opacity .15s var(--ease),transform .15s var(--ease)}
+.card:hover .qv-btn,.qv-btn:focus-visible{opacity:1;transform:none}
+.qv-btn:hover{border-color:var(--ink)}
+@media (hover:none){.qv-btn{display:none}}
+
+/* tabs: one indicator slides to the clicked tab */
+.tabs{position:relative}
+.tab{position:relative;z-index:1;transition:color .15s var(--ease)}
+.tabs.has-ind .tab[aria-selected="true"]{background:transparent;border-color:transparent}
+.tab-ind{position:absolute;top:0;left:0;height:40px;border-radius:20px;background:var(--ink);transition:transform .24s var(--ease-io),width .24s var(--ease-io)}
+.grid.swap .card{animation:m-up .32s var(--ease-enter) both;animation-delay:calc(var(--n,0)*24ms)}
+.grid.swap .card:nth-child(2){--n:1}.grid.swap .card:nth-child(3){--n:2}.grid.swap .card:nth-child(4){--n:3}.grid.swap .card:nth-child(5){--n:4}
+.grid.swap .card:nth-child(6){--n:5}.grid.swap .card:nth-child(7){--n:6}.grid.swap .card:nth-child(8){--n:7}.grid.swap .card:nth-child(9){--n:8}.grid.swap .card:nth-child(10){--n:9}
+
+/* photo-chapters: still by default (four cards); live = one stage, each next photograph uncovered from its foot */
+.chapters{padding-block:36px 8px}
+.ch-lead{color:var(--ink-2);max-width:62ch;margin:-6px 0 18px}
+.ch-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ch{position:relative;border-radius:var(--r);overflow:hidden;background:var(--head);color:var(--head-ink);display:flex;flex-direction:column}
+.ch>img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.ch-text{padding:16px 18px 20px;display:grid;gap:6px;justify-items:start}
+.ch-num{font:500 12px/1 var(--f-mono);letter-spacing:.08em;color:var(--head-mute)}
+.ch-text h3{font:700 20px/1.2 var(--f-display)}
+.ch-text p{font-size:14px;color:var(--head-mute)}
+.ch-text a{margin-top:6px;font-weight:600;font-size:14px}
+.chapters.live{--stage:min(calc(100vh - var(--head-h,112px) - 56px),600px)}
+.chapters.live .ch-track{height:calc(var(--stage) + min(186vh,1700px))}
+.chapters.live .ch-list{display:block;position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h,112px) + 20px);height:var(--stage)}
+.chapters.live .ch{position:absolute;inset:0;display:block;border-radius:18px;clip-path:inset(calc((1 - var(--p,1))*100%) 0 0 0 round 18px)}
+.chapters.live .ch>img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+.chapters.live .ch-text{position:absolute;left:24px;bottom:24px;width:min(400px,calc(100% - 48px));background:var(--surface);color:var(--ink);border-radius:var(--r);padding:20px 22px 22px}
+.chapters.live .ch-num,.chapters.live .ch-text p{color:var(--ink-2)}
+.chapters.live .ch-text a{color:var(--brand)}
+
+/* buy in bulk: statement, steps, form */
+.b2b{margin-top:36px}
+.b-state{padding-top:56px}
+.b-b2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:56px;align-items:start;padding-block:40px 56px}
+.b-b2b .steps{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:24px}
+.b-b2b .quote{border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px}
+
+/* quick view */
+.qv{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:var(--scrim);padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+.qv-panel{position:relative;width:min(780px,100%);max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);border-radius:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);animation:m-up .2s var(--ease-enter) both}
+.qv-img{background:var(--well);border-radius:18px 0 0 18px;display:grid;place-items:center}
+.qv-img img{width:100%;aspect-ratio:1/1;object-fit:contain;padding:20px}
+.qv-body{padding:28px 28px 24px;display:grid;gap:10px;align-content:start}
+.qv-body h2{font:700 21px/1.25 var(--f-display);padding-right:36px}
+.qv-body .price{font-size:26px;font-family:var(--f-display)}
+.qv-body .was{display:inline;margin-left:8px;font-size:14px}
+.qv-actions{display:grid;gap:8px;margin-top:8px}
+.qv .x{position:absolute;top:8px;right:8px}
+
+/* fly to cart, badge bump, back to top */
+.fly{position:fixed;z-index:95;pointer-events:none;border-radius:10px;background:var(--well);object-fit:contain;box-shadow:var(--shadow);transition:transform .6s var(--ease-io),opacity .6s var(--ease-io);transform-origin:top left}
+.badge.bump,[data-cart-count].bump{animation:bump .3s var(--ease)}
+@keyframes bump{50%{transform:scale(1.35)}}
+[data-cart-count]{display:inline-block}
+.totop{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:45;width:48px;height:48px;border-radius:50%;background:var(--surface);color:var(--ink);border:1px solid var(--line-2);box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .15s var(--ease),border-color .15s var(--ease)}
+.totop:hover{transform:translateY(-2px);border-color:var(--ink)}
+.totop .ico{transform:rotate(90deg)}
+
+@media (max-width:1100px){
+  .ch-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .search kbd{display:none}
+  .b-hero-in{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:28px 32px}
+  .b-hero-media{aspect-ratio:16/11;max-width:none;justify-self:stretch;border-radius:14px}
+  .sec-head h2,.b2b h2{font-size:23px}
+  .chapters.live{--stage:min(calc(100vh - var(--head-h,112px) - var(--bar-h) - 44px),520px)}
+  .chapters.live .ch,.chapters.live .ch-text{border-radius:14px}
+  .chapters.live .ch{clip-path:inset(calc((1 - var(--p,1))*100%) 0 0 0 round 14px)}
+  .chapters.live .ch-text{left:12px;bottom:12px;width:calc(100% - 24px);padding:16px}
+  .b-state{padding-top:36px}
+  .b-b2b{grid-template-columns:minmax(0,1fr);gap:28px;padding-block:28px 36px}
+  .qv-panel{grid-template-columns:minmax(0,1fr)}
+  .qv-img{border-radius:18px 18px 0 0}
+  .qv-img img{max-height:240px}
+  .totop{bottom:calc(var(--bar-h) + 14px + env(safe-area-inset-bottom,0px));right:max(12px,env(safe-area-inset-right,0px))}
+}
+@media (max-width:560px){
+  .ch-list{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.grid.swap .card,.qv-panel{animation:none}.tab-ind,.fly{transition:none}}
+/* ===== Palette of the current tptoolsvn.com theme: burgundy #800020 header, hero and footer, its greys, its bright sale red ===== */
+:root{
+  --bg:#f6f7f9; --surface-2:#eef0f4; --ink:#111827; --ink-2:#4b5563; --ink-3:#6b7280; --line:#e5e7eb; --line-2:#d1d5db;
+  --brand:#800020; --brand-hover:#5c0017; --on-brand:#ffffff; --brand-soft:#f7e6ea; --sale:#e11d25; --on-sale:#ffffff;
+  --price:#800020; --go:#15803d; --go-soft:#e7f6ec;
+  --head:#800020; --head-2:#5c0017; --head-line:#9c3049; --head-ink:#ffffff; --head-mute:#f1cdd5; --head-accent:#ffd84d; --tick:#9c3049;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --brand:#b5304a; --brand-hover:#c8405b; --on-brand:#ffffff; --brand-soft:#3a1420; --sale:#e2363c; --on-sale:#ffffff; --price:#f28ba1;
+    --head:#5c0017; --head-2:#450011; --head-line:#7d2238; --head-ink:#ffffff; --head-mute:#e9bfc9; --head-accent:#ffd84d; --tick:#7d2238;
+  }
+}
+:root[data-theme="dark"]{
+  --brand:#b5304a; --brand-hover:#c8405b; --on-brand:#ffffff; --brand-soft:#3a1420; --sale:#e2363c; --on-sale:#ffffff; --price:#f28ba1;
+  --head:#5c0017; --head-2:#450011; --head-line:#7d2238; --head-ink:#ffffff; --head-mute:#e9bfc9; --head-accent:#ffd84d; --tick:#7d2238;
+}
+.hero{background:linear-gradient(135deg,var(--head) 0%,var(--head-2) 100%)}
+.foot{background:linear-gradient(180deg,var(--head) 0%,var(--head-2) 100%)}
+.util,.catbar{background:var(--head-2)}
+.hero .btn-primary{background:var(--head-ink);color:var(--head)}
+.hero .btn-primary:hover{background:var(--head-mute)}
+.cat-btn[aria-expanded="true"]{background:var(--head-ink);border-color:var(--head-ink);color:var(--head)}
+.head .badge{background:var(--head-ink);color:var(--head)}
+.catbar a:hover,.catbar a.on{border-bottom-color:var(--head-accent)}
+.search form:focus-within{border-color:var(--head-accent)}
+.off{background:var(--sale);color:var(--on-sale)}
+.tab-ind{background:var(--brand)}
+.tab[aria-selected="true"],.chip[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.sec-head a,.copy,.active .clear,.chapters.live .ch-text a,.steps li::before{color:var(--price)}
+/* ===== Option B1: the photograph fills the hero, search is the first action; steps pinned beside one frame ===== */
+:root{--head-a:rgba(128,0,32,.9);--head-b:rgba(92,0,23,.55);--head-dim:#dfaab6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--head-a:rgba(92,0,23,.92);--head-b:rgba(69,0,17,.6);--head-dim:#cf9aa6}}
+:root[data-theme="dark"]{--head-a:rgba(92,0,23,.92);--head-b:rgba(69,0,17,.6);--head-dim:#cf9aa6}
+.b1-hero{position:relative;isolation:isolate}
+.b1-bg{position:absolute;inset:0;z-index:-1}
+.b1-bg img{width:100%;height:100%;object-fit:cover}
+.b1-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--head) 0%,var(--head-a) 38%,var(--head-b) 72%,transparent 100%)}
+.b1-hero-in{padding-block:72px 64px}
+.b1-hero h1{max-width:15ch}
+.b1-hero .hero-lead{max-width:50ch}
+.b1-search{position:relative;display:flex;gap:8px;margin-top:28px;max-width:640px;background:var(--surface);border-radius:14px;padding:8px;box-shadow:var(--shadow)}
+.b1-search input{flex:1;min-width:0;height:52px;border:0;background:transparent;color:var(--ink);padding:0 14px;font-size:16.5px;outline:0}
+.b1-search input::placeholder{color:var(--ink-3)}
+.b1-search:focus-within{outline:3px solid var(--head-accent);outline-offset:2px}
+.b1-search .btn{min-height:52px;background:var(--brand);color:var(--on-brand)}
+.b1-search .btn:hover{background:var(--brand-hover)}
+.b1-search .suggest{inset:calc(100% + 8px) 0 auto}
+.b1-hero .b-quick{margin-top:18px}
+.b1-hero .b-quick button{background:var(--head-b)}
+.b1-hero .hero-cta{margin-top:18px}
+.b1-cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.b1-cat{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.b1-cat:hover{border-color:var(--line-2);box-shadow:0 10px 24px rgba(20,24,29,.10)}
+.b1-cat-img{display:block;background:var(--well);aspect-ratio:2/1}
+.b1-cat-img img{width:100%;height:100%;object-fit:contain}
+.b1-cat-t{display:grid;gap:2px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.b1-cat-t b{font:700 16px/1.25 var(--f-display)}
+.b1-cat-t small{font:400 12px/1.4 var(--f-mono);color:var(--ink-3)}
+.b1-cat.big{grid-column:span 3;flex-direction:row;align-items:stretch}
+.b1-cat.big .b1-cat-img{flex:0 0 56%;aspect-ratio:auto;min-height:190px}
+.b1-cat.big .b1-cat-t{border-top:0;border-left:1px solid var(--line);align-content:center;padding:20px 22px;gap:6px}
+.b1-cat.big .b1-cat-t b{font-size:24px}
+.b1-sub{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.pc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
+.pc-step{padding:28px 0 28px 24px;border-left:3px solid var(--line);min-height:min(40vh,320px);display:grid;align-content:center;justify-items:start;gap:8px;transition:border-color .2s var(--ease)}
+.pc-step>img{display:none}
+.pc-step .ch-num{color:var(--ink-3)}
+.pc-step h3{font:700 25px/1.2 var(--f-display);color:var(--ink-2);transition:color .2s var(--ease)}
+.pc-step p{color:var(--ink-2);max-width:42ch}
+.pc-step a{font-weight:600;color:var(--price);margin-top:4px}
+.pc-step.on{border-left-color:var(--brand)}
+.pc-step.on h3{color:var(--ink)}
+.pc-frame{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h,112px) + 24px);height:min(calc(100vh - var(--head-h,112px) - 72px),560px);min-height:320px;border-radius:18px;overflow:hidden;background:var(--head)}
+.pc-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s var(--ease)}
+.pc-frame img:first-child,.pc-frame img.on{opacity:1}
+.b1-band{background:linear-gradient(135deg,var(--head) 0%,var(--head-2) 100%);border:0}
+.b1-band .wh,.b1-band .wh.live .w.on,.b1-band h2,.b1-band .steps b{color:var(--head-ink)}
+.b1-band .wh.live .w{color:var(--head-dim)}
+.b1-band .steps span{color:var(--head-mute)}
+.b1-band .steps li{border-left-color:var(--head-line)}
+.b1-band .steps li::before{color:var(--head-accent)}
+.b1-band .quote h2{color:var(--ink)}
+@media (max-width:1100px){
+  .b1-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .b1-bg::after{background:linear-gradient(180deg,var(--head-a) 0%,var(--head-a) 60%,var(--head-b) 100%)}
+  .b1-hero-in{padding-block:36px 36px}
+  .b1-search{flex-direction:column;padding:6px}
+  .b1-search input{height:48px}
+  .b1-cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .b1-cat.big{grid-column:span 2}
+  .b1-cat.big .b1-cat-img{flex-basis:46%;min-height:120px}
+  .b1-cat.big .b1-cat-t{padding:12px 14px}
+  .b1-cat.big .b1-cat-t b{font-size:18px}
+  .b1-sub{display:none}
+  .pc{grid-template-columns:minmax(0,1fr);gap:0}
+  .pc-frame{display:none}
+  .pc-step{min-height:0;border-left:0;padding:0 0 28px}
+  .pc-step>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:6px}
+  .pc-step h3{color:var(--ink);font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){.pc-frame img{transition:none}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6l2-8H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-3-3M20 16H6l3 3"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></symbol>
+  <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></symbol>
+</svg>
+
+
+<div class="proto">
+  <div class="wrap">
+    <b>Phương án 2 · Ảnh toàn màn, tìm kiếm trước</b>
+    <span>Tên sản phẩm, giá, danh mục và liên hệ lấy từ tptoolsvn.com ngày 05/12/2026.</span>
+    <nav aria-label="Các trang trong bản mẫu">
+      <a href="#trang-chu" data-nav="home">Trang chủ</a>
+      <a href="#danh-muc" data-nav="cat">Danh mục</a>
+      <a href="#san-pham" data-nav="pd">Chi tiết</a>
+    </nav>
+    <nav class="proto-opts" aria-label="Các phương án khác"><em>Phương án</em><a href="phuong-an-1.html" aria-label="Phương án 1">1</a><span aria-current="true">2</span><a href="phuong-an-3.html" aria-label="Phương án 3">3</a></nav>
+  </div>
+</div>
+
+<div class="util">
+  <div class="wrap">
+    <ul>
+      <li>Giao hàng toàn quốc</li>
+      <li>Xuất hóa đơn VAT</li>
+      <li>CO, CQ theo sản phẩm</li>
+      <li>1 đổi 1 khi lỗi nhà sản xuất, sai mã hàng</li>
+    </ul>
+    <ul>
+      <li>T2 – T7, 8:00 – 17:30</li>
+      <li>Hotline, Zalo <strong class="mono">086 557 3883</strong></li>
+    </ul>
+  </div>
+</div>
+
+<header class="head" id="head">
+  <div class="wrap head-main">
+    <button class="icon-btn" type="button" data-open="menu" aria-label="Mở danh mục sản phẩm"><svg class="ico"><use href="#i-menu"/></svg></button>
+    <a class="logo" href="#trang-chu" aria-label="TP Tools, về trang chủ"><img src="img/logo-white.png" width="520" height="172" alt="TP Tools"></a>
+    <button class="cat-btn" type="button" id="megaBtn" aria-expanded="false" aria-controls="mega"><svg class="ico"><use href="#i-menu"/></svg>Danh mục sản phẩm</button>
+    <div class="search" id="search">
+      <form id="searchForm" role="search">
+        <label class="sr" for="q">Tìm sản phẩm</label>
+        <input id="q" name="q" type="search" autocomplete="off" placeholder="Tìm theo tên, mã hàng, thương hiệu. Ví dụ: 500-151-30">
+        <kbd title="Nhấn phím / để tìm">/</kbd>
+        <button type="submit" aria-label="Tìm"><svg class="ico"><use href="#i-search"/></svg></button>
+      </form>
+      <div class="suggest" id="suggest" hidden></div>
+    </div>
+    <div class="head-actions">
+      <button class="head-link" type="button" data-quote><svg class="ico"><use href="#i-quote"/></svg><div><span>Báo giá nhanh</span><small>Gửi danh sách mã</small></div></button>
+      <button class="head-link" type="button" data-open="cart"><svg class="ico"><use href="#i-cart"/></svg><div><span>Giỏ hàng</span><small><span data-cart-count>0</span> sản phẩm</small></div></button>
+      <button class="icon-btn" type="button" data-open="cart" aria-label="Mở giỏ hàng"><svg class="ico"><use href="#i-cart"/></svg><span class="badge" data-cart-badge hidden>0</span></button>
+    </div>
+  </div>
+  <nav class="catbar" aria-label="Nhóm sản phẩm"><div class="wrap"><ul id="catbar"></ul></div></nav>
+  <div class="mega" id="mega" hidden><div class="wrap"><div class="mega-in"><div class="mega-tops" id="megaTops"></div><div class="mega-pane" id="megaPane"></div></div></div></div>
+</header>
+
+<main id="v-home" class="view">
+  <section class="hero b1-hero" data-enter>
+    <div class="b1-bg e-media"><img src="img/ch-cat-got.webp" width="1600" height="914" alt="Mũi khoan đang khoan lỗ trên khối thép, phoi bay quanh mũi"></div>
+    <div class="wrap b1-hero-in">
+      <p class="eyebrow">Vật tư cơ khí · Dụng cụ công nghiệp</p>
+      <h1>Dụng cụ cơ khí đúng mã hàng cho <em>xưởng và nhà máy</em></h1>
+      <p class="hero-lead e-up" style="--i:0"><b><span data-total>2.529</span> mã hàng</b> từ Nachi, Yamawa, Mitutoyo, 3M, Kingtony. Gõ mã của hãng hoặc tên dụng cụ để tìm ngay.</p>
+      <form class="b1-search e-up" style="--i:1" id="heroSearch" role="search">
+        <label class="sr" for="hq">Tìm sản phẩm theo mã hàng hoặc tên</label>
+        <input id="hq" type="search" autocomplete="off" placeholder="Ví dụ: L550, 500-151-30, taro M8">
+        <button class="btn btn-primary" type="submit"><svg class="ico"><use href="#i-search"/></svg>Tìm sản phẩm</button>
+        <div class="suggest" id="hsg" hidden></div>
+      </form>
+      <div class="b-quick e-up" style="--i:2">
+          <span>Tìm nhanh</span>
+          <button type="button" data-search="Nachi L550">Mũi khoan Nachi L550</button>
+          <button type="button" data-search="Thước kẹp Mitutoyo">Thước kẹp Mitutoyo</button>
+          <button type="button" data-search="taro Yamawa">Taro Yamawa</button>
+          <button type="button" data-search="băng keo 3M">Băng keo 3M</button>
+      </div>
+      <div class="hero-cta e-up" style="--i:3">
+        <button class="btn btn-ghost" type="button" data-quote><svg class="ico"><use href="#i-quote"/></svg>Gửi danh sách báo giá</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="commit" aria-label="Cam kết bán hàng">
+    <div class="wrap">
+      <ul>
+        <li><svg class="ico"><use href="#i-shield"/></svg><div><b>Hàng chính hãng</b><span>CO, CQ theo sản phẩm</span></div></li>
+        <li><svg class="ico"><use href="#i-quote"/></svg><div><b>Hóa đơn VAT</b><span>Xuất theo yêu cầu</span></div></li>
+        <li><svg class="ico"><use href="#i-swap"/></svg><div><b>1 đổi 1</b><span>Lỗi nhà sản xuất, sai mã hàng</span></div></li>
+        <li><svg class="ico"><use href="#i-truck"/></svg><div><b>Giao hàng toàn quốc</b><span>Văn phòng tại Đông Anh, Hà Nội</span></div></li>
+        <li><svg class="ico"><use href="#i-box"/></svg><div><b>Mẫu thử trước khi đặt</b><span>Đăng ký nhận mẫu thử miễn phí</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Danh mục sản phẩm</h2><a href="#danh-muc">Tất cả <span data-total>2.529</span> sản phẩm</a></div>
+      <div class="b1-cats" id="homeCats"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Sản phẩm theo nhóm</h2><a href="#danh-muc" id="tabAll">Xem tất cả</a></div>
+      <div class="tabs" role="tablist" id="homeTabs"></div>
+      <div class="grid grid-5" id="homeGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec pinned" id="pinned">
+    <div class="wrap">
+      <div class="sec-head"><h2>Chọn dụng cụ theo công đoạn</h2></div>
+      <div class="pc">
+        <ol class="pc-list">
+          <li class="pc-step"><img src="img/hero-b.webp" width="800" height="500" loading="lazy" alt="Dao phay ngón đang gia công khối thép">
+            <span class="ch-num">01 / 04</span><h3>Gia công và cắt gọt</h3><p>Khoan, phay, tạo lỗ và gia công chi tiết theo yêu cầu kỹ thuật.</p><a class="draw" href="#danh-muc" data-cat="810">Xem dụng cụ cắt gọt</a></li>
+          <li class="pc-step"><img src="img/ch-tao-ren.webp" width="800" height="500" loading="lazy" alt="Mũi taro đang tạo ren trong trên tấm thép nhiều lỗ">
+            <span class="ch-num">02 / 04</span><h3>Tạo ren và gia công lỗ</h3><p>Tạo ren trong, hoàn thiện lỗ cho chi tiết cần độ chính xác.</p><a class="draw" href="#danh-muc" data-cat="891">Xem mũi taro</a></li>
+          <li class="pc-step"><img src="img/ch-be-mat.webp" width="800" height="500" loading="lazy" alt="Máy mài cầm tay với đĩa nhám xếp đang mài bề mặt thép">
+            <span class="ch-num">03 / 04</span><h3>Hoàn thiện bề mặt</h3><p>Mài nhẵn, xử lý vết xước, làm sạch bề mặt sau gia công.</p><a class="draw" href="#danh-muc" data-cat="1275">Xem nhám và vật tư mài</a></li>
+          <li class="pc-step"><img src="img/ch-do-luong.webp" width="800" height="500" loading="lazy" alt="Thước kẹp điện tử đang đo đường kính chi tiết tiện">
+            <span class="ch-num">04 / 04</span><h3>Đo lường và kiểm tra</h3><p>Kiểm tra kích thước, dung sai, kiểm soát chất lượng chi tiết.</p><a class="draw" href="#danh-muc" data-cat="732">Xem dụng cụ đo cơ khí</a></li>
+        </ol>
+        <div class="pc-frame"><img src="img/hero-b.webp" width="1600" height="900" loading="lazy" alt="Dao phay ngón đang gia công khối thép"><img src="img/ch-tao-ren.webp" width="1600" height="900" loading="lazy" alt="Mũi taro đang tạo ren trong trên tấm thép nhiều lỗ"><img src="img/ch-be-mat.webp" width="1600" height="900" loading="lazy" alt="Máy mài cầm tay với đĩa nhám xếp đang mài bề mặt thép"><img src="img/ch-do-luong.webp" width="1600" height="900" loading="lazy" alt="Thước kẹp điện tử đang đo đường kính chi tiết tiện"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="b2b b1-band">
+    <div class="wrap">
+      <p class="wh b-state">Gửi danh sách mã hàng một lần. TPTools báo giá số lượng qua Zalo, giao toàn quốc, kèm hóa đơn VAT và CO, CQ theo sản phẩm.</p>
+      <div class="b-b2b">
+        <div>
+          <h2>Mua số lượng cho xưởng và đại lý</h2>
+          <ol class="steps">
+            <li><b>Gửi danh sách</b><span>Mã hàng và số lượng, qua form bên cạnh hoặc Zalo 086 557 3883.</span></li>
+            <li><b>Nhận báo giá</b><span>Kèm tư vấn chọn đúng dụng cụ theo vật liệu và máy đang dùng.</span></li>
+            <li><b>Nhận hàng</b><span>Giao toàn quốc, có hóa đơn VAT và CO, CQ theo sản phẩm.</span></li>
+          </ol>
+        </div>
+        <form class="quote" id="quoteForm" novalidate>
+          <h2>Báo giá theo danh sách mã</h2>
+          <div class="field">
+            <label for="qq-list">Mã hàng và số lượng, mỗi mã một dòng</label>
+            <textarea id="qq-list" placeholder="Nachi LSD8.0x400 × 20&#10;Mitutoyo 500-151-30 × 2&#10;Yamawa SI74.0I × 50"></textarea>
+          </div>
+          <div class="field">
+            <label for="qq-phone">Số điện thoại hoặc Zalo</label>
+            <input id="qq-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx">
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Gửi yêu cầu báo giá</button>
+          <p class="form-note" id="qq-note" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Mua theo thương hiệu</h2></div>
+      <div class="brands" id="homeBrands"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="recentSec" hidden>
+    <div class="wrap">
+      <div class="sec-head"><h2>Sản phẩm vừa xem</h2></div>
+      <div class="grid grid-5 rel" id="recentGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Bảng giá và hướng dẫn</h2></div>
+      <div class="posts">
+        <a href="https://tptoolsvn.com/bang-gia-mui-doa-hop-kim/" target="_blank" rel="noopener"><span>Bảng giá mũi doa hợp kim TPTools</span><time datetime="2023-06-28">28/06/2023</time></a>
+        <a href="https://tptoolsvn.com/taro-yamawa/" target="_blank" rel="noopener"><span>Bảng giá mũi taro, bàn ren Yamawa</span><time datetime="2023-06-09">09/06/2023</time></a>
+        <a href="https://tptoolsvn.com/7-cau-hoi-can-biet-khi-dung-keo-502/" target="_blank" rel="noopener"><span>7 câu hỏi cần biết khi dùng keo 502</span><time datetime="2023-02-01">01/02/2023</time></a>
+        <a href="https://tptoolsvn.com/keo-502-dan-go/" target="_blank" rel="noopener"><span>Keo 502 dán gỗ được không? Giá ra sao</span><time datetime="2023-01-31">31/01/2023</time></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ DANH MỤC ============ -->
+<main id="v-cat" class="view" hidden>
+  <div class="wrap">
+    <ol class="crumbs" id="catCrumbs"></ol>
+    <div class="cat-head">
+      <h1 id="catTitle">Mũi khoan</h1>
+      <p id="catDesc"></p>
+    </div>
+    <p class="demo-note" id="catNote">Bản mẫu dựng trang danh mục bằng nhóm Mũi khoan với toàn bộ sản phẩm thật của nhóm này. Các nhóm khác dùng chung bố cục.</p>
+    <div class="chips" id="subChips"></div>
+    <div class="shop">
+      <aside class="filters" id="filters" aria-label="Bộ lọc">
+        <div class="drawer-head filters-head"><h2>Bộ lọc</h2><button class="x" type="button" data-close="filters" aria-label="Đóng bộ lọc"><svg class="ico"><use href="#i-x"/></svg></button></div>
+        <div class="filters-body" id="facets"></div>
+        <div class="filters-foot"><button class="btn btn-line" type="button" data-clear>Xóa lọc</button><button class="btn btn-primary" type="button" data-close="filters" id="filtersApply">Xem kết quả</button></div>
+      </aside>
+      <div>
+        <div class="toolbar">
+          <p class="count" id="resultCount"></p>
+          <button class="btn btn-line filter-btn" type="button" data-open="filters"><svg class="ico"><use href="#i-filter"/></svg>Bộ lọc<span class="badge" id="filterBadge" hidden>0</span></button>
+          <label class="sr" for="sort">Sắp xếp</label>
+          <select id="sort">
+            <option value="pop">Phổ biến nhất</option>
+            <option value="asc">Giá thấp đến cao</option>
+            <option value="desc">Giá cao đến thấp</option>
+            <option value="dia">Đường kính tăng dần</option>
+            <option value="name">Tên A đến Z</option>
+          </select>
+          <div class="seg" role="group" aria-label="Kiểu hiển thị">
+            <button type="button" data-view="grid" aria-pressed="true" title="Xem dạng lưới"><svg class="ico"><use href="#i-grid"/></svg><span>Lưới</span></button>
+            <button type="button" data-view="table" aria-pressed="false" title="Xem dạng bảng tra mã"><svg class="ico"><use href="#i-rows"/></svg><span>Bảng tra mã</span></button>
+          </div>
+        </div>
+        <div class="active" id="activeChips" hidden></div>
+        <div id="results"></div>
+        <div class="more" id="more"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ============ CHI TIẾT ============ -->
+<main id="v-pd" class="view" hidden>
+  <div class="wrap" id="pdRoot"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <img src="img/logo-white.png" width="520" height="172" alt="TP Tools">
+      <p>Nhà cung cấp dụng cụ công nghiệp chính hãng cho xưởng và đại lý trên toàn quốc.</p>
+    </div>
+    <div>
+      <h4>Liên hệ</h4>
+      <span class="tel">086 557 3883</span>
+      <dl>
+        <dt>Zalo</dt><dd><a href="https://zalo.me/0865573883" target="_blank" rel="noopener">zalo.me/0865573883</a></dd>
+        <dt>Email</dt><dd>ketoantptools@gmail.com</dd>
+        <dt>Giờ làm</dt><dd>T2 – T7, 8:00 – 17:30</dd>
+      </dl>
+    </div>
+    <div>
+      <h4>Chính sách</h4>
+      <ul>
+        <li><a href="https://tptoolsvn.com/chinh-sach-bao-hanh/" target="_blank" rel="noopener">Chính sách bảo hành</a></li>
+        <li><a href="https://tptoolsvn.com/chinh-sach-doi-tra/" target="_blank" rel="noopener">Chính sách đổi trả</a></li>
+        <li><a href="https://tptoolsvn.com/chinh-sach-thanh-toan/" target="_blank" rel="noopener">Chính sách thanh toán</a></li>
+        <li><a href="https://tptoolsvn.com/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a></li>
+        <li><a href="https://tptoolsvn.com/chinh-sach-cong-tac-vien/" target="_blank" rel="noopener">Chính sách cộng tác viên</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Văn phòng giao dịch Hà Nội</h4>
+      <p>Thôn Đài Bi, Xã Đông Anh, TP Hà Nội</p>
+      <p style="margin-top:8px"><a href="https://www.google.com/maps?q=21.1280556,105.8505" target="_blank" rel="noopener" style="text-decoration:underline">Chỉ đường Google Maps</a></p>
+    </div>
+  </div>
+  <div class="foot-end"><div class="wrap">© 2026 TPTOOLSVN. Bản mẫu giao diện, chưa phải website chính thức.</div></div>
+</footer>
+
+<div class="qv" id="qv" hidden role="dialog" aria-modal="true" aria-label="Xem nhanh sản phẩm"><div class="qv-panel" id="qvPanel"></div></div>
+<button class="totop" id="toTop" type="button" aria-label="Lên đầu trang" hidden><svg class="ico"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+
+<!-- mobile bottom bar -->
+<nav class="mbar" id="mbar" aria-label="Thao tác nhanh">
+  <button class="m-nav" type="button" data-open="menu"><svg class="ico"><use href="#i-menu"/></svg>Danh mục</button>
+  <a class="call" href="tel:0865573883"><svg class="ico"><use href="#i-phone"/></svg>Gọi</a>
+  <a class="zalo" href="https://zalo.me/0865573883" target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>Zalo</a>
+  <button class="m-nav" type="button" data-quote><svg class="ico"><use href="#i-quote"/></svg>Báo giá</button>
+  <button class="m-buy" type="button" id="mBuy"><svg class="ico"><use href="#i-cart"/></svg><span id="mBuyText">Thêm vào giỏ</span></button>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<aside class="drawer drawer-right" id="cart" hidden aria-label="Giỏ hàng">
+  <div class="drawer-head"><h2>Giỏ hàng</h2><button class="x" type="button" data-close="cart" aria-label="Đóng giỏ hàng"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<aside class="drawer drawer-left" id="menu" hidden aria-label="Danh mục sản phẩm">
+  <div class="drawer-head"><h2>Danh mục</h2><button class="x" type="button" data-close="menu" aria-label="Đóng danh mục"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body" id="menuBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+var OPT={};
+OPT.card=p=>{
+  const off=p.r>p.p&&p.p?`<span class="off">−${Math.round((1-p.p/p.r)*100)}%</span>`:'';
+  return `<article class="card">
+    <div class="b-media"><a class="card-media" href="#san-pham" data-pid="${p.id}"><img src="${img(p)}" width="360" height="360" loading="lazy" alt="${esc(p.n)}">${off}</a>
+      <button class="qv-btn" type="button" data-qv="${p.id}">Xem nhanh</button></div>
+    <div class="card-body">
+      <span class="card-brand">${esc(p.b||'TPTools')}</span>
+      <a class="card-name" href="#san-pham" data-pid="${p.id}">${esc(p.n)}</a>
+      <span class="card-sku mono">${esc(p.s)}</span>
+      <div class="card-foot"><div>${priceHtml(p)}<span class="stock">Còn hàng</span></div>
+      <button class="add" type="button" data-add="${p.id}" aria-label="Thêm ${esc(p.n)} vào giỏ">${ico('cart')}</button></div>
+    </div></article>`;
+};
+/* tabs: the indicator slides from the last tab to the clicked one; cards swap in on a click, never on load */
+let tabLast=null;
+OPT.onTabs=()=>{
+  const tabs=$('#homeTabs'),sel=tabs.querySelector('[aria-selected="true"]');if(!sel) return;
+  const ind=document.createElement('span');ind.className='tab-ind';tabs.prepend(ind);tabs.classList.add('has-ind');
+  const set=o=>{ind.style.width=o.w+'px';ind.style.transform=`translateX(${o.x}px)`};
+  const now={x:sel.offsetLeft,w:sel.offsetWidth};
+  if(tabLast){ind.style.transition='none';set(tabLast);ind.offsetWidth;ind.style.transition='';
+    const g=$('#homeGrid');g.classList.remove('swap');g.offsetWidth;g.classList.add('swap')}
+  set(now);tabLast=now;
+};
+/* add to cart: the product picture travels to the cart, then the count bumps */
+OPT.onAdd=(id,src)=>{
+  const cartBtn=[...document.querySelectorAll('.head [data-open="cart"]')].find(b=>b.offsetWidth);
+  const bump=()=>document.querySelectorAll('[data-cart-badge],[data-cart-count]').forEach(b=>{b.classList.remove('bump');b.offsetWidth;b.classList.add('bump')});
+  const from=src&&(src.tagName==='IMG'?src:(src.closest('.card,tr,.qv-panel')||document).querySelector('img'));
+  if(REDUCED||!from||!cartBtn||!from.offsetWidth){bump();return}
+  const a=from.getBoundingClientRect(),b=cartBtn.getBoundingClientRect(),f=document.createElement('img');
+  f.src=from.currentSrc||from.src;f.className='fly';f.alt='';
+  Object.assign(f.style,{left:a.left+'px',top:a.top+'px',width:a.width+'px',height:a.height+'px'});
+  document.body.append(f);f.offsetWidth;
+  const s=Math.max(.08,28/a.width);
+  f.style.transform=`translate(${b.left+b.width/2-a.left-a.width*s/2}px,${b.top+b.height/2-a.top-a.height*s/2}px) scale(${s})`;f.style.opacity='.35';
+  setTimeout(()=>{f.remove();bump()},620);
+};
+/* recently viewed: kept in this browser only */
+const RECENT_KEY='tp-recent';
+const recentGet=()=>{try{return JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').filter(id=>P.has(id))}catch(_){return []}};
+OPT.onPd=p=>{try{localStorage.setItem(RECENT_KEY,JSON.stringify([p.id,...recentGet().filter(id=>id!==p.id)].slice(0,5)))}catch(_){}};
+OPT.onShow=v=>{
+  if(v==='home'){const ids=recentGet();$('#recentSec').hidden=!ids.length;$('#recentGrid').innerHTML=ids.map(id=>card(P.get(id))).join('')}
+  if(FX) FX.refresh();
+};
+
+const D={"products":[{"id":6021,"n":"Bộ Lục Giác LHS-9NP (9 cái)","s":"EIGHT LHS-9NP","p":570000,"r":570000,"b":"Eight Tools","c":[1274,1339],"i":"pd6f3b4bd","g":"bo-luc-giac-lhs-9np-9-cai"},{"id":6018,"n":"Bộ Lục Giác Dài 2 Ngăn LHS-9N 1.5-10mm","s":"EIGHT LHS-9N","p":421000,"r":421000,"b":"Eight Tools","c":[1274,1339],"i":"p63890186","g":"bo-luc-giac-dai-2-ngan-lhs-9n"},{"id":6013,"n":"Chìa Lục Giác LH-1.5","s":"EIGHT LH-1.5","p":22000,"r":22000,"b":"Eight Tools","c":[1274,1339],"i":"pd442bdec","g":"chia-luc-giac-lh-1-5"},{"id":6009,"n":"Bộ Lục Giác Đầu Bi Tay Cầm Ngắn EXT-S6D (Có Kệ Chứa Và Tua Vít Bake)","s":"EIGHT EXT-S6D","p":797000,"r":797000,"b":"Eight Tools","c":[1274,1339],"i":"p1ef3833e","g":"bo-luc-giac-dau-bi-tay-cam-ngan-ext-s6d-co-ke-chua-va-tua-vit-bake"},{"id":6005,"n":"Bộ Lục Giác Tay Cầm Ngắn Chứa EXS-7 (Có Kệ Chứa)","s":"EIGHT EXS-7","p":752000,"r":752000,"b":"Eight Tools","c":[1274,1339],"i":"p1b90fabb","g":"bo-luc-giac-tay-cam-ngan-chua-exs-7-co-ke-chua"},{"id":5995,"n":"Chìa Lục Giác D-0.9 (0.89mm)","s":"EIGHT D-0.9","p":32000,"r":32000,"b":"Eight Tools","c":[1274,1339],"i":"p5b61607d","g":"chia-luc-giac-d-0-9-0-89mm"},{"id":5992,"n":"Bộ Chìa Lục Giác BHS-7","s":"EIGHT BHS-7","p":277000,"r":277000,"b":"Eight Tools","c":[1274,1339],"i":"p90fd60d0","g":"bo-chia-luc-giac-bhs-7"},{"id":5987,"n":"Bộ Chìa Lục Giác BHS-9NP (9 cái)","s":"EIGHT BHS-9NP","p":574000,"r":574000,"b":"Eight Tools","c":[1274,1339],"i":"p77a5709c","g":"bo-chia-luc-giac-bhs-9np-9-cai"},{"id":5984,"n":"Tua Vít Lục Giác Dạng Ball Point BH-1.5","s":"EIGHT BH-1.5","p":25000,"r":25000,"b":"Eight Tools","c":[1274,1339],"i":"p06cb552b","g":"tua-vit-luc-giac-dang-ball-point-bh-1-5"},{"id":5980,"n":"Đầu Tuýp Lục Giác 21SB-10","s":"EIGHT 21SB-10","p":375000,"r":375000,"b":"Eight Tools","c":[1274,1339],"i":"p0991962f","g":"dau-tuyp-luc-giac-21sb-10"},{"id":5975,"n":"Bộ Lục Giác Tay Cầm T 018-S1 (hệ Met)","s":"EIGHT 018-S1","p":385000,"r":385000,"b":"Eight Tools","c":[1274,1339],"i":"p60ec131c","g":"bo-luc-giac-tay-cam-t-018-s1-he-met"},{"id":5970,"n":"Lục Giác Dài Tay Cầm T 018L-2H","s":"EIGHT 018L-2H","p":100000,"r":100000,"b":"Eight Tools","c":[1274,1339],"i":"p507149d5","g":"luc-giac-dai-tay-cam-t-018l-2h"},{"id":1733,"n":"Đĩa cắt kim cương đa năng 230mm Bosch 2608603332","s":"2608603332","p":400000,"r":400000,"b":"Bosch","c":[875],"i":"p7625f8c8","g":"dia-cat-kim-cuong-da-nang-230mm-bosch-2608603332"},{"id":7702,"n":"Giấy Nhám Fujistar AP239M Hồng Chống Mài Mòn","s":"AP239M","p":9000,"r":9000,"b":"Fujistar","c":[799,1501],"i":"pc2aed237","g":"giay-nham-fujistar-ap239m-hong"},{"id":7698,"n":"Giấy Nhám Nhật Fujistar FC35P","s":"FC35P","p":5000,"r":5000,"b":"Fujistar","c":[799,1501],"i":"p2e687ab0","g":"giay-nham-nhat-fujistar-fc35p"},{"id":7694,"n":"Giấy Nhám Fujistar Xanh P80-P800","s":"FUJISTAR XANH","p":5000,"r":5000,"b":"Fujistar","c":[799,1501],"i":"p6ae5a135","g":"giay-nham-fujistar-xanh-p80-p800"},{"id":7648,"n":"Nhám Vòng PZ677 Deerfos","s":"PZ677","p":278920,"r":278920,"b":"Deerfos","c":[799,907],"i":"pf34e8f5a","g":"nham-vong-pz677-deerfos"},{"id":7643,"n":"Nhám Vòng PZ533 Deerfos","s":"PZ533","p":278920,"r":278920,"b":"Deerfos","c":[799,907],"i":"p1c6c84ca","g":"nham-vong-pz533-deerfos"},{"id":7638,"n":"Nhám Vòng JC122 Deerfos","s":"JC122","p":278920,"r":278920,"b":"Deerfos","c":[799,907],"i":"p34d71bba","g":"nham-vong-jc122-deerfos"},{"id":7633,"n":"Nhám Vòng XA167 Deerfos","s":"XA167","p":278920,"r":278920,"b":"Deerfos","c":[799,907],"i":"pf442cd39","g":"giay-nham-vong-xa167-deerfos"},{"id":7628,"n":"Giấy Nhám Vòng YA531 Deerfos","s":"YA531","p":278920,"r":278920,"b":"Deerfos","c":[799,907],"i":"pb654c908","g":"giay-nham-vong-ya531-deerfos"},{"id":7600,"n":"Giấy Nhám 3M 338U Dạng Cuộn/Đĩa/Tờ P80-P800","s":"3M 338U","p":532000,"r":532000,"b":"3M","c":[1275,799,909],"i":"pabe83360","g":"giay-nham-3m-338u-dang-cuon-dia-to-p80-p800"},{"id":7596,"n":"Đai Nhám 3M 1184F Cubitron III (P36+, 60+, 80+)","s":"3M 1184F","p":62000,"r":62000,"b":"3M","c":[1275,799,909],"i":"p6f24378d","g":"dai-nham-3m-1184f-cubitron-iii-p36-60-80"},{"id":7593,"n":"Nhám Vải 3M 483W Độ Hạt P60-P180","s":"3M 483W","p":62000,"r":62000,"b":"3M","c":[1275,799,909],"i":"p456357c7","g":"nham-vai-3m-483w-do-hat-p60-p180"},{"id":416,"n":"Thước Lá 450mm Rộng 30mm Mitutoyo 182-151","s":"Mitutoyo 182-151","p":840000,"r":840000,"b":"Mitutoyo","c":[787,732,788],"i":"p10235373","g":"thuoc-la-mitutoyo-182-151"},{"id":368,"n":"Đồng Hồ So Chân Gập Mitutoyo 513-424-10A (0~0.5mm/0.01mm)","s":"Mitutoyo 513-424-10A","p":1579000,"r":1721000,"b":"Mitutoyo","c":[746,768,732],"i":"p1015177b","g":"mitutoyo-513-424-10a"},{"id":367,"n":"Đồng Hồ So Cơ Khí Mitutoyo 3062S-19 (0-100mm/0.01mm) Chống Sốc","s":"Mitutoyo 3062S-19","p":4861000,"r":4861000,"b":"Mitutoyo","c":[746,769,732],"i":"pa0a87284","g":"mitutoyo-3062s-19"},{"id":366,"n":"Đồng Hồ So Điện Tử Mitutoyo 543-490B (0-50.8mm/0.001mm)","s":"Mitutoyo 543-490B","p":7661000,"r":7661000,"b":"Mitutoyo","c":[746,767,732],"i":"p0e835c42","g":"mitutoyo-543-490b"},{"id":365,"n":"Đồng Hồ So Chân Gập Mitutoyo 513-425-10E (0-0.6mm/0.002mm)","s":"Mitutoyo 513-425-10E","p":1994000,"r":2173000,"b":"Mitutoyo","c":[746,768,732],"i":"pdf73c637","g":"mitutoyo-513-425-10e"},{"id":364,"n":"Đồng Hồ So Điện Tử Mitutoyo 543-564E (0-60.9mm/0-2.4”/0.001mm)","s":"Mitutoyo 543-564E","p":13048000,"r":14222000,"b":"Mitutoyo","c":[746,767,732],"i":"pc9ea364f","g":"mitutoyo-543-564e"},{"id":363,"n":"Đồng Hồ So Điện Tử Mitutoyo 543-491B (0-50.8mm/0-2”/0.001mm)","s":"Mitutoyo 543-491B","p":8366000,"r":9119000,"b":"Mitutoyo","c":[746,767,732],"i":"pa1d0576b","g":"mitutoyo-543-491b"},{"id":362,"n":"Đồng Hồ So Điện Tử Mitutoyo 543-561E (0-30.4mm/0.0005mm)","s":"Mitutoyo 543-561E","p":9688000,"r":10560000,"b":"Mitutoyo","c":[746,767,732],"i":"p15e8e630","g":"mitutoyo-543-561e"},{"id":361,"n":"Đế Granite Gá Đồng Hồ So Mitutoyo 215-150-10","s":"Mitutoyo 215-150-10","p":7986000,"r":8705000,"b":"Mitutoyo","c":[770,746,732],"i":"p423e96b3","g":"de-granite-ga-dong-ho-so-mitutoyo-215-150-10"},{"id":360,"n":"Đồng Hồ So Điện Tử Mitutoyo 543–494B (0-50.8mm/0.01mm)","s":"Mitutoyo 543–494B","p":5723000,"r":6238000,"b":"Mitutoyo","c":[746,767,732],"i":"p51420f8c","g":"mitutoyo-543-494b"},{"id":359,"n":"Đồng Hồ So Chân Gập Mitutoyo 513-444-10E (0-1.6mm/0.01mm)","s":"Mitutoyo 513-444-10E","p":2274000,"r":2479000,"b":"Mitutoyo","c":[746,768,732],"i":"p3aaa33fe","g":"mitutoyo-513-444-10e"},{"id":358,"n":"Đồng Hồ So Chân Gập Mitutoyo 513-471-10E đầu ruby (0-0.14mm/0.001mm)","s":"Mitutoyo 513-471-10E","p":1955000,"r":2111000,"b":"Mitutoyo","c":[746,768,732],"i":"p256bc520","g":"mitutoyo-513-471-10e"},{"id":262,"n":"Thước Kẹp Điện Tử 300mm Mitutoyo 500-173-30 (0-12″/0-300mm/0.01mm)","s":"Mitutoyo 500-173-30","p":7182000,"r":7182000,"b":"Mitutoyo","c":[757,758,759],"i":"p99db192d","g":"thuoc-kep-dien-tu-300mm-mitutoyo-500-173-30"},{"id":261,"n":"Thước Kẹp Điện Tử 600mm Mitutoyo 500-506-10 (0-24”/0-600mm/0.01mm)","s":"Mitutoyo 500-506-10","p":12678000,"r":12678000,"b":"Mitutoyo","c":[757,758,759],"i":"p6e1133bb","g":"thuoc-kep-dien-tu-600mm-mitutoyo-500-506-10"},{"id":260,"n":"Thước Kẹp Điện Tử 1000mm Mitutoyo 500-507-10 (0-40”/0-1000mm/0.01mm)","s":"Mitutoyo 500-507-10","p":23518000,"r":23518000,"b":"Mitutoyo","c":[757,758,759],"i":"p80c1d93d","g":"thuoc-kep-dien-tu-1000mm-mitutoyo-500-507-10"},{"id":259,"n":"Thước Kẹp Cơ Khí 300mm Mitutoyo 530-119 (0-12”/0-300mm/0.02mm)","s":"Mitutoyo 530-119","p":1847000,"r":1847000,"b":"Mitutoyo","c":[757,763,759],"i":"pffc07913","g":"thuoc-kep-dien-tu-300mm-mitutoyo-530-119"},{"id":258,"n":"Thước Kẹp Điện Tử 200mm Mitutoyo 500-152-30 (0-200mm/0.01mm)","s":"Mitutoyo 500-152-30","p":2981000,"r":3147000,"b":"Mitutoyo","c":[757,758,759],"i":"p35344b76","g":"thuoc-kep-dien-tu-200mm-mitutoyo-500-152-30"},{"id":257,"n":"Thước Kẹp Điện Tử Quang Năng 200mm Mitutoyo 500-785 (0-8”/0-200mm/0.01mm)","s":"Mitutoyo 500-785","p":5540000,"r":6190000,"b":"Mitutoyo","c":[757,758,759],"i":"p4228ebe8","g":"mitutoyo-500-785"},{"id":255,"n":"Thước Kẹp Điện Tử 450mm Mitutoyo 500-505-10 (0-18”/0-450mm /0.01mm)","s":"Mitutoyo 500-505-10","p":11682000,"r":11682000,"b":"Mitutoyo","c":[757,758,759],"i":"p2d16ebdf","g":"thuoc-kep-dien-tu-450mm-mitutoyo-500-505-10"},{"id":254,"n":"Thước Kẹp Điện Tử Quang Năng 200mm Mitutoyo 500-775 (0-200mm/0.01mm)","s":"Mitutoyo 500-775","p":5100000,"r":5100000,"b":"Mitutoyo","c":[757,758,759],"i":"p82374f3b","g":"mitutoyo-500-775"},{"id":253,"n":"Thước Kẹp Điện Tử 1000mm Mitutoyo 500-502-10 (0-1000mm/0.01mm)","s":"Mitutoyo 500-502-10","p":22549000,"r":22549000,"b":"Mitutoyo","c":[757,758,759],"i":"p64ed4ad4","g":"thuoc-kep-dien-tu-1000mm-mitutoyo-500-502-10"},{"id":252,"n":"Thước Kẹp Cơ Khí 2000mm Mitutoyo 160-159 (0-80”/0-2000mm/0.02mm)","s":"Mitutoyo 160-159","p":35600000,"r":35600000,"b":"Mitutoyo","c":[757,763,759],"i":"pc35aa038","g":"thuoc-kep-co-khi-2000mm-mitutoyo-160-159"},{"id":251,"n":"Thước Kẹp Điện Tử 150mm Mitutoyo 500-752-20 (0-6”/0-150mm/0.01mm)","s":"Mitutoyo 500-752-20","p":2772000,"r":2772000,"b":"Mitutoyo","c":[757,758,759],"i":"pd205f810","g":"thuoc-kep-dien-tu-150mm-mitutoyo-500-752-20"},{"id":250,"n":"Thước Kẹp Điện Tử Quang Năng 150mm Mitutoyo 500-776 (0-150mm/0.01mm)","s":"Mitutoyo 500-776","p":4320000,"r":4320000,"b":"Mitutoyo","c":[757,758,759],"i":"p6d85f670","g":"mitutoyo-500-776"},{"id":422,"n":"Đồng Hồ Vạn Năng Chỉ Thị Kim Sanwa CX506A","s":"Sanwa CX506A","p":1865000,"r":1865000,"b":"Sanwa","c":[755,793,792],"i":"pfc4cc810","g":"dong-ho-van-nang-sanwa-cx506a"},{"id":437,"n":"Ampe Kìm Với Nhiệt Kế Hồng Ngoại Extech EX840","s":"Extech EX840","p":5063000,"r":5063000,"b":"Extech","c":[794,792],"i":"pe46af683","g":"ampe-kim-extech-ex840"},{"id":447,"n":"Ampe Kìm Sanwa DCL31DR","s":"Sanwa DCL31DR","p":3153000,"r":3153000,"b":"Sanwa","c":[794,792],"i":"p952f0217","g":"ampe-kim-sanwa-dcl31dr"},{"id":455,"n":"Ampe Kìm Sanwa DLC460F","s":"Sanwa DLC460F","p":9735000,"r":9735000,"b":"Sanwa","c":[794,792],"i":"p899a734f","g":"ampe-kim-sanwa-dlc460f"},{"id":463,"n":"Đồng Hồ Đo Điện Tử Sanwa CD772","s":"Sanwa CD772","p":2096000,"r":2096000,"b":"Sanwa","c":[793,792],"i":"p99493dfe","g":"dong-ho-do-dien-tu-sanwa-cd772"},{"id":471,"n":"Đồng Hồ Đo Công Suất Quang Sanwa OPM37LAN","s":"Sanwa OPM37LAN","p":0,"r":0,"b":"Sanwa","c":[793,792],"i":"p5d37595a","g":"dong-ho-do-cong-suat-quang-sanwa-opm37lan"},{"id":479,"n":"Đồng Hồ Vạn Năng Sanwa PM3","s":"Sanwa PM3","p":620000,"r":620000,"b":"Sanwa","c":[793,792],"i":"pcb0690eb","g":"dong-ho-van-nang-sanwa-pm3"},{"id":487,"n":"Đồng Hồ Vạn Năng Chỉ Thị Kim Sanwa SP20","s":"Sanwa SP20","p":972000,"r":972000,"b":"Sanwa","c":[793,792],"i":"p1ce9a28d","g":"dong-ho-van-nang-sanwa-sp20"},{"id":495,"n":"Thiết Bị Đo Điện Trở Extech 380396","s":"Extech 380396","p":14984000,"r":14984000,"b":"Extech","c":[792,795],"i":"pf3ee18d3","g":"thiet-bi-do-dien-tro-extech-380396"},{"id":505,"n":"Thiết Bị Đo Điện Trở Extech UM200","s":"Extech UM200","p":40626000,"r":40626000,"b":"Extech","c":[792,795],"i":"pda55b187","g":"thiet-bi-do-dien-tro-extech-um200"},{"id":424,"n":"Ampe Kìm Extech 380926 2000A","s":"Extech 380926","p":5438000,"r":5438000,"b":"Extech","c":[794,792],"i":"p61025a92","g":"ampe-kim-extech-380926-2000a"},{"id":439,"n":"Ampe Kìm 200A Và Đèn Pin Extech MA120","s":"Extech MA120","p":1594000,"r":1594000,"b":"Extech","c":[794,792],"i":"pf8204603","g":"ampe-kim-extech-ma120"},{"id":7767,"n":"Mũi Khoan Dài 10.0x300mm Nachi L550","s":"Nachi LSD10.0x300","p":673000,"r":673000,"b":"Nachi","c":[810,811,817,818,819],"i":"pd6c396fc","g":"mui-khoan-dai-10-0x300mm-nachi-l550","d":10.0},{"id":7766,"n":"Mũi Khoan Dài 5.0x400mm Nachi L550","s":"Nachi LSD5.0x400","p":637000,"r":637000,"b":"Nachi","c":[810,811,817,818,819],"i":"p615a6a72","g":"mui-khoan-dai-5-0x400mm-nachi-l550","d":5.0},{"id":7765,"n":"Mũi Khoan Dài 6.0x400mm Nachi L550","s":"Nachi LSD6.0x400","p":812000,"r":812000,"b":"Nachi","c":[810,811,817,818,819],"i":"p1dfe5e2f","g":"mui-khoan-dai-6-0x400mm-nachi-l550","d":6.0},{"id":7759,"n":"Mũi Khoan Dài 9.0x400mm Nachi L550","s":"Nachi LSD9.0x400","p":1022000,"r":1022000,"b":"Nachi","c":[810,811,817,818,819],"i":"p80309c62","g":"mui-khoan-dai-9-0x400mm-nachi-l550","d":9.0},{"id":7757,"n":"Mũi Khoan Dài 11.0x400mm Nachi L550","s":"Nachi LSD11.0x400","p":1281000,"r":1281000,"b":"Nachi","c":[810,811,817,818,819],"i":"p7c61bf07","g":"mui-khoan-dai-11-0x400mm-nachi-l550","d":11.0},{"id":7755,"n":"Mũi Khoan Dài 3.6x300mm Nachi L550","s":"Nachi LSD3.6×300","p":237000,"r":237000,"b":"Nachi","c":[810,811,817,818,819],"i":"p4da2d5a5","g":"mui-khoan-dai-3-6x300mm-nachi-l550","d":3.6},{"id":7753,"n":"Mũi khoan tháp 4-20mm STAKAMAX KA-5284","s":"KA-5284","p":98000,"r":98000,"b":"STAKA MAX","c":[812],"i":"pec6c4448","g":"mui-khoan-thap-4-20mm-stakamax-ka-5284"},{"id":7752,"n":"Mũi khoan tháp 4-12mm STAKAMAX KA-5283","s":"KA-5283","p":56870,"r":56870,"b":"STAKA MAX","c":[812],"i":"p922b05b5","g":"mui-khoan-thap-4-12mm-stakamax-ka-5283"},{"id":7751,"n":"Mũi khoan tháp 4-12mm STAKAMAX KA-5280","s":"KA-5280","p":56870,"r":56870,"b":"STAKA MAX","c":[812],"i":"pd1ac42c7","g":"mui-khoan-thap-4-12mm-stakamax-ka-5280"},{"id":7749,"n":"Mũi khoan tháp 4-22mm STAKAMAX KA-5281","s":"KA-5281","p":171000,"r":171000,"b":"STAKA MAX","c":[812],"i":"pd8cc794f","g":"mui-khoan-thap-4-22mm-stakamax-ka-5281"},{"id":7714,"n":"Mũi khoan tháp 4-32mm STAKAMAX KA-5285","s":"KA-5285-1","p":153000,"r":153000,"b":"STAKA MAX","c":[812],"i":"p7a3db98f","g":"mui-khoan-thap-4-32mm-stakamax-ka-5285"},{"id":7117,"n":"Mũi khoan tháp xoắn 4-32mm STAKAMAX KA-5282","s":"KA-5282","p":299000,"r":299000,"b":"STAKA MAX","c":[812],"i":"p786544ed","g":"mui-khoan-thap-xoan-4-32mm-stakamax-ka-5282"},{"id":6658,"n":"Bộ 10 Mũi Khoan Đa Năng KAPUSI K-3920","s":"K-3920","p":295000,"r":295000,"b":"Kapusi","c":[1385,811],"i":"p96a78206","g":"bo-10-mui-khoan-da-nang-kapusi-k-3920"},{"id":6647,"n":"Mũi Khoan Bê Tông KAPUSI 4 Cạnh MKBT4C-110×6","s":"MKBT4C-110×6","p":28000,"r":28000,"b":"Kapusi","c":[806,811],"i":"p0daea729","g":"mui-khoan-be-tong-kapusi-4-canh-mkbt4c-110x6","d":110.0},{"id":6596,"n":"Mũi Khoan Đa Năng KAPUSI Chuôi Ba Mặt K-3503","s":"K-3503","p":15000,"r":15000,"b":"Kapusi","c":[1385,811],"i":"p689b908d","g":"mui-khoan-da-nang-kapusi-chuoi-ba-mat-k-3503"},{"id":6590,"n":"Mũi Khoan Đa Năng KAPUSI Chuôi Lục Giác K-3512","s":"K-3512","p":29000,"r":29000,"b":"Kapusi","c":[1385,811],"i":"pb49a5899","g":"mui-khoan-da-nang-kapusi-chuoi-luc-giac-k3512"},{"id":6580,"n":"Hộp 10 Mũi Khoan Đa Năng KAPUSI BMKDN-6MM-CP","s":"BMKDN-6MM-CP","p":330000,"r":330000,"b":"Kapusi","c":[1385,811],"i":"p21e3a103","g":"hop-10-mui-khoan-da-nang-kapusi-bmkdn-6mm-cp"},{"id":6573,"n":"Hộp 7 Mũi Khoan Đa Năng KAPUSI K-3610","s":"KAPUSI K-3610","p":276000,"r":276000,"b":"Kapusi","c":[1385,811],"i":"p7f32617a","g":"hop-7-mui-khoan-da-nang-kapusi-k-3610"},{"id":6562,"n":"Bộ 4 Mũi Khoan Đa Năng KAPUSI COMBO-4MKDN","s":"COMBO-4MKDN","p":140000,"r":140000,"b":"Kapusi","c":[1385,811],"i":"pf4a32871","g":"bo-4-mui-khoan-da-nang-kapusi-combo-4mkdn"},{"id":6557,"n":"Hộp 10 Mũi Khoan Đa Năng KAPUSI BMKDN-8MM-CP","s":"BMKDN-8MM-CP","p":228000,"r":228000,"b":"Kapusi","c":[1385,811],"i":"p18962366","g":"hop-10-mui-khoan-da-nang-kapusi-bmkdn-8mm-cp"},{"id":6552,"n":"Hộp 5 Mũi Khoan Đa Năng KAPUSI BMKDN-LG-5PC","s":"BMKDN-LG-5PC","p":210000,"r":210000,"b":"Kapusi","c":[1385,811],"i":"pa5cc22a9","g":"hop-5-mui-khoan-da-nang-kapusi-bmkdn-lg-5pc"},{"id":6548,"n":"Hộp 5 Mũi Khoan Đa Năng KAPUSI BMKDN-5PC","s":"BMKDN-5PC","p":150000,"r":150000,"b":"Kapusi","c":[1385,811],"i":"pa4275205","g":"hop-5-mui-khoan-da-nang-kapusi-bmkdn-5pc"},{"id":6543,"n":"Hộp 5 Mũi Khoan Đa Năng KAPUSI BMKDN-12MM","s":"BMKDN-12MM","p":160000,"r":160000,"b":"Kapusi","c":[811,1385],"i":"pc00fc4be","g":"hop-5-mui-khoan-da-nang-kapusi-bmkdn-12mm"},{"id":6539,"n":"Bộ 5 Mũi Khoan Gỗ TOTAL TACSD7056","s":"TACSD7056","p":122000,"r":122000,"b":"TOTAL","c":[815,811],"i":"p60e98974","g":"bo-5-mui-khoan-go-total-tacsd7056"},{"id":6533,"n":"Bộ 5 Mũi Khoan Gỗ TOTAL TACSD7055","s":"TACSD7055","p":73000,"r":73000,"b":"TOTAL","c":[815,811],"i":"pb702ab10","g":"bo-5-mui-khoan-go-total-tacsd7055"},{"id":6526,"n":"Bộ 5 Mũi Khoan Tường Bê Tông TOTAL TACSD5055","s":"TACSD5055","p":110000,"r":110000,"b":"TOTAL","c":[806,811],"i":"p4ea8845d","g":"bo-5-mui-khoan-tuong-be-tong-total-tacsd5055"},{"id":6512,"n":"Bộ 6 Mũi Khoan Kim Loại TOTAL TACSD0605","s":"TACSD0605","p":76000,"r":76000,"b":"TOTAL","c":[811,888,818,819],"i":"p5e06d2a7","g":"bo-6-mui-khoan-kim-loai-total-tacsd0605"},{"id":6508,"n":"Bộ 16 Mũi Khoan Đa Năng TOTAL TACSDL11601","s":"TACSDL11601","p":252000,"r":252000,"b":"TOTAL","c":[811,1385],"i":"p99b62574","g":"bo-16-mui-khoan-da-nang-total-tacsdl11601"},{"id":6502,"n":"Mũi Khoan Sắt TOTAL MKS-6.5mm","s":"MKS-6.5mm","p":21000,"r":21000,"b":"TOTAL","c":[811,818,819],"i":"p4e63d9d8","g":"mui-khoan-sat-total-mks-6-5mm"},{"id":6497,"n":"Bộ Mũi Khoan Inox KAPUSI K-3606","s":"KAPUSI K-3606","p":587000,"r":587000,"b":"Kapusi","c":[811,888,819],"i":"pbd9e7da5","g":"bo-mui-khoan-inox-kapusi-k-3606"},{"id":6491,"n":"Bộ Mũi Khoan Inox KAPUSI K-3605","s":"KAPUSI K-3605","p":240000,"r":240000,"b":"Kapusi","c":[811,888,819],"i":"p98bdf017","g":"bo-mui-khoan-inox-kapusi-k-3605"},{"id":6472,"n":"Mũi Ren Lấy Đầu Ống Nước Gãy Asaki AK-3693","s":"ASAKI AK-3693","p":53000,"r":53000,"b":"Asaki","c":[1364],"i":"pb0de2ad0","g":"mui-ren-lay-dau-ong-nuoc-gay-asaki-ak-3693"},{"id":6466,"n":"Mũi Khoan Đa Năng Asaki AK-3503","s":"ASAKI AK-3503","p":19000,"r":19000,"b":"Asaki","c":[1385,811],"i":"paaa358b3","g":"mui-khoan-da-nang-asaki-ak-3503"},{"id":6455,"n":"Mũi Khoan Kiếng Asaki AK-3495","s":"ASAKI AK-3495","p":17600,"r":17600,"b":"Asaki","c":[813,811],"i":"p8fd9b15a","g":"mui-khoan-kieng-asaki-ak-3495"},{"id":6447,"n":"Mũi Khoan Bê Tông Đuôi Gài Asaki AK-6725","s":"ASAKI AK-6725","p":29000,"r":29000,"b":"Asaki","c":[806,811],"i":"p5abf48a6","g":"mui-khoan-be-tong-duoi-gai-asaki-ak-6725"},{"id":6441,"n":"Bộ Mũi Khoan Sắt & Inox Asaki AK-3570","s":"ASAKI AK-3570","p":324000,"r":324000,"b":"Asaki","c":[811,888,818,819],"i":"p97735480","g":"bo-mui-khoan-sat-inox-asaki-ak-3570"},{"id":6433,"n":"Mũi Khoan Sắt & Inox Cao Cấp Asaki AK-3530","s":"ASAKI AK-3530","p":8600,"r":8600,"b":"Asaki","c":[811,888,818,819],"i":"p92a3a73a","g":"mui-khoan-sat-inox-cao-cap-asaki-ak-3530"},{"id":2467,"n":"Mũi Khoan Dài 3.6x250mm Nachi L550","s":"Nachi LSD3.6×250","p":193000,"r":193000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-3-6x250mm-nachi-l550","d":3.6},{"id":2466,"n":"Mũi Khoan Dài 2.1x200mm Nachi L550","s":"Nachi LSD2.1×200","p":129000,"r":129000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-2-1x200mm-nachi-l550","d":2.1},{"id":2465,"n":"Mũi Khoan Dài 13.0x400mm Nachi L550","s":"Nachi LSD13.0x400","p":1637000,"r":1637000,"b":"Nachi","c":[810,811,817,818,819],"i":"p26b5dfb7","g":"mui-khoan-dai-13-0x400mm-nachi-l550","d":13.0},{"id":2464,"n":"Mũi Khoan Dài 12.0x400mm Nachi L550","s":"Nachi LSD12.0x400","p":1494000,"r":1494000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-12-0x400mm-nachi-l550","d":12.0},{"id":2462,"n":"Mũi Khoan Dài 10.0x400mm Nachi L550","s":"Nachi LSD10.0x400","p":1160000,"r":1160000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-10-0x400mm-nachi-l550","d":10.0},{"id":2460,"n":"Mũi Khoan Dài 8.0x400mm Nachi L550","s":"Nachi LSD8.0x400","p":941000,"r":941000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-8-0x400mm-nachi-l550","d":8.0},{"id":2459,"n":"Mũi Khoan Dài 7.0x400mm Nachi L550","s":"Nachi LSD7.0x400","p":886000,"r":886000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-7-0x400mm-nachi-l550","d":7.0},{"id":2456,"n":"Mũi Khoan Dài 4.6x400mm Nachi L550","s":"Nachi LSD4.6×400","p":637000,"r":637000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-4-6x400mm-nachi-l550","d":4.6},{"id":2455,"n":"Mũi Khoan Dài 13.0x300mm Nachi L550","s":"Nachi LSD13.0x300","p":1071000,"r":1071000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-13-0x300mm-nachi-l550","d":13.0},{"id":2454,"n":"Mũi Khoan Dài 12.0x300mm Nachi L550","s":"Nachi LSD12.0x300","p":909000,"r":909000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-12-0x300mm-nachi-l550","d":12.0},{"id":2453,"n":"Mũi Khoan Dài 11.0x300mm Nachi L550","s":"Nachi LSD11.0x300","p":807000,"r":807000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-11-0x300mm-nachi-l550","d":11.0},{"id":2451,"n":"Mũi Khoan Dài 9.0x300mm Nachi L550","s":"Nachi LSD9.0x300","p":614000,"r":614000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-9-0x300mm-nachi-l550","d":9.0},{"id":2450,"n":"Mũi Khoan Dài 8.0x300mm Nachi L550","s":"Nachi LSD8.0x300","p":512000,"r":512000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-8-0x300mm-nachi-l550","d":8.0},{"id":2449,"n":"Mũi Khoan Dài 7.0x300mm Nachi L550","s":"Nachi LSD7.0x300","p":425000,"r":425000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-7-0x300mm-nachi-l550","d":7.0},{"id":2448,"n":"Mũi Khoan Dài 6.0x300mm Nachi L550","s":"Nachi LSD6.0x300","p":360000,"r":360000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-6-0x300mm-nachi-l550","d":6.0},{"id":2447,"n":"Mũi Khoan Dài 5.0x300mm Nachi L550","s":"Nachi LSD5.0x300","p":290000,"r":290000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-5-0x300mm-nachi-l550","d":5.0},{"id":2446,"n":"Mũi Khoan Dài 4.0x300mm Nachi L550","s":"Nachi LSD4.0x300","p":237000,"r":237000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-4-0x300mm-nachi-l550","d":4.0},{"id":2445,"n":"Mũi Khoan Dài 13.0x250mm Nachi L550","s":"Nachi LSD13.0x250","p":876000,"r":876000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-13-0x250mm-nachi-l550","d":13.0},{"id":2444,"n":"Mũi Khoan Dài 12.0x250mm Nachi L550","s":"Nachi LSD12.0x250","p":785000,"r":785000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-12-0x250mm-nachi-l550","d":12.0},{"id":2443,"n":"Mũi Khoan Dài 11.0x250mm Nachi L550","s":"Nachi LSD11.0x250","p":668000,"r":668000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-11-0x250mm-nachi-l550","d":11.0},{"id":2442,"n":"Mũi Khoan Dài 10.0x250mm Nachi L550","s":"Nachi LSD10.0x250","p":554000,"r":554000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-10-0x250mm-nachi-l550","d":10.0},{"id":2441,"n":"Mũi Khoan Dài 9.0x250mm Nachi L550","s":"Nachi LSD9.0x250","p":512000,"r":512000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-9-0x250mm-nachi-l550","d":9.0},{"id":2440,"n":"Mũi Khoan Dài 8.0x250mm Nachi L550","s":"Nachi LSD8.0x250","p":415000,"r":415000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-8-0x250mm-nachi-l550","d":8.0},{"id":2439,"n":"Mũi Khoan Dài 7.0x250mm Nachi L550","s":"Nachi LSD7.0x250","p":351000,"r":351000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-7-0x250mm-nachi-l550","d":7.0},{"id":2438,"n":"Mũi Khoan Dài 6.0x250mm Nachi L550","s":"Nachi LSD6.0x250","p":290000,"r":290000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-6-0x250mm-nachi-l550","d":6.0},{"id":2437,"n":"Mũi Khoan Dài 5.0x250mm Nachi L550","s":"Nachi LSD5.0x250","p":247000,"r":247000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-5-0x250mm-nachi-l550","d":5.0},{"id":2436,"n":"Mũi Khoan Dài 4.0x250mm Nachi L550","s":"Nachi LSD4.0x250","p":193000,"r":193000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-4-0x250mm-nachi-l550","d":4.0},{"id":2435,"n":"Mũi Khoan Dài 10.0x200mm Nachi L550","s":"Nachi LSD10.0x200","p":458000,"r":458000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-10-0x200mm-nachi-l550","d":10.0},{"id":2434,"n":"Mũi Khoan Dài 9.0x200mm Nachi L550","s":"Nachi LSD9.0x200","p":389000,"r":389000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-9-0x200mm-nachi-l550","d":9.0},{"id":2433,"n":"Mũi Khoan Dài 8.0x200mm Nachi L550","s":"Nachi LSD8.0x200","p":329000,"r":329000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-8-0x200mm-nachi-l550","d":8.0},{"id":2432,"n":"Mũi Khoan Dài 7.0x200mm Nachi L550","s":"Nachi LSD7.0x200","p":268000,"r":268000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-7-0x200mm-nachi-l550","d":7.0},{"id":2431,"n":"Mũi Khoan Dài 6.0x200mm Nachi L550","s":"Nachi LSD6.0x200","p":232000,"r":232000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-6-0x200mm-nachi-l550","d":6.0},{"id":2430,"n":"Mũi Khoan Dài 5.0x200mm Nachi L550","s":"Nachi LSD5.0x200","p":167000,"r":167000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-5-0x200mm-nachi-l550","d":5.0},{"id":2429,"n":"Mũi Khoan Dài 4.0x200mm Nachi L550","s":"Nachi LSD4.0x200","p":158000,"r":158000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-4-0x200mm-nachi-l550","d":4.0},{"id":2428,"n":"Mũi Khoan Dài 3.0x200mm Nachi L550","s":"Nachi LSD3.0x200","p":129000,"r":129000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-3-0x200mm-nachi-l550","d":3.0},{"id":2427,"n":"Mũi Khoan Dài 6.0x150mm Nachi L550","s":"Nachi LSD6.0x150","p":161000,"r":161000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-6-0x150mm-nachi-l550","d":6.0},{"id":2426,"n":"Mũi Khoan Dài 5.0x150mm Nachi L550","s":"Nachi LSD5.0x150","p":124000,"r":124000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-5-0x150mm-nachi-l550","d":5.0},{"id":2425,"n":"Mũi Khoan Dài 4.0x150mm Nachi L550","s":"Nachi LSD4.0x150","p":103000,"r":103000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-4-0x150mm-nachi-l550","d":4.0},{"id":2424,"n":"Mũi Khoan Dài 3.0x150mm Nachi L550","s":"Nachi LSD3.0x150","p":98000,"r":98000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-3-0x150mm-nachi-l550","d":3.0},{"id":2423,"n":"Mũi Khoan Dài 2.0x150mm Nachi L550","s":"Nachi LSD2.0x150","p":152000,"r":152000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-2-0x150mm-nachi-l550","d":2.0},{"id":2422,"n":"Mũi Khoan Dài 3.0x100mm Nachi L550","s":"Nachi LSD3.0x100","p":59000,"r":59000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-3-0x100mm-nachi-l550","d":3.0},{"id":2421,"n":"Mũi Khoan Dài 2.0x100mm Nachi L550","s":"Nachi LSD2.0x100","p":86000,"r":86000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-2-0x100mm-nachi-l550","d":2.0},{"id":2420,"n":"Mũi Khoan Dài 1.0x100mm Nachi L550","s":"Nachi LSD1.0x100","p":141000,"r":141000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-1-0x100mm-nachi-l550","d":1.0},{"id":2419,"n":"Mũi Khoan Dài 1.0x75mm Nachi","s":"Nachi LSD1.0x75","p":103000,"r":103000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-dai-1-0x75mm-nachi-l550","d":1.0},{"id":2418,"n":"Mũi Khoan Inox 13mm Nachi L6520","s":"COSD13.0","p":351000,"r":351000,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-13mm-nachi-l6520","d":13.0},{"id":2417,"n":"Mũi Khoan Inox 11mm Nachi L6520","s":"COSD11.0","p":256000,"r":256000,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-11mm-nachi-l6520","d":11.0},{"id":2416,"n":"Mũi Khoan Inox 9mm Nachi L6520","s":"COSD9.0","p":163000,"r":163000,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-9mm-nachi-l6520","d":9.0},{"id":2415,"n":"Mũi Khoan Inox 8mm Nachi L6520","s":"COSD8.0","p":128000,"r":128000,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-8mm-nachi-l6520","d":8.0},{"id":2414,"n":"Mũi Khoan Inox 7mm Nachi L6520","s":"COSD7.0","p":101000,"r":101000,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-7mm-nachi-l6520","d":7.0},{"id":2413,"n":"Mũi Khoan Inox 6mm Nachi L6520","s":"COSD6.0","p":78000,"r":78000,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-6mm-nachi-l6520","d":6.0},{"id":2412,"n":"Mũi Khoan Inox 5mm Nachi L6520","s":"COSD5.0","p":61000,"r":61000,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-5mm-nachi-l6520","d":5.0},{"id":2409,"n":"Mũi Khoan 17 Ly (17mm) Nachi Chính Hãng","s":"Nachi NSD17.0","p":671000,"r":671000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-17-ly-17mm-nachi-chinh-hang","d":17.0},{"id":2408,"n":"Mũi Khoan 16 Ly (16mm) Nachi Chính Hãng","s":"Nachi NSD16.0","p":593000,"r":593000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-16-ly-16mm-nachi-chuyen-sat","d":16.0},{"id":2407,"n":"Mũi Khoan 15 Ly (15mm) Nachi Chính Hãng","s":"Nachi NSD15.0","p":532000,"r":532000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-15-ly-15mm-nachi-chinh-hang","d":15.0},{"id":2406,"n":"Mũi Khoan 14 Ly (14mm) Nachi Chính Hãng","s":"Nachi NSD14.0","p":462000,"r":462000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-14-ly-14mm-nachi-chinh-hang","d":14.0},{"id":2405,"n":"Mũi Khoan 13 Ly (13mm) Nachi Chính Hãng","s":"Nachi NSD13.0","p":237000,"r":237000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-13-ly-13mm-nachi-chinh-hang","d":13.0},{"id":2404,"n":"Mũi Khoan 11 Ly (11mm) Nachi Chính Hãng","s":"Nachi NSD11.0","p":179000,"r":179000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-11-ly-11mm-nachi-chinh-hang","d":11.0},{"id":2403,"n":"Mũi Khoan 9 Ly (9mm) Nachi Chính Hãng","s":"Nachi NSD9.0","p":107000,"r":107000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-9-ly-9mm-nachi-chinh-hang","d":9.0},{"id":2402,"n":"Mũi Khoan 7 Ly (7mm) Nachi Chính Hãng","s":"Nachi NSD7.0","p":67000,"r":67000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-7-ly-7mm-nachi-chinh-hang","d":7.0},{"id":1978,"n":"Mũi Khoan Inox 12mm Nachi L6520","s":"COSD12.0","p":307000,"r":355000,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-12mm-nachi-l6520","d":12.0},{"id":1977,"n":"Mũi Khoan Inox 2mm Nachi L6520","s":"COSD2.0","p":32000,"r":35500,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-2mm-nachi-l6520","d":2.0},{"id":1976,"n":"Mũi Khoan Inox 3.5mm Nachi L6520","s":"COSD3.5","p":40000,"r":45500,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-3-5mm-nachi-l6520","d":3.5},{"id":1975,"n":"Mũi Khoan Inox 1mm Nachi L6520","s":"COSD1.0","p":32000,"r":35500,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-1mm-nachi-l6520","d":1.0},{"id":1974,"n":"Mũi Khoan Inox 3mm Nachi L6520","s":"COSD3.0","p":32000,"r":35500,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-3mm-nachi-l6520","d":3.0},{"id":1973,"n":"Mũi Khoan Inox 10mm Nachi L6520","s":"COSD10.0","p":245500,"r":245500,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-10mm-nachi-l6520","d":10.0},{"id":1972,"n":"Mũi Khoan Inox 4mm Nachi L6520","s":"COSD4.0","p":44000,"r":45500,"b":"Nachi","c":[810,811,888,817,819],"i":"pd33ad63f","g":"mui-khoan-inox-4mm-nachi-l6520","d":4.0},{"id":1971,"n":"Mũi Khoan Inox Nachi L6520 (List 6520)","s":"List 6520","p":29000,"r":32500,"b":"Nachi","c":[810,811,888,817,819],"i":"p2bfe8a00","g":"mui-khoan-inox-nachi-l6520"},{"id":1970,"n":"Mũi Khoan 5 Ly (5mm) Nachi Chính Hãng","s":"Nachi NSD5.0","p":42000,"r":56000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-5-ly-5mm-nachi-chinh-hang","d":5.0},{"id":1969,"n":"Mũi Khoan 12 Ly (12mm) Nachi Chính Hãng","s":"Nachi NSD12.0","p":210000,"r":260000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-12-ly-12mm-nachi-chinh-hang","d":12.0},{"id":1968,"n":"Mũi Khoan 2 Ly (2mm) Nachi Chính Hãng","s":"Nachi NSD2.0","p":26000,"r":30000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-2-ly-2mm-nachi-2","d":2.0},{"id":1967,"n":"Mũi Khoan 10 Ly (10mm) Nachi Chính Hãng","s":"Nachi NSD10.0","p":139000,"r":159000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-10-ly-10mm-nachi-chinh-hang","d":10.0},{"id":1959,"n":"Mũi Khoan 4 Ly (4mm) Nachi Chính Hãng","s":"Nachi NSD4.0","p":33000,"r":39000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-4-ly-4mm-nachi-chinh-hang","d":4.0},{"id":1958,"n":"Mũi Khoan 1 Ly (1mm) Nachi Chính Hãng","s":"Nachi NSD1.0","p":24000,"r":27000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-1-ly","d":1.0},{"id":1957,"n":"Mũi Khoan 8 Ly (8mm) Nachi Chính Hãng","s":"Nachi NSD8.0","p":103000,"r":119000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-8-ly-8mm-nachi-chinh-hang","d":8.0},{"id":1956,"n":"Mũi Khoan 3 Ly (3mm) Nachi Chính Hãng","s":"Nachi NSD3.0","p":27000,"r":29000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-3-ly","d":3.0},{"id":1955,"n":"Mũi Khoan 6 Ly (6mm) Nachi Chính Hãng","s":"Nachi NSD6.0","p":60000,"r":71000,"b":"Nachi","c":[810,811,817,818,819],"i":"p68eb584f","g":"mui-khoan-6-ly-6mm-nachi-chuyen-sat","d":6.0},{"id":924,"n":"Mũi Khoan Nachi List 550 LSD","s":"Nachi L550","p":55500,"r":55500,"b":"Nachi","c":[810,811,817,818,819],"i":"pf60f85a9","g":"mui-khoan-nachi-list-550-lsd"},{"id":923,"n":"Mũi Khoan Nachi L500","s":"Nachi L500","p":19000,"r":19000,"b":"Nachi","c":[810,811,817,818,819],"i":"pf259775a","g":"mui-khoan-nachi-l500"},{"id":779,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 29 Unika Loại VC","s":"Unika ES-V29ST","p":1086300,"r":1086300,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-29-unika-loai-vc","d":29.0},{"id":787,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 32 Unika Loại RC","s":"Unika ES-R32ST","p":1108300,"r":1108300,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-32-unika-loai-rc","d":32.0},{"id":795,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 35 Unika Loại DC","s":"Unika ES-D35ST","p":2055600,"r":2055600,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-35-unika-loai-dc","d":35.0},{"id":803,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 70 Unika Loại DC","s":"Unika ES-D70ST","p":2835300,"r":2835300,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-70-unika-loai-dc","d":70.0},{"id":811,"n":"Mũi Khoan Bê Tông Phi 22 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX22.0x340","p":765000,"r":765000,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-22-unika-loai-sds-max-ux","d":22.0},{"id":819,"n":"Mũi Khoan Bê Tông Phi 35 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX, chuôi dài)","s":"SMUXL35.0x540","p":1944600,"r":1944600,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-35-unika-loai-sds-max-ux","d":35.0},{"id":831,"n":"Mũi Khoan Bê Tông Phi 17 Unika SDSMAX17.0x305 (chuôi SDS-MAX)","s":"SDSMAX17.0x305","p":456000,"r":456000,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-17-unika-sdsmax17-0x305","d":17.0},{"id":852,"n":"Mũi Khoan Bê Tông Phi 6 Unika SDSK6.0x160 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK6.0x160","p":31800,"r":31800,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-6-unika-sdsk6-0x160","d":6.0},{"id":860,"n":"Mũi Khoan Bê Tông Phi 18 Unika SDSK18.0x210 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK18.0x210","p":80000,"r":80000,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-18-unika-sdsk18-0x210","d":18.0},{"id":868,"n":"Mũi Khoan Bê Tông Phi 3.8 Unika BJ3.8×95 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ3.8×95","p":49600,"r":49600,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-3-8-unika-bj3-8x95","d":3.8},{"id":876,"n":"Mũi Khoan Bê Tông Phi 6 Unika BJ6.0x100 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ6.0x100","p":54400,"r":54400,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-6-unika-bj6-0x100","d":6.0},{"id":884,"n":"Mũi Khoan Đa Năng Phi 6 Unika MJ6.0x100 (Chuôi Lục Giác Loại MJ)","s":"Unika MJ6.0x100","p":54900,"r":54900,"b":"Unika","c":[810,811,806,814,815],"i":"pbdff47b0","g":"mui-khoan-da-nang-phi-6-unika-mj6-0x100","d":6.0},{"id":820,"n":"Mũi Khoan Tháp Unika SPQ-412 (9 tầng, đường kính từ 4 -> 12mm)","s":"Unika SPQ-412","p":731000,"r":807500,"b":"Unika","c":[810,811,812],"i":"p75c5f9ef","g":"mui-khoan-thap-unika-spq-412","d":12.0},{"id":841,"n":"Mũi Khoan Kính Phi 8 Unika DJW8.0x60S","s":"Unika DJW8.0x60S","p":449400,"r":449400,"b":"Unika","c":[810,811,813],"i":"p34eeb9e5","g":"mui-khoan-kinh-phi-8-unika-djw8-0x60s","d":8.0},{"id":849,"n":"Mũi Khoan Kính Phi 35 Unika DJW35.0x76S","s":"Unika DJW35.0x76S","p":881000,"r":881000,"b":"Unika","c":[810,811,813],"i":"p34eeb9e5","g":"mui-khoan-kinh-phi-35-unika-djw35-0x76s","d":35.0},{"id":896,"n":"Mũi Khoan Gạch Men Phi 4.5 Unika TJ4.5×95 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ4.5×95","p":50600,"r":50600,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-4-5-unika-tj4-5x95","d":4.5},{"id":904,"n":"Mũi Khoan Tường Gạch Phi 2.5 Unika RJ2.5×90 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ2.5×90","p":43800,"r":43800,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-2-5-unika-rj2-5x90","d":2.5},{"id":912,"n":"Mũi Khoan Tường Gạch Phi 7 Unika RJ7.0x115 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ7.0x115","p":71800,"r":71800,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-7-unika-rj7-0x115","d":7.0},{"id":920,"n":"Mũi Khoan Từ Hợp Kim Unika MX100N (chiều sâu cắt 100mm)","s":"Unika MX100N","p":1823000,"r":1823000,"b":"Unika","c":[810,811,816],"i":"p8cf7087c","g":"mui-khoan-tu-hop-kim-unika-mx100n","d":100.0},{"id":780,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 32 Unika Loại VC","s":"Unika ES-V32ST","p":1108300,"r":1108300,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-32-unika-loai-vc","d":32.0},{"id":788,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 35 Unika Loại RC","s":"Unika ES-R35ST","p":1123400,"r":1123400,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-35-unika-loai-rc","d":35.0},{"id":796,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 38 Unika Loại DC","s":"Unika ES-D38ST","p":2055600,"r":2055600,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-38-unika-loai-dc","d":38.0},{"id":804,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 90 Unika Loại DC","s":"Unika ES-D90ST","p":4422000,"r":4422000,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-90-unika-loai-dc","d":90.0},{"id":812,"n":"Mũi Khoan Bê Tông Phi 23 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX23.0x340","p":821000,"r":821000,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-23-unika-loai-sds-max-ux","d":23.0},{"id":824,"n":"Mũi Khoan Bê Tông Phi 10 Unika SDSMAX10.0x305 (chuôi SDS-MAX)","s":"SDSMAX10.0x305","p":435600,"r":435600,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-10-unika-sdsmax10-0x305","d":10.0},{"id":832,"n":"Mũi Khoan Bê Tông Phi 18 Unika SDSMAX18.0x305 (chuôi SDS-MAX)","s":"SDSMAX18.0x305","p":473800,"r":473800,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-18-unika-sdsmax18-0x305","d":18.0},{"id":853,"n":"Mũi Khoan Bê Tông Phi 7 Unika SDSK7.0x160 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK7.0x160","p":34100,"r":34100,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-7-unika-sdsk7-0x160","d":7.0},{"id":861,"n":"Mũi Khoan Bê Tông Phi 20 Unika SDSK20.0x210 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK20.0x210","p":95000,"r":95000,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-20-unika-sdsk20-0x210","d":20.0},{"id":869,"n":"Mũi Khoan Bê Tông Phi 4 Unika BJ4.0x95 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ4.0x95","p":49600,"r":49600,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-4-unika-bj4-0x95","d":4.0},{"id":877,"n":"Mũi Khoan Đa Năng Phi 3 Unika MJ3.0x90 (Chuôi Lục Giác Loại MJ)","s":"Unika MJ3.0x90","p":45100,"r":45100,"b":"Unika","c":[810,811,806,814,815],"i":"pbdff47b0","g":"mui-khoan-da-nang-phi-3-unika-mj3-0x90","d":3.0},{"id":885,"n":"Mũi Khoan Đa Năng Phi 7 Unika MJ7.0x115 (Chuôi Lục Giác Loại MJ)","s":"Unika MJ7.0x115","p":73600,"r":73600,"b":"Unika","c":[810,811,806,814,815],"i":"pbdff47b0","g":"mui-khoan-da-nang-phi-7-unika-mj7-0x115","d":7.0},{"id":821,"n":"Mũi Khoan Tháp Unika SPQ-422 (10 tầng, đường kính từ 4 -> 22mm)","s":"Unika SPQ-422","p":1120000,"r":1297000,"b":"Unika","c":[810,811,812],"i":"p75c5f9ef","g":"mui-khoan-thap-unika-spq-422","d":22.0},{"id":842,"n":"Mũi Khoan Kính Phi 10 Unika DJW10.0x60S","s":"Unika DJW10.0x60S","p":472400,"r":472400,"b":"Unika","c":[810,811,813],"i":"p34eeb9e5","g":"mui-khoan-kinh-phi-10-unika-djw10-0x60s","d":10.0},{"id":889,"n":"Mũi Khoan Gạch Men Phi 3 Unika TJ3.0x90 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ3.0x90","p":48000,"r":48000,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-3-unika-tj3-0x90","d":3.0},{"id":897,"n":"Mũi Khoan Gạch Men Phi 4.8 Unika TJ4.8×95 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ4.8×95","p":54000,"r":54000,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-4-8-unika-tj4-8x95","d":4.8},{"id":905,"n":"Mũi Khoan Tường Gạch Phi 2.8 Unika RJ2.8×90 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ2.8×90","p":43800,"r":43800,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-2-8-unika-rj2-8x90","d":2.8},{"id":913,"n":"Mũi Khoan Tường Gạch Phi 8 Unika RJ8.0x115 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ8.0x115","p":76500,"r":76500,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-8-unika-rj8-0x115","d":8.0},{"id":921,"n":"Mũi Khoan Từ Hợp Kim Unika MX75N (chiều sâu cắt 75mm)","s":"Unika MX75N","p":925000,"r":925000,"b":"Unika","c":[810,811,816],"i":"p8cf7087c","g":"mui-khoan-tu-hop-kim-unika-mx75n","d":75.0},{"id":781,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 35 Unika Loại VC","s":"Unika ES-V35ST","p":1123400,"r":1123400,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-35-unika-loai-vc","d":35.0},{"id":789,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 38 Unika Loại RC","s":"Unika ES-R38ST","p":1174300,"r":1174300,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-38-unika-loai-rc","d":38.0},{"id":797,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 40 Unika Loại DC","s":"Unika ES-D40ST","p":2204100,"r":2204100,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-40-unika-loai-dc","d":40.0},{"id":805,"n":"Mũi Khoan Bê Tông Phi 16 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX16.0x340","p":624300,"r":624300,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-16-unika-loai-sds-max-ux","d":16.0},{"id":813,"n":"Mũi Khoan Bê Tông Phi 24 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX24.0x340","p":858000,"r":858000,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-24-unika-loai-sds-max-ux-luoi-cat-chu-thap-chuoi-sds-max","d":24.0},{"id":825,"n":"Mũi Khoan Bê Tông Phi 11 Unika SDSMAX11.0x305 (chuôi SDS-MAX)","s":"SDSMAX11.0x305","p":346300,"r":346300,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-11-unika-sdsmax11-0x305","d":11.0},{"id":833,"n":"Mũi Khoan Bê Tông Phi 19 Unika SDSMAX19.0x305 (chuôi SDS-MAX)","s":"SDSMAX19.0x305","p":511100,"r":511100,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-19-unika-sdsmax19-0x305","d":19.0},{"id":854,"n":"Mũi Khoan Bê Tông Phi 8 Unika SDSK8.0x160 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK8.0x160","p":34100,"r":34100,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-8-unika-sdsk8-0x160","d":8.0},{"id":862,"n":"Mũi Khoan Bê Tông Phi 22 Unika SDSK22.0x210 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK22.0x210","p":128800,"r":128800,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-22-unika-sdsk22-0x210","d":22.0},{"id":870,"n":"Mũi Khoan Bê Tông Phi 4.3 Unika BJ4.3×95 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ4.3×95","p":49600,"r":49600,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-4-3-unika-bj4-3x95","d":4.3},{"id":878,"n":"Mũi Khoan Đa Năng Phi 3.2 Unika MJ3.2×90 (Chuôi Lục Giác Loại MJ)","s":"Unika MJ3.2×90","p":45100,"r":45100,"b":"Unika","c":[810,811,806,814,815],"i":"pbdff47b0","g":"mui-khoan-da-nang-phi-3-2-unika-mj3-2x90","d":3.2},{"id":886,"n":"Mũi Khoan Đa Năng Phi 8 Unika MJ8.0x115 (Chuôi Lục Giác Loại MJ)","s":"Unika MJ8.0x115","p":88000,"r":88000,"b":"Unika","c":[810,811,806,814,815],"i":"pbdff47b0","g":"mui-khoan-da-nang-phi-8-unika-mj8-0x115","d":8.0},{"id":822,"n":"Mũi Khoan Tháp Unika SPQ-633ST (14 tầng, đường kính từ 6 -> 33mm)","s":"Unika SPQ-633ST","p":2007500,"r":2348000,"b":"Unika","c":[810,811,812],"i":"p75c5f9ef","g":"mui-khoan-thap-unika-spq-633st-14-tang-duong-kinh-tu-6-33mm","d":33.0},{"id":843,"n":"Mũi Khoan Kính Phi 12 Unika DJW12.0x60S","s":"Unika DJW12.0x60S","p":498900,"r":498900,"b":"Unika","c":[810,811,813],"i":"p34eeb9e5","g":"mui-khoan-kinh-phi-12-unika-djw12-0x60s","d":12.0},{"id":890,"n":"Mũi Khoan Gạch Men Phi 3.2 Unika TJ3.2×90 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ3.2×90","p":48000,"r":48000,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-3-2-unika-tj3-2x90","d":3.2},{"id":898,"n":"Mũi Khoan Gạch Men Phi 5 Unika TJ5.0x95 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ5.0x95","p":54000,"r":54000,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-5-unika-tj5-0x95","d":5.0},{"id":906,"n":"Mũi Khoan Tường Gạch Phi 3 Unika RJ3.0x90 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ3.0x90","p":43800,"r":43800,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-3-unika-rj3-0x90","d":3.0},{"id":914,"n":"Mũi Khoan Tường Gạch Phi 9 Unika RJ9.0x115 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ9.0x115","p":95600,"r":95600,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-9-unika-rj9-0x115","d":9.0},{"id":922,"n":"Mũi Khoan Từ Hợp Kim Unika MX25N (chiều sâu cắt 25mm)","s":"Unika MX25N","p":631000,"r":631000,"b":"Unika","c":[810,811,816],"i":"p8cf7087c","g":"mui-khoan-tu-hop-kim-unika-mx25n","d":25.0},{"id":782,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 38 Unika Loại VC","s":"Unika ES-V38ST","p":1174300,"r":1174300,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-38-unika-loai-vc","d":38.0},{"id":790,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 40 Unika Loại RC","s":"Unika ES-R40ST","p":1243000,"r":1243000,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-40-unika-loai-rc","d":40.0},{"id":798,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 45 Unika Loại DC","s":"Unika ES-D45ST","p":2204100,"r":2204100,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-45-unika-loai-dc","d":45.0},{"id":806,"n":"Mũi Khoan Bê Tông Phi 16.5 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX16.5×340","p":624300,"r":624300,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-16-5-unika-loai-sds-max-ux","d":16.5},{"id":814,"n":"Mũi Khoan Bê Tông Phi 25 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX25.0x340","p":858000,"r":858000,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-25-unika-loai-sds-max-ux","d":25.0},{"id":826,"n":"Mũi Khoan Bê Tông Phi 12 Unika SDSMAX12.0x305 (chuôi SDS-MAX)","s":"SDSMAX12.0x305","p":359400,"r":359400,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-12-unika-sdsmax12-0x305","d":12.0},{"id":834,"n":"Mũi Khoan Bê Tông Phi 20 Unika SDSMAX20.0x305 (chuôi SDS-MAX)","s":"SDSMAX20.0x305","p":547600,"r":547600,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-20-unika-sdsmax20-0x305","d":20.0},{"id":855,"n":"Mũi Khoan Bê Tông Phi 9 Unika SDSK9.0x160 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK9.0x160","p":36300,"r":36300,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-9-unika-sdsk9-0x160","d":9.0},{"id":863,"n":"Mũi Khoan Bê Tông Phi 25 Unika SDSK25.0x210 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK25.0x210","p":168800,"r":168800,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-25-unika-sdsk25-0x210","d":25.0},{"id":871,"n":"Mũi Khoan Bê Tông Phi 4.5 Unika BJ4.5×95 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ4.5×95","p":49600,"r":49600,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-4-5-unika-bj4-5x95","d":4.5},{"id":879,"n":"Mũi Khoan Đa Năng Phi 3.4 Unika MJ3.4×90 (Chuôi Lục Giác Loại MJ)","s":"Unika MJ3.4×90","p":45500,"r":45500,"b":"Unika","c":[810,811,806,814,815],"i":"pbdff47b0","g":"mui-khoan-da-nang-phi-3-4-unika-mj3-4x90","d":3.4},{"id":887,"n":"Mũi Khoan Đa Năng Phi 9 Unika MJ9.0x135 (Chuôi Lục Giác Loại MJ)","s":"Unika MJ9.0x135","p":103600,"r":103600,"b":"Unika","c":[810,811,806,814,815],"i":"pbdff47b0","g":"mui-khoan-da-nang-phi-9-unika-mj9-0x135","d":9.0},{"id":823,"n":"Mũi Khoan Tháp Makita D-46458 (chuôi lục giác, 4-12mm)","s":"Makita D-46458","p":345000,"r":345000,"b":"Makita","c":[810,811,812],"i":"p94db0035","g":"mui-khoan-thap-makita-d-46458"},{"id":844,"n":"Mũi Khoan Kính Phi 15 Unika DJW15.0x60S","s":"Unika DJW15.0x60S","p":626900,"r":626900,"b":"Unika","c":[810,811,813],"i":"p34eeb9e5","g":"mui-khoan-kinh-phi-15-unika-djw15-0x60s","d":15.0},{"id":891,"n":"Mũi Khoan Gạch Men Phi 3.4 Unika TJ3.4×90 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ3.4×90","p":48000,"r":48000,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-3-4-unika-tj3-4x90","d":3.4},{"id":899,"n":"Mũi Khoan Gạch Men Phi 5.3 Unika TJ5.3×100 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ5.3×100","p":58500,"r":58500,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-5-3-unika-tj5-3x100","d":5.3},{"id":907,"n":"Mũi Khoan Tường Gạch Phi 3.2 Unika RJ3.2×90 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ3.2×90","p":47600,"r":47600,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-3-2-unika-rj3-2x90","d":3.2},{"id":915,"n":"Mũi Khoan Tường Gạch Phi 10 Unika RJ10.0x135 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ10.0x135","p":99600,"r":99600,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-10-unika-rj10-0x135","d":10.0},{"id":783,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 90 Unika Loại VC","s":"Unika ES-V90ST","p":3092400,"r":3092400,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-90-unika-loai-vc","d":90.0},{"id":791,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 90 Unika Loại RC","s":"Unika ES-R90ST","p":3092400,"r":3092400,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-90-unika-loai-rc","d":90.0},{"id":799,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 50 Unika Loại DC","s":"Unika ES-D50ST","p":2204100,"r":2204100,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-50-unika-loai-dc","d":50.0},{"id":807,"n":"Mũi Khoan Bê Tông Phi 17 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX17.0x340","p":624300,"r":624300,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-17-unika-loai-sds-max-ux","d":17.0},{"id":815,"n":"Mũi Khoan Bê Tông Phi 26 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX26.0x340","p":956800,"r":956800,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-26-unika-loai-sds-max-ux-luoi-cat-chu-thap-chuoi-sds-max","d":26.0},{"id":827,"n":"Mũi Khoan Bê Tông Phi 13 Unika SDSMAX13.0x305 (chuôi SDS-MAX)","s":"SDSMAX13.0x305","p":390500,"r":390500,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-13-unika-sdsmax13-0x305-chuoi-sds-max","d":13.0},{"id":835,"n":"Mũi Khoan Bê Tông Phi 22 Unika SDSMAX22.0x305 (chuôi SDS-MAX)","s":"SDSMAX22.0x305","p":609600,"r":609600,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-22-unika-sdsmax22-0x305","d":22.0},{"id":856,"n":"Mũi Khoan Bê Tông Phi 10 Unika SDSK10.0x160 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK10.0x160","p":36300,"r":36300,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-10-unika-sdsk10-0x160","d":10.0},{"id":864,"n":"Mũi Khoan Bê Tông Phi 3 Unika BJ3.0x90 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ3.0x90","p":46400,"r":46400,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-3-unika-bj3-0x90","d":3.0},{"id":872,"n":"Mũi Khoan Bê Tông Phi 4.8 Unika BJ4.8×95 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ4.8×95","p":49600,"r":49600,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-4-8-unika-bj4-8x95","d":4.8},{"id":847,"n":"Mũi Khoan Kính Phi 30 Unika DJW30.0x76S","s":"Unika DJW30.0x76S","p":870800,"r":870800,"b":"Unika","c":[810,811,813],"i":"p34eeb9e5","g":"mui-khoan-kinh-phi-30-unika-djw30-0x76s","d":30.0},{"id":894,"n":"Mũi Khoan Gạch Men Phi 4 Unika TJ4.0x95 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ4.0x95","p":50600,"r":50600,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-4-unika-tj4-0x95","d":4.0},{"id":902,"n":"Mũi Khoan Gạch Men Phi 6.4 Unika TJ6.4×100 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ6.4×100","p":64300,"r":64300,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-6-4-unika-tj6-4x100","d":6.4},{"id":910,"n":"Mũi Khoan Tường Gạch Phi 5 Unika RJ5.0x95 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ5.0x95","p":48000,"r":48000,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-5-unika-rj5-0x95","d":5.0},{"id":918,"n":"Mũi Khoan Tường Gạch Phi 5 Unika RJL5.0x150 (Chuôi Lục Giác Loại RJ Dài 150mm)","s":"Unika RJL5.0x150","p":62000,"r":62000,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-5-unika-rjl5-0x150","d":5.0},{"id":778,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 25 Unika Loại VC","s":"Unika ES-V25ST","p":1080800,"r":1080800,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-25-unika-loai-vc","d":25.0},{"id":786,"n":"Mũi Khoan Rút Lõi Tường Gạch Phi 29 Unika Loại RC","s":"Unika ES-R29ST","p":1086300,"r":1086300,"b":"Unika","c":[806,807,808],"i":"pccbc3d71","g":"mui-khoan-rut-loi-tuong-gach-phi-29-unika-loai-rc","d":29.0},{"id":794,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 32 Unika Loại DC","s":"Unika ES-D32ST","p":1746300,"r":1746300,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-32-unika-loai-dc","d":32.0},{"id":802,"n":"Mũi Khoan Rút Lõi Bê Tông Phi 65 Unika Loại DC","s":"Unika ES-D65ST","p":2659300,"r":2659300,"b":"Unika","c":[806,807,809],"i":"ped1d4b75","g":"mui-khoan-rut-loi-be-tong-phi-65-unika-loai-dc","d":65.0},{"id":810,"n":"Mũi Khoan Bê Tông Phi 20 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX20.0x340","p":685300,"r":685300,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-20-unika-loai-sds-max-ux-luoi-cat-chu-thap-chuoi-sds-max","d":20.0},{"id":818,"n":"Mũi Khoan Bê Tông Phi 32 Unika Loại SDS-MAX UX (lưỡi cắt chữ thập, chuôi SDS-MAX)","s":"SMUX32.0x340","p":1336400,"r":1336400,"b":"Unika","c":[810,811,806],"i":"p3de36eaa","g":"mui-khoan-be-tong-phi-32-unika-loai-sds-max-ux","d":32.0},{"id":830,"n":"Mũi Khoan Bê Tông Phi 16 Unika SDSMAX16.0x305 (chuôi SDS-MAX)","s":"SDSMAX16.0x305","p":438900,"r":438900,"b":"Unika","c":[810,811,806],"i":"p36cdd7ef","g":"mui-khoan-be-tong-phi-16-unika-sdsmax16-0x305","d":16.0},{"id":851,"n":"Mũi Khoan Bê Tông Phi 5 Unika SDSK5.0x160 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK5.0x160","p":31800,"r":31800,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-5-unika-sdsk5-0x160","d":5.0},{"id":859,"n":"Mũi Khoan Bê Tông Phi 16 Unika SDSK16.0x160 (Chuôi SDS-Plus Loại SDSK)","s":"SDSK16.0x160","p":55900,"r":55900,"b":"Unika","c":[810,811,806],"i":"pfd66c6ba","g":"mui-khoan-be-tong-phi-16-unika-sdsk16-0x160","d":16.0},{"id":867,"n":"Mũi Khoan Bê Tông Phi 3.5 Unika BJ3.5×90 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ3.5×90","p":46400,"r":46400,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-3-5-unika-bj3-5x90","d":3.5},{"id":875,"n":"Mũi Khoan Bê Tông Phi 5.5 Unika BJ5.5×100 (Chuôi Lục Giác Loại BJ)","s":"Unika BJ5.5×100","p":54400,"r":54400,"b":"Unika","c":[810,811,806],"i":"p55e5d091","g":"mui-khoan-be-tong-phi-5-5-unika-bj5-5x100","d":5.5},{"id":883,"n":"Mũi Khoan Đa Năng Phi 5 Unika MJ5.0x95 (Chuôi Lục Giác Loại MJ)","s":"Unika MJ5.0x95","p":51000,"r":51000,"b":"Unika","c":[810,811,806,814,815],"i":"pbdff47b0","g":"mui-khoan-da-nang-phi-5-unika-mj5-0x95","d":5.0},{"id":840,"n":"Mũi Khoan Kính 7mm Unika DJW7.0x60S","s":"Unika DJW7.0x60S","p":433900,"r":433900,"b":"Unika","c":[810,811,813],"i":"p34eeb9e5","g":"mui-khoan-kinh-7mm-unika-djw7-0x60s","d":7.0},{"id":848,"n":"Mũi Khoan Kính Phi 32 Unika DJW32.0x76S","s":"Unika DJW32.0x76S","p":874400,"r":874400,"b":"Unika","c":[810,811,813],"i":"p34eeb9e5","g":"mui-khoan-kinh-phi-32-unika-djw32-0x76s","d":32.0},{"id":895,"n":"Mũi Khoan Gạch Men Phi 4.3 Unika TJ4.3×95 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ4.3×95","p":50600,"r":50600,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-4-3-unika-tj4-3x95","d":4.3},{"id":903,"n":"Mũi Khoan Gạch Men Phi 6.5 Unika TJ6.5×100 (Chuôi Lục Giác Loại TJ)","s":"Unika TJ6.5×100","p":64300,"r":64300,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-gach-men-phi-6-5-unika-tj6-5x100","d":6.5},{"id":911,"n":"Mũi Khoan Tường Gạch Phi 6 Unika RJ6.0x100 (Chuôi Lục Giác Loại RJ)","s":"Unika RJ6.0x100","p":51000,"r":51000,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-6-unika-rj6-0x100","d":6.0},{"id":919,"n":"Mũi Khoan Tường Gạch Phi 6 Unika RJL6.0x150 (Chuôi Lục Giác Loại RJ Dài 150mm)","s":"Unika RJL6.0x150","p":66800,"r":66800,"b":"Unika","c":[810,811,814],"i":"p6f5fd61c","g":"mui-khoan-tuong-gach-phi-6-unika-rjl6-0x150","d":6.0},{"id":1401,"n":"Băng Keo 2 Mặt Mỏng Chịu Nhiệt 3M 467MP (10MM x 55M)","s":"3M 467MP (10MM x 55M)","p":90000,"r":90000,"b":"3M","c":[863,864,865],"i":"pdfc9bebf","g":"bang-keo-2-mat-mong-chiu-nhiet-3m-467mp-10mm-x-55m"},{"id":2327,"n":"Băng Keo 3M Scotch 681 (Thay thế 3M 610)","s":"3M Scotch 610-1","p":325000,"r":325000,"b":"3M","c":[863,864],"i":"pa0b59627","g":"bang-keo-3m-scotch-681"},{"id":2326,"n":"Băng Keo 1 Mặt Chịu Nhiệt 3M 8992","s":"VINYL 3M SCOTCHRAP-1-2-2-3","p":0,"r":0,"b":"3M","c":[863,864],"i":"p6a85ba50","g":"bang-keo-3m-8992"},{"id":2325,"n":"Keo Dán 3M Scotch Weld EW2030","s":"VINYL 3M SCOTCHRAP-1-2-3-1-1","p":0,"r":0,"b":"3M","c":[863,864],"i":"p177b6dd3","g":"keo-dan-3m-scotch-weld-ew2030"},{"id":2324,"n":"Keo Dán UV 3M LC-3200","s":"VINYL 3M SCOTCHRAP-1-2-3-1","p":0,"r":0,"b":"3M","c":[863,864],"i":"ped166102","g":"keo-dan-uv-3m-lc-3200"},{"id":2323,"n":"Băng Keo 2 Mặt 3M 9471LE","s":"VINYL 3M SCOTCHRAP-1-2-2-2-3-1","p":0,"r":0,"b":"3M","c":[863,864],"i":"p6996678c","g":"bang-keo-2-mat-3m-9471le"},{"id":2322,"n":"Băng Keo 2 Mặt 3M 9495LE","s":"VINYL 3M SCOTCHRAP-1-2-2-2-3","p":0,"r":0,"b":"3M","c":[863,864],"i":"pe2af9b6e","g":"bang-keo-2-mat-3m-9495le"},{"id":2321,"n":"Băng Keo Cách Điện 3M 1350F-1Y","s":"VINYL 3M SCOTCHRAP-1-2-2-2-2","p":0,"r":0,"b":"3M","c":[863,864],"i":"p47cb1a53","g":"bang-keo-dien-3m-1305f-1y"},{"id":2320,"n":"Băng Keo Điện 3M 44","s":"VINYL 3M SCOTCHRAP-1-2-2-2-1","p":0,"r":0,"b":"3M","c":[863,864],"i":"p3f43bcc2","g":"bang-keo-dien-3m-44"},{"id":2319,"n":"Băng Keo Điện 3M Supper 10","s":"VINYL 3M SCOTCHRAP-1-2-2-1-1","p":0,"r":0,"b":"3M","c":[863,864],"i":"p9526a76b","g":"bang-keo-dien-3m-super-10"},{"id":2318,"n":"Băng Keo Điện 3M 1076","s":"VINYL 3M SCOTCHRAP-1-2-2-2","p":0,"r":0,"b":"3M","c":[863,864],"i":"pf5c2c8f2","g":"bang-keo-dien-3m-1076"},{"id":2317,"n":"Băng Keo Điện 3M Mastic Scotch 2229","s":"VINYL 3M SCOTCHRAP-1-2-2-1","p":0,"r":0,"b":"3M","c":[863,864],"i":"p5643f7ae","g":"bang-keo-3m-mastic-scotch-2229"},{"id":2244,"n":"Mũi taro xoắn ISP M5X0.8 Yamawa SI75.0K","s":"SI75.0K","p":115000,"r":115000,"b":"Yamawa","c":[891,895],"i":"p742b6e9c","g":"mui-taro-xoan-isp-m5x0-8-yamawa-si75-0k"},{"id":2243,"n":"Mũi taro xoắn ISP M4X0.7 Yamawa SI74.0I","s":"SI74.0I","p":110000,"r":110000,"b":"Yamawa","c":[891,895],"i":"pb1c291e1","g":"mui-taro-xoan-isp-m4x0-7-yamawa-si74-0i"},{"id":2242,"n":"Mũi taro xoắn ISP M3X0.5 Yamawa SI73.0G","s":"SI73.0G","p":105000,"r":105000,"b":"Yamawa","c":[891,895],"i":"paae0334f","g":"mui-taro-xoan-isp-m3x0-5-yamawa-si73-0g"},{"id":2241,"n":"Mũi taro LA-HT P4 M24 X 1.5 1.5P Yamawa TY024OSLENA","s":"TY024OSLENA","p":1700000,"r":1700000,"b":"Yamawa","c":[891,895],"i":"pddf6a560","g":"mui-taro-la-ht-p4-m24-x-1-5-1-5p-yamawa-ty024oslena"},{"id":2240,"n":"Mũi taro LA-HT P5 M24 X 3 1.5P Yamawa TY024STLENA","s":"TY024STLENA","p":1700000,"r":1700000,"b":"Yamawa","c":[891,895],"i":"pc171dc90","g":"mui-taro-la-ht-p5-m24-x-3-1-5p-yamawa-ty024stlena"},{"id":2239,"n":"Mũi taro LA-HT P4 M22 X 1.5 1.5P Yamawa TY022OSLENA","s":"TY022OSLENA","p":1450000,"r":1450000,"b":"Yamawa","c":[891,895],"i":"pf27b06e7","g":"mui-taro-la-ht-p4-m22-x-1-5-1-5p-yamawa-ty022oslena"},{"id":2238,"n":"Mũi taro LA-HT P5 M22 X 2.5 1.5P Yamawa TY022RTLENA","s":"TY022RTLENA","p":1450000,"r":1450000,"b":"Yamawa","c":[891,895],"i":"p375b2e54","g":"mui-taro-la-ht-p5-m22-x-2-5-1-5p-yamawa-ty022rtlena"},{"id":2237,"n":"Mũi taro LA-HT P4 M20 X 1.5 1.5P Yamawa TY020OSLENA","s":"TY020OSLENA","p":1050000,"r":1050000,"b":"Yamawa","c":[891,895],"i":"pf7220477","g":"mui-taro-la-ht-p4-m20-x-1-5-1-5p-yamawa-ty020oslena"},{"id":2236,"n":"Mũi taro LA-HT P4 M20 X 1.5 5P Yamawa TY020OSLEN5","s":"TY020OSLEN5","p":1050000,"r":1050000,"b":"Yamawa","c":[891,895],"i":"p15e46327","g":"mui-taro-la-ht-p4-m20-x-1-5-5p-yamawa-ty020oslen5"},{"id":2235,"n":"Mũi taro LA-HT P5 M20 X 2.5 1.5P Yamawa TY020RTLENA","s":"TY020RTLENA","p":1050000,"r":1050000,"b":"Yamawa","c":[891,895],"i":"pe0e14797","g":"mui-taro-la-ht-p5-m20-x-2-5-1-5p-yamawa-ty020rtlena"},{"id":2234,"n":"Mũi taro LA-HT P5 M20 X 2.5 5P Yamawa TY020RTLEN5","s":"TY020RTLEN5","p":1050000,"r":1050000,"b":"Yamawa","c":[891,895],"i":"pd2a55903","g":"mui-taro-la-ht-p5-m20-x-2-5-5p-yamawa-ty020rtlen5"},{"id":2233,"n":"Mũi taro LA-HT P4 M18 X 1.5 1.5P Yamawa TY018OSLENA","s":"TY018OSLENA","p":830000,"r":830000,"b":"Yamawa","c":[891,895],"i":"p7962e457","g":"mui-taro-la-ht-p4-m18-x-1-5-1-5p-yamawa-ty018oslena"},{"id":2251,"n":"Pa Lăng Xích Kéo Tay NITTO 2 Tấn x 3 Mét","s":"HSC1031","p":1728000,"r":1782000,"b":"Nitto","c":[896,897,898],"i":"pf98c6287","g":"pa-lang-xich-keo-tay-nitto-2-tan-x3-m"},{"id":2259,"n":"Pa lăng xích kéo tay NITTO 3 tấn x 5 Mét","s":"HSC1039","p":2420000,"r":2850000,"b":"Nitto","c":[896,897,898],"i":"pa53ea072","g":"pa-lang-xich-keo-tay-nitto-3-tan-x5-m"},{"id":2284,"n":"Pa Lăng Cáp Điện Trung Quốc CD1-1 Tấn x 18 Mét","s":"HSC1064","p":13556000,"r":13975000,"b":"","c":[896,903,898],"i":"pdb6fafc0","g":"pa-lang-cap-dien-trung-quoc-cd1-1-tan-x-18-met"},{"id":2292,"n":"Pa Lăng Cáp Điện Trung Quốc CD1-3 Tấn x 18 Mét","s":"HSC1072","p":24463000,"r":25220000,"b":"","c":[896,903,898],"i":"pdb6fafc0","g":"pa-lang-cap-dien-trung-quoc-cd1-3-tan-x-18-met"},{"id":2300,"n":"Pa Lăng Xích Điện DHS 2 Tấn x 6 Mét 380V","s":"HSC1080","p":4996000,"r":5150000,"b":"","c":[896,904,898],"i":"paf6a1923","g":"pa-lang-xich-dien-dhs-2-tan-x-6-met-380v"},{"id":2308,"n":"Pa Lăng Xích Điện Treo Cố Định 5TX6M THB05-02S 380V","s":"HSC1088","p":25220000,"r":26000000,"b":"","c":[896,904,898],"i":"pf74b4b2e","g":"pa-lang-xich-dien-treo-co-dinh-5tx6m-thb05-02s-380v"},{"id":2271,"n":"Pa Lăng Xích Lắc Tay NITTO 1.5 Tấn x 1.5 Mét","s":"HSC1051","p":1602000,"r":1652000,"b":"Nitto","c":[900],"i":"p135aaaf9","g":"pa-lang-xich-lac-tay-nitto-1-5-tan-x-1-5-met"},{"id":2279,"n":"Cóc Kẹp Cáp 2 Tấn","s":"HSC1059","p":466000,"r":480000,"b":"","c":[902],"i":"pa5b32fc4","g":"coc-kep-cap-2-tan"},{"id":2252,"n":"Pa Lăng Xích Kéo Tay NITTO 3 Tấn x 3 Mét","s":"HSC1032","p":1969000,"r":2030000,"b":"Nitto","c":[896,897,898],"i":"pa53ea072","g":"pa-lang-xich-keo-tay-nitto-3-tan"},{"id":2260,"n":"Pa lăng xích kéo tay NITTO 5 tấn x 3 Mét","s":"HSC1040","p":3220000,"r":3320000,"b":"Nitto","c":[896,897,898],"i":"pbbcdf86a","g":"pa-lang-xich-keo-tay-nitto-5-tan-x-3-met"},{"id":2285,"n":"Pa Lăng Cáp Điện Trung Quốc CD1-2 Tấn x 6 Mét","s":"HSC1065","p":15006000,"r":15470000,"b":"","c":[896,903,898],"i":"pdb6fafc0","g":"pa-lang-cap-dien-trung-quoc-cd1-2-tan-x-6-met"},{"id":2293,"n":"Pa Lăng Cáp Điện Trung Quốc CD1-5 Tấn x 9 Mét","s":"HSC1073","p":25094000,"r":25870000,"b":"","c":[896,903,898],"i":"pdb6fafc0","g":"pa-lang-cap-dien-trung-quoc-cd1-5-tan-x-9-met"},{"id":240,"n":"Thước Kẹp Điện Tử 150mm Mitutoyo 500-151-30 (0-150mm/0.01mm)","s":"Mitutoyo 500-151-30","p":2530000,"r":2530000,"b":"Mitutoyo","c":[757,758,759],"i":"p4ddb6e68","g":"thuoc-kep-dien-tu-150mm-mitutoyo-500-151-30"}],"cats":[{"id":794,"n":"Ampe Kìm","k":24,"u":792,"g":"ampe-kim"},{"id":863,"n":"Băng Dính & Keo Dán","k":115,"u":0,"g":"bang-dinh-keo-dan"},{"id":864,"n":"Băng Dính, Băng Keo 3M","k":115,"u":863,"g":"bang-dinh-bang-keo-3m"},{"id":865,"n":"Băng Keo 2 Mặt 3M Siêu Dính","k":49,"u":864,"g":"bang-keo-2-mat-3m-sieu-dinh"},{"id":905,"n":"Băng Keo Bảo Vệ Bề Mặt","k":2,"u":864,"g":"bang-keo-bao-ve-be-mat"},{"id":872,"n":"Băng Keo Chống Trượt 3M","k":5,"u":864,"g":"bang-keo-chong-truot-3m"},{"id":866,"n":"Băng Keo Cường Lực 3M","k":32,"u":864,"g":"bang-keo-cuong-luc-3m"},{"id":870,"n":"Băng Keo Điện 3M","k":15,"u":864,"g":"bang-keo-dien-3m"},{"id":916,"n":"Bánh Nỉ, Bánh Vải, Nỉ Đánh Bóng","k":16,"u":1275,"g":"banh-ni-banh-vai-ni-danh-bong"},{"id":783,"n":"Bộ Căn Lá","k":5,"u":784,"g":"bo-can-la"},{"id":820,"n":"Bộ Kìm Đa Năng","k":10,"u":790,"g":"bo-kim-da-nang"},{"id":881,"n":"Bộ Taro","k":8,"u":882,"g":"bo-taro"},{"id":882,"n":"Bộ Taro, Bàn Ren, Tay Quay Taro","k":8,"u":810,"g":"bo-taro-ban-ren-tay-quay-taro"},{"id":852,"n":"Bộ Tua Vít Sửa Điện Thoại, Laptop, Đồng Hồ","k":9,"u":831,"g":"bo-tua-vit-sua-dien-thoai-laptop-dong-ho"},{"id":853,"n":"Bộ Tua Vít, Bộ Đầu Vít Đa Năng","k":27,"u":831,"g":"bo-tua-vit-bo-dau-vit-da-nang"},{"id":940,"n":"Bùi Nhùi","k":11,"u":1275,"g":"bui-nhui"},{"id":868,"n":"Cần Siết Lực Kingtony","k":18,"u":869,"g":"can-siet-luc-kingtony"},{"id":871,"n":"Cần Siết Lực Toptul","k":140,"u":869,"g":"can-siet-luc-toptul"},{"id":1270,"n":"Cờ lê","k":0,"u":1274,"g":"co-le"},{"id":869,"n":"Cờ Lê Lực/ Cần Siết Lực","k":158,"u":1270,"g":"co-le-luc-can-siet-luc"},{"id":874,"n":"Cờ Lê Tự Động","k":76,"u":1270,"g":"co-le-tu-dong"},{"id":875,"n":"Đá mài, Đá cắt","k":90,"u":1275,"g":"da-mai-da-cat"},{"id":801,"n":"Dao Cạo Bavia","k":127,"u":810,"g":"dao-cao-bavia"},{"id":802,"n":"Dao Cạo Bavia Ống Đồng","k":16,"u":801,"g":"dao-cao-bavia-ong-dong"},{"id":770,"n":"Đế Từ","k":7,"u":746,"g":"de-tu"},{"id":755,"n":"Đồng Hồ Đo","k":2,"u":732,"g":"dong-ho-do"},{"id":756,"n":"Đồng Hồ Đo Lỗ","k":1,"u":755,"g":"dong-ho-do-lo"},{"id":746,"n":"Đồng Hồ So","k":56,"u":732,"g":"dong-ho-so"},{"id":768,"n":"Đồng Hồ So Chân Gập","k":15,"u":746,"g":"dong-ho-so-chan-gap"},{"id":769,"n":"Đồng Hồ So Cơ Khí","k":12,"u":746,"g":"dong-ho-so-co-khi"},{"id":747,"n":"Đồng Hồ So Đặc Biệt","k":9,"u":746,"g":"dong-ho-so-dac-biet"},{"id":767,"n":"Đồng Hồ So Điện Tử","k":13,"u":746,"g":"dong-ho-so-dien-tu"},{"id":793,"n":"Đồng Hồ Vạn Năng","k":37,"u":792,"g":"dong-ho-van-nang"},{"id":915,"n":"Dũa Kim Loại","k":34,"u":1275,"g":"dua-kim-loai"},{"id":1274,"n":"Dụng Cụ Cầm Tay","k":726,"u":0,"g":"dung-cu-cam-tay"},{"id":810,"n":"Dụng Cụ Cắt Gọt","k":1002,"u":0,"g":"dung-cu-cat-got"},{"id":787,"n":"Dụng Cụ Đo Chuẩn","k":13,"u":732,"g":"dung-cu-do-chuan"},{"id":732,"n":"Dụng Cụ Đo Cơ Khí","k":258,"u":0,"g":"dung-cu-do-co-khi"},{"id":792,"n":"Dụng Cụ Đo Điện","k":75,"u":0,"g":"dung-cu-do-dien"},{"id":785,"n":"Dưỡng Đo Ren","k":2,"u":784,"g":"duong-do-ren"},{"id":873,"n":"Ê tô","k":24,"u":810,"g":"e-to"},{"id":799,"n":"Giấy Nhám","k":52,"u":1275,"g":"giay-nham"},{"id":909,"n":"Giấy Nhám 3M","k":21,"u":799,"g":"giay-nham-3m"},{"id":907,"n":"Giấy Nhám Deerfos","k":6,"u":799,"g":"giay-nham-deerfos"},{"id":1501,"n":"Giấy Nhám Fujistar","k":3,"u":799,"g":"giay-nham-fujistar"},{"id":800,"n":"Giấy Nhám Kovax","k":10,"u":799,"g":"giay-nham-kovax"},{"id":832,"n":"Giấy Nhám Riken","k":11,"u":799,"g":"giay-nham-riken"},{"id":867,"n":"Keo 3M","k":1,"u":863,"g":"keo-3m"},{"id":825,"n":"Kéo Cắt","k":42,"u":1274,"g":"keo-cat"},{"id":827,"n":"Kéo Cắt Cành","k":11,"u":825,"g":"keo-cat-canh"},{"id":828,"n":"Kéo Cắt Ống Nhựa","k":7,"u":825,"g":"keo-cat-ong-nhua"},{"id":829,"n":"Kéo Cắt Sắt","k":4,"u":825,"g":"keo-cat-sat"},{"id":826,"n":"Kéo Cắt Tôn","k":20,"u":825,"g":"keo-cat-ton"},{"id":790,"n":"Kìm","k":273,"u":1274,"g":"kim"},{"id":798,"n":"Kìm Bấm Cos","k":13,"u":790,"g":"kim-bam-cos"},{"id":822,"n":"Kìm Cách Điện","k":4,"u":790,"g":"kim-cach-dien"},{"id":797,"n":"Kìm Cắt","k":94,"u":790,"g":"kim-cat"},{"id":850,"n":"Kìm Cắt Bulong, Cắt Sắt, Cắt Cáp","k":17,"u":790,"g":"kim-cat-bulong-cat-sat-cat-cap"},{"id":791,"n":"Kìm Cắt Nhựa","k":16,"u":790,"g":"kim-cat-nhua"},{"id":824,"n":"Kìm Chết","k":26,"u":790,"g":"kim-chet"},{"id":821,"n":"Kìm Điện","k":37,"u":790,"g":"kim-dien"},{"id":823,"n":"Kìm Mỏ Nhọn","k":37,"u":790,"g":"kim-mo-nhon"},{"id":851,"n":"Kìm Mỏ Quạ","k":12,"u":790,"g":"kim-mo-qua"},{"id":849,"n":"Kìm Rút Rive","k":15,"u":790,"g":"kim-rut-rive"},{"id":1339,"n":"Lục Giác, Bộ Lục Giác","k":13,"u":1274,"g":"luc-giac-bo-luc-giac"},{"id":879,"n":"Lưỡi Cắt Nhôm","k":19,"u":876,"g":"luoi-cat-nhom"},{"id":876,"n":"Lưỡi Cưa","k":181,"u":810,"g":"luoi-cua"},{"id":878,"n":"Lưỡi Cưa Gỗ","k":72,"u":876,"g":"luoi-cua-go"},{"id":880,"n":"Lưỡi Cưa Kiếm","k":23,"u":876,"g":"luoi-cua-kiem"},{"id":877,"n":"Lưỡi Cưa Lọng","k":46,"u":876,"g":"luoi-cua-long"},{"id":887,"n":"Lưỡi Cưa Sắt","k":7,"u":876,"g":"luoi-cua-sat"},{"id":884,"n":"Lưỡi Cưa Vòng","k":21,"u":876,"g":"luoi-cua-vong"},{"id":886,"n":"Lưỡi Cưa Vòng Amada","k":4,"u":884,"g":"luoi-cua-vong-amada"},{"id":889,"n":"Lưỡi Cưa Vòng Makita","k":13,"u":884,"g":"luoi-cua-vong-makita"},{"id":885,"n":"Lưỡi Cưa Vòng Nachi","k":2,"u":884,"g":"luoi-cua-vong-nachi"},{"id":890,"n":"Lưỡi Cưa Xích","k":6,"u":876,"g":"luoi-cua-xich"},{"id":795,"n":"Máy Đo Điện Trở","k":14,"u":792,"g":"may-do-dien-tro"},{"id":780,"n":"Máy Đo Độ Mặn","k":2,"u":1272,"g":"may-do-do-man"},{"id":777,"n":"Máy Đo PH","k":30,"u":1272,"g":"may-do-ph"},{"id":778,"n":"Máy Đo PH Cầm Tay","k":21,"u":777,"g":"may-do-ph-cam-tay"},{"id":782,"n":"Máy Đo PH Đất","k":2,"u":777,"g":"may-do-ph-dat"},{"id":779,"n":"Máy Đo PH Để Bàn","k":10,"u":777,"g":"may-do-ph-de-ban"},{"id":781,"n":"Máy Đo PH Nước","k":23,"u":777,"g":"may-do-ph-nuoc"},{"id":803,"n":"Mũi Doa Hợp Kim","k":11,"u":810,"g":"mui-doa-hop-kim"},{"id":811,"n":"Mũi Khoan","k":261,"u":810,"g":"mui-khoan"},{"id":806,"n":"Mũi Khoan Bê Tông","k":98,"u":811,"g":"mui-khoan-be-tong"},{"id":1385,"n":"Mũi Khoan Đa Năng","k":12,"u":811,"g":"mui-khoan-da-nang"},{"id":814,"n":"Mũi Khoan Gạch","k":43,"u":811,"g":"mui-khoan-gach"},{"id":815,"n":"Mũi Khoan Gỗ","k":14,"u":811,"g":"mui-khoan-go"},{"id":888,"n":"Mũi Khoan Inox","k":20,"u":819,"g":"mui-khoan-inox"},{"id":813,"n":"Mũi Khoan Kính","k":14,"u":811,"g":"mui-khoan-kinh"},{"id":817,"n":"Mũi Khoan Nachi","k":84,"u":811,"g":"mui-khoan-nachi"},{"id":807,"n":"Mũi Khoan Rút Lõi","k":28,"u":806,"g":"mui-khoan-rut-loi"},{"id":809,"n":"Mũi Khoan Rút Lõi Bê Tông","k":13,"u":807,"g":"mui-khoan-rut-loi-be-tong"},{"id":808,"n":"Mũi Khoan Rút Lõi Tường Gạch","k":15,"u":807,"g":"mui-khoan-rut-loi-tuong-gach"},{"id":818,"n":"Mũi Khoan Sắt","k":73,"u":819,"g":"mui-khoan-sat"},{"id":819,"n":"Mũi Khoan Sắt/ Inox","k":90,"u":811,"g":"mui-khoan-sat-inox"},{"id":812,"n":"Mũi Khoan Tháp","k":10,"u":811,"g":"mui-khoan-thap"},{"id":816,"n":"Mũi Khoan Từ","k":3,"u":811,"g":"mui-khoan-tu"},{"id":804,"n":"Mũi Khoét","k":25,"u":810,"g":"mui-khoet"},{"id":805,"n":"Mũi Khoét Sắt","k":25,"u":804,"g":"mui-khoet-sat"},{"id":914,"n":"Mũi Mài Hợp Kim","k":25,"u":810,"g":"mui-mai-hop-kim"},{"id":906,"n":"Mũi Phay Hợp Kim","k":81,"u":810,"g":"mui-phay-hop-kim"},{"id":1364,"n":"Mũi Ren","k":1,"u":811,"g":"mui-ren"},{"id":891,"n":"Mũi Taro","k":246,"u":810,"g":"mui-taro"},{"id":892,"n":"Mũi Taro Nachi","k":131,"u":891,"g":"mui-taro-nachi"},{"id":893,"n":"Mũi Taro Thẳng","k":52,"u":891,"g":"mui-taro-thang"},{"id":894,"n":"Mũi Taro Xoắn","k":55,"u":891,"g":"mui-taro-xoan"},{"id":895,"n":"Mũi Taro Yamawa","k":115,"u":891,"g":"mui-taro-yamawa"},{"id":1275,"n":"Nhám & Vật tư mài","k":203,"u":0,"g":"nham-vat-tu-mai"},{"id":896,"n":"Pa Lăng","k":47,"u":898,"g":"pa-lang"},{"id":903,"n":"Pa Lăng Cáp Điện","k":14,"u":896,"g":"pa-lang-cap-dien"},{"id":902,"n":"Pa Lăng Lắc Tay Cáp","k":6,"u":896,"g":"pa-lang-lac-tay-cap"},{"id":904,"n":"Pa Lăng Xích Điện","k":14,"u":896,"g":"pa-lang-xich-dien"},{"id":897,"n":"Pa Lăng Xích Kéo Tay","k":19,"u":896,"g":"pa-lang-xich-keo-tay"},{"id":900,"n":"Pa Lăng Xích Lắc Tay","k":11,"u":896,"g":"pa-lang-xich-lac-tay"},{"id":743,"n":"Panme Đo Lỗ","k":13,"u":733,"g":"panme-do-lo"},{"id":1272,"n":"Thiết Bị Đo Môi Trường","k":0,"u":0,"g":"thiet-bi-do-moi-truong"},{"id":784,"n":"Thiết Bị Hiệu Chuẩn – Dưỡng Đo","k":34,"u":732,"g":"thiet-bi-hieu-chuan-duong-do"},{"id":738,"n":"Thước Đo Cơ Khí","k":13,"u":732,"g":"thuoc-do-co-khi"},{"id":739,"n":"Thước Đo Độ Sâu","k":11,"u":738,"g":"thuoc-do-do-sau"},{"id":786,"n":"Thước Đo Mối Hàn","k":18,"u":784,"g":"thuoc-do-moi-han"},{"id":757,"n":"Thước Kẹp","k":56,"u":732,"g":"thuoc-kep"},{"id":763,"n":"Thước Kẹp Cơ Khí","k":20,"u":757,"g":"thuoc-kep-co-khi"},{"id":758,"n":"Thước Kẹp Điện Tử","k":30,"u":757,"g":"thuoc-kep-dien-tu"},{"id":761,"n":"Thước Kẹp Đồng Hồ","k":6,"u":757,"g":"thuoc-kep-dong-ho"},{"id":796,"n":"Thước Kẹp Insize","k":2,"u":757,"g":"thuoc-kep-insize"},{"id":759,"n":"Thước Kẹp Mitutoyo","k":50,"u":757,"g":"thuoc-kep-mitutoyo"},{"id":788,"n":"Thước Lá Thép","k":13,"u":787,"g":"thuoc-la-thep"},{"id":733,"n":"Thước Panme","k":145,"u":732,"g":"thuoc-panme"},{"id":741,"n":"Thước Panme Điện Tử","k":56,"u":733,"g":"thuoc-panme-dien-tu"},{"id":734,"n":"Thước Panme Đo Ngoài","k":109,"u":733,"g":"thuoc-panme-do-ngoai"},{"id":749,"n":"Thước Panme Đo Trong","k":17,"u":733,"g":"thuoc-panme-do-trong"},{"id":855,"n":"Tua vít 4 cạnh, tua vít bake","k":39,"u":831,"g":"tua-vit-4-canh-tua-vit-bake"},{"id":856,"n":"Tua vít cách điện","k":8,"u":831,"g":"tua-vit-cach-dien"},{"id":857,"n":"Tua Vít Chữ T","k":3,"u":831,"g":"tua-vit-chu-t"},{"id":862,"n":"Tua Vít Điện","k":3,"u":831,"g":"tua-vit-dien"},{"id":861,"n":"Tua Vít Đóng, Tô Vít Đóng","k":11,"u":831,"g":"tua-vit-dong-to-vit-dong"},{"id":830,"n":"Tuốc Nơ Vít 2 Cạnh, Tua Vít Dẹp, Tô Vít Dẹt","k":33,"u":831,"g":"tuoc-no-vit-2-canh-tua-vit-dep-to-vit-det"},{"id":859,"n":"Tuốc Nơ Vít 2 Đầu, Tua Vít 2 Đầu, Tô Vít 2 Đầu","k":7,"u":831,"g":"tuoc-no-vit-2-dau-tua-vit-2-dau-to-vit-2-dau"},{"id":858,"n":"Tuốc Nơ Vít Đầu Lục Giác","k":3,"u":831,"g":"tuoc-no-vit-dau-luc-giac"},{"id":860,"n":"Tuốc Nơ Vít Sao, Hoa Thị, Hoa Khế","k":21,"u":831,"g":"tuoc-no-vit-sao-hoa-thi-hoa-khe"},{"id":831,"n":"Tuốc Nơ Vít, Tua Vít, Tô Vít","k":164,"u":1274,"g":"tuoc-no-vit-tua-vit-to-vit"},{"id":898,"n":"Vật Tư Nâng Hạ","k":47,"u":0,"g":"vat-tu-nang-ha"}],"order":{"c1274":[6021,6018,6013,6009,6005,5995,5992,5987,5984,5980,5975,5970],"c1275":[1733,7702,7698,7694,7648,7643,7638,7633,7628,7600,7596,7593],"c732":[416,368,367,366,365,364,363,362,361,360,359,358],"c757":[262,261,260,259,258,257,255,254,253,252,251,250],"c792":[422,437,447,455,463,471,479,487,495,505,424,439],"c863":[1401,2327,2326,2325,2324,2323,2322,2321,2320,2319,2318,2317],"c891":[2244,2243,2242,2241,2240,2239,2238,2237,2236,2235,2234,2233],"c898":[2251,2259,2284,2292,2300,2308,2271,2279,2252,2260,2285,2293],"featured":[240]},"drill":[7767,7766,7765,7759,7757,7755,7753,7752,7751,7749,7714,7117,6658,6647,6596,6590,6580,6573,6562,6557,6552,6548,6543,6539,6533,6526,6512,6508,6502,6497,6491,6472,6466,6455,6447,6441,6433,2467,2466,2465,2464,2462,2460,2459,2456,2455,2454,2453,2451,2450,2449,2448,2447,2446,2445,2444,2443,2442,2441,2440,2439,2438,2437,2436,2435,2434,2433,2432,2431,2430,2429,2428,2427,2426,2425,2424,2423,2422,2421,2420,2419,2418,2417,2416,2415,2414,2413,2412,2409,2408,2407,2406,2405,2404,2403,2402,1978,1977,1976,1975,1974,1973,1972,1971,1970,1969,1968,1967,1959,1958,1957,1956,1955,924,923,779,787,795,803,811,819,831,852,860,868,876,884,820,841,849,896,904,912,920,780,788,796,804,812,824,832,853,861,869,877,885,821,842,889,897,905,913,921,781,789,797,805,813,825,833,854,862,870,878,886,822,843,890,898,906,914,922,782,790,798,806,814,826,834,855,863,871,879,887,823,844,891,899,907,915,783,791,799,807,815,827,835,856,864,872,847,894,902,910,918,778,786,794,802,810,818,830,851,859,867,875,883,840,848,895,903,911,919,779,787,795,803,811,819,831,852,860,868,876,884,820,841,849,896,904,912,920,780,788,796,804,812,824,832,853,861,869,877,885,821,842,889,897,905,913,921],"featured":240,"gallery":["feat0","feat1","feat2"]};
+const P=new Map(D.products.map(p=>[p.id,p]));
+const C=new Map(D.cats.map(c=>[c.id,c]));
+const TOPS=[810,1274,732,1275,863,792,898,1272];
+const kids=id=>D.cats.filter(c=>c.u===id).sort((a,b)=>b.k-a.k);
+const total=c=>c.k||kids(c.id).reduce((s,x)=>s+x.k,0);
+const num=n=>n.toLocaleString('vi-VN');
+const vnd=n=>num(n)+' ₫';
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const $=s=>document.querySelector(s);
+const ico=n=>`<svg class="ico"><use href="#i-${n}"/></svg>`;
+const img=p=>p.i?`img/${p.i}.webp`:'img/logo-square.webp';
+const TOTAL=2529;
+const BRANDS=[['Nachi',207],['3M',139],['Yamawa',100],['Mitutoyo',100],['Kingtony',99],['Jinyingpai',25],['Kapusi',13],['Eight Tools',13],['Noga',11],['Kovax',8]];
+const DRILL=[...new Set(D.drill)].map(id=>P.get(id));
+const DRILL_SUBS=[806,819,814,815,813,1385,812,816];
+const DRILL_SUB_NAME={806:'Bê tông',819:'Sắt, inox',814:'Gạch',815:'Gỗ',813:'Kính',1385:'Đa năng',812:'Tháp',816:'Từ'};
+D.products.forEach(p=>{p._t=norm(p.n+' '+p.s+' '+p.b)});
+
+/* ---------- product card ---------- */
+function priceHtml(p){
+  if(!p.p) return `<span class="price ask">Liên hệ báo giá</span>`;
+  return `<span class="price">${vnd(p.p)}${p.r>p.p?`<span class="was">${vnd(p.r)}</span>`:''}</span>`;
+}
+function card(p){
+  if(OPT.card) return OPT.card(p);
+  const off=p.r>p.p&&p.p?`<span class="off">−${Math.round((1-p.p/p.r)*100)}%</span>`:'';
+  return `<article class="card">
+    <a class="card-media" href="#san-pham" data-pid="${p.id}"><img src="${img(p)}" width="360" height="360" loading="lazy" alt="${esc(p.n)}">${off}</a>
+    <div class="card-body">
+      <span class="card-brand">${esc(p.b||'TPTools')}</span>
+      <a class="card-name" href="#san-pham" data-pid="${p.id}">${esc(p.n)}</a>
+      <span class="card-sku mono">${esc(p.s)}</span>
+      <div class="card-foot"><div>${priceHtml(p)}<span class="stock">Còn hàng</span></div>
+      <button class="add" type="button" data-add="${p.id}" aria-label="Thêm ${esc(p.n)} vào giỏ">${ico('cart')}</button></div>
+    </div></article>`;
+}
+
+/* ---------- header: category bar, mega menu, mobile menu ---------- */
+if($('#catbar'))$('#catbar').innerHTML=TOPS.map(id=>`<li><a href="#danh-muc" data-cat="${id}">${esc(C.get(id).n)}</a></li>`).join('');
+let megaOn=TOPS[0];
+function megaPane(id){
+  const c=C.get(id);
+  return `<h3>${esc(c.n)} <span class="mono" style="font-size:13px;color:var(--ink-3);font-weight:400">${num(total(c))} sản phẩm</span></h3><div class="mega-cols">${
+    kids(id).map(k=>{const g=kids(k.id).slice(0,6);return `<div class="mega-g"><a href="#danh-muc" data-cat="${k.id}"><span>${esc(k.n)}</span><span class="mono">${num(total(k))}</span></a>${g.length?`<ul>${g.map(x=>`<li><a href="#danh-muc" data-cat="${x.id}">${esc(x.n)}</a></li>`).join('')}</ul>`:''}</div>`}).join('')
+  }</div>`;
+}
+function renderMega(){
+  $('#megaTops').innerHTML=TOPS.map(id=>`<button type="button" data-mega="${id}" class="${id===megaOn?'on':''}"><span>${esc(C.get(id).n)}</span><span class="mono">${num(total(C.get(id)))}</span></button>`).join('');
+  $('#megaPane').innerHTML=megaPane(megaOn);
+}
+renderMega();
+const mega=$('#mega'),megaBtn=$('#megaBtn');
+function setMega(open){mega.hidden=!open;megaBtn.setAttribute('aria-expanded',open)}
+megaBtn.addEventListener('click',()=>setMega(mega.hidden));
+$('#megaTops').addEventListener('mouseover',e=>{const b=e.target.closest('[data-mega]');if(b&&+b.dataset.mega!==megaOn){megaOn=+b.dataset.mega;renderMega()}});
+$('#megaTops').addEventListener('click',e=>{const b=e.target.closest('[data-mega]');if(b){megaOn=+b.dataset.mega;renderMega()}});
+$('#menuBody').innerHTML=TOPS.map(id=>{const c=C.get(id);return `<details class="m-acc"><summary><span>${esc(c.n)}</span><span class="mono">${num(total(c))}</span></summary><ul>${kids(id).map(k=>`<li><a href="#danh-muc" data-cat="${k.id}"><span>${esc(k.n)}</span><span class="mono">${num(total(k))}</span></a></li>`).join('')}</ul></details>`}).join('');
+
+/* ---------- home ---------- */
+document.querySelectorAll('[data-total]').forEach(e=>e.textContent=num(TOTAL));
+if($('#scaleNums'))$('#scaleNums').innerHTML=Array.from({length:40},(_,i)=>`<li>${i*10}</li>`).join('');
+$('#homeCats').innerHTML=TOPS.map(id=>{const c=C.get(id);return `<div class="cat">
+  <a class="cat-img" href="#danh-muc" data-cat="${id}"><img src="img/cat-${id}.webp" width="480" height="240" loading="lazy" alt=""></a>
+  <div class="cat-body"><div class="cat-title"><a href="#danh-muc" data-cat="${id}">${esc(c.n)}</a><span class="mono">${num(total(c))}</span></div>
+  <ul>${kids(id).slice(0,4).map(k=>`<li><a href="#danh-muc" data-cat="${k.id}">${esc(k.n)}</a></li>`).join('')}</ul></div></div>`}).join('');
+$('#homeBrands').innerHTML=BRANDS.map(([n,k])=>`<a href="#danh-muc" data-brand="${esc(n)}"><b>${esc(n)}</b><span class="mono">${k}</span></a>`).join('');
+const TABS=[['drill','Mũi khoan',811],['c891','Mũi taro',891],['c1275','Nhám, vật tư mài',1275],['c1274','Dụng cụ cầm tay',1274],['c732','Đo cơ khí',732],['c863','Băng keo 3M',863],['c792','Đo điện',792],['c898','Nâng hạ',898]];
+let tabOn='drill';
+function renderTabs(){
+  $('#homeTabs').innerHTML=TABS.map(([k,l])=>`<button class="tab" role="tab" type="button" aria-selected="${k===tabOn}" data-tab="${k}">${l}</button>`).join('');
+  const t=TABS.find(x=>x[0]===tabOn);
+  const ids=tabOn==='drill'?DRILL.slice(0,OPT.tabCount||10).map(p=>p.id):D.order[tabOn].slice(0,OPT.tabCount||10);
+  $('#homeGrid').innerHTML=ids.map(id=>card(P.get(id))).join('');
+  $('#tabAll').textContent=`Xem tất cả ${num(total(C.get(t[2])))} sản phẩm`;
+  if(OPT.onTabs) OPT.onTabs();
+}
+renderTabs();
+$('#homeTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tabOn=b.dataset.tab;renderTabs()}});
+$('#quoteForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const list=$('#qq-list').value.trim(),phone=$('#qq-phone').value.trim(),note=$('#qq-note');
+  note.hidden=false;
+  if(!list||!phone){note.className='form-note err';note.textContent=!list?'Nhập ít nhất một mã hàng để TPTools báo giá.':'Nhập số điện thoại hoặc Zalo để nhận báo giá.';return}
+  const n=list.split(/\n+/).filter(s=>s.trim()).length;
+  note.className='form-note';
+  note.textContent=`Bản mẫu đã nhận ${n} dòng mã nhưng chưa gửi đi đâu. Trên website thật, yêu cầu này chuyển về trang Báo giá nhanh của TPTools.`;
+});
+
+/* ---------- catalogue ---------- */
+const DIA=[['d1','Đến 3 mm',d=>d<=3],['d2','Trên 3 đến 6 mm',d=>d>3&&d<=6],['d3','Trên 6 đến 10 mm',d=>d>6&&d<=10],['d4','Trên 10 đến 13 mm',d=>d>10&&d<=13],['d5','Trên 13 đến 25 mm',d=>d>13&&d<=25],['d6','Trên 25 mm',d=>d>25]];
+const PRICE=[['p1','Dưới 50.000 ₫',v=>v<5e4],['p2','50.000 – 200.000 ₫',v=>v>=5e4&&v<2e5],['p3','200.000 – 500.000 ₫',v=>v>=2e5&&v<5e5],['p4','500.000 – 1.000.000 ₫',v=>v>=5e5&&v<1e6],['p5','Từ 1.000.000 ₫',v=>v>=1e6]];
+const S={q:'',sub:0,brand:new Set(),dia:new Set(),price:new Set(),sale:false,sort:'pop',view:'grid',shown:24};
+const source=()=>S.q?D.products.filter(p=>norm(S.q).split(/\s+/).every(t=>p._t.includes(t))):DRILL;
+function pass(p,skip){
+  if(skip!=='sub'&&S.sub&&!p.c.includes(S.sub)) return false;
+  if(skip!=='brand'&&S.brand.size&&!S.brand.has(p.b)) return false;
+  if(skip!=='dia'&&S.dia.size&&!(p.d&&DIA.some(r=>S.dia.has(r[0])&&r[2](p.d)))) return false;
+  if(skip!=='price'&&S.price.size&&!(p.p&&PRICE.some(r=>S.price.has(r[0])&&r[2](p.p)))) return false;
+  if(skip!=='sale'&&S.sale&&!(p.r>p.p&&p.p)) return false;
+  return true;
+}
+function opt(group,val,label,count,checked){
+  return `<label class="opt${count?'':' zero'}"><input type="checkbox" id="f-${group}-${esc(String(val)).replace(/\s+/g,'-')}" data-f="${group}" value="${esc(val)}" ${checked?'checked':''} ${!count&&!checked?'disabled':''}><span>${esc(label)}</span><span class="mono">${count}</span></label>`;
+}
+function renderFacets(){
+  const src=source();
+  const bBase=src.filter(p=>pass(p,'brand')),dBase=src.filter(p=>pass(p,'dia')),pBase=src.filter(p=>pass(p,'price')),sBase=src.filter(p=>pass(p,'sale'));
+  const brands=[...new Set(src.map(p=>p.b).filter(Boolean))].map(b=>[b,bBase.filter(p=>p.b===b).length]).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const hasDia=src.some(p=>p.d);
+  $('#facets').innerHTML=
+    `<div class="fgroup"><h3>Thương hiệu</h3>${brands.map(([b,k])=>opt('brand',b,b,k,S.brand.has(b))).join('')}</div>`+
+    (hasDia?`<div class="fgroup"><h3>Đường kính mũi</h3><small>Đọc từ tên sản phẩm, ${src.filter(p=>p.d).length}/${src.length} mã có số liệu</small>${DIA.map(r=>opt('dia',r[0],r[1],dBase.filter(p=>p.d&&r[2](p.d)).length,S.dia.has(r[0]))).join('')}</div>`:'')+
+    `<div class="fgroup"><h3>Khoảng giá</h3>${PRICE.map(r=>opt('price',r[0],r[1],pBase.filter(p=>p.p&&r[2](p.p)).length,S.price.has(r[0]))).join('')}</div>`+
+    `<div class="fgroup"><h3>Khuyến mãi</h3>${opt('sale','1','Đang giảm giá',sBase.filter(p=>p.r>p.p&&p.p).length,S.sale)}</div>`;
+}
+function sorted(list){
+  const a=[...list];
+  if(S.sort==='asc') a.sort((x,y)=>(x.p||1e12)-(y.p||1e12));
+  else if(S.sort==='desc') a.sort((x,y)=>y.p-x.p);
+  else if(S.sort==='dia') a.sort((x,y)=>(x.d||1e9)-(y.d||1e9));
+  else if(S.sort==='name') a.sort((x,y)=>x.n.localeCompare(y.n,'vi',{numeric:true}));
+  return a;
+}
+function renderCat(){
+  const src=source();
+  const search=!!S.q;
+  $('#catTitle').textContent=search?`Kết quả cho “${S.q}”`:'Mũi khoan';
+  $('#catDesc').hidden=search;$('#catNote').hidden=search;
+  $('#catCrumbs').innerHTML=search?`<li><a href="#trang-chu">Trang chủ</a></li><li>Tìm kiếm</li>`:`<li><a href="#trang-chu">Trang chủ</a></li><li><a href="#danh-muc">Dụng cụ cắt gọt</a></li><li>Mũi khoan</li>`;
+  const subBase=src.filter(p=>pass(p,'sub'));
+  $('#subChips').hidden=search;
+  $('#subChips').innerHTML=`<button class="chip" type="button" data-sub="0" aria-pressed="${!S.sub}">Tất cả <span class="mono">${subBase.length}</span></button>`+DRILL_SUBS.map(id=>`<button class="chip" type="button" data-sub="${id}" aria-pressed="${S.sub===id}">${DRILL_SUB_NAME[id]} <span class="mono">${subBase.filter(p=>p.c.includes(id)).length}</span></button>`).join('');
+  renderFacets();
+  const list=sorted(src.filter(p=>pass(p)));
+  $('#resultCount').innerHTML=`<b>${list.length}</b> sản phẩm`;
+  $('#filtersApply').textContent=`Xem ${list.length} sản phẩm`;
+  const act=[];
+  S.brand.forEach(b=>act.push(['brand',b,b]));
+  S.dia.forEach(k=>act.push(['dia',k,'Ø '+DIA.find(r=>r[0]===k)[1].toLowerCase()]));
+  S.price.forEach(k=>act.push(['price',k,PRICE.find(r=>r[0]===k)[1]]));
+  if(S.sale) act.push(['sale','1','Đang giảm giá']);
+  const ac=$('#activeChips');ac.hidden=!act.length;
+  ac.innerHTML=act.map(([g,v,l])=>`<button type="button" data-unf="${g}" data-val="${esc(v)}">${esc(l)} ${ico('x').replace('class="ico"','class="ico" style="width:14px;height:14px"')}</button>`).join('')+`<button class="clear" type="button" data-clear>Xóa tất cả</button>`;
+  const fb=$('#filterBadge');fb.hidden=!act.length;fb.textContent=act.length;
+  const shown=list.slice(0,S.shown);
+  if(!list.length){
+    $('#results').innerHTML=`<div class="empty"><b>Không có sản phẩm khớp bộ lọc</b>Bỏ bớt điều kiện lọc, hoặc gửi mã cần tìm qua Zalo 086 557 3883 để TPTools kiểm tra kho.</div>`;
+  }else if(S.view==='grid'){
+    $('#results').innerHTML=`<div class="grid">${shown.map(card).join('')}</div>`;
+  }else{
+    $('#results').innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>Mã hàng</th><th>Tên sản phẩm</th><th>Thương hiệu</th><th class="num">Ø mm</th><th class="num">Giá</th><th></th></tr></thead><tbody>${shown.map(p=>`<tr>
+      <td><img src="${img(p)}" width="40" height="40" loading="lazy" alt=""></td>
+      <td class="mono">${esc(p.s)}</td><td><a href="#san-pham" data-pid="${p.id}">${esc(p.n)}</a></td><td>${esc(p.b)}</td>
+      <td class="num mono">${p.d?String(p.d).replace('.',','):'–'}</td><td class="num">${priceHtml(p)}</td>
+      <td><button class="add" type="button" data-add="${p.id}" aria-label="Thêm ${esc(p.n)} vào giỏ">${ico('cart')}</button></td></tr>`).join('')}</tbody></table></div>`;
+  }
+  $('#more').innerHTML=list.length>S.shown?`<span>Đang xem ${shown.length} / ${list.length}</span><button class="btn btn-line" type="button" id="moreBtn">Xem thêm ${Math.min(24,list.length-S.shown)} sản phẩm</button>`:(list.length?`<span>Đã hiển thị đủ ${list.length} sản phẩm</span>`:'');
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
+}
+$('#catDesc').textContent='Mũi khoan sắt, inox, bê tông, gạch, kính, gỗ và mũi khoan tháp từ Nachi, Unika, Kapusi, Asaki, TOTAL. Lọc theo vật liệu gia công, thương hiệu và đường kính, hoặc chuyển sang bảng tra mã để đặt nhiều size cùng lúc.';
+function clearFilters(){S.sub=0;S.brand.clear();S.dia.clear();S.price.clear();S.sale=false;S.shown=24}
+$('#v-cat').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.f){const g=t.dataset.f;if(g==='sale')S.sale=t.checked;else t.checked?S[g].add(t.value):S[g].delete(t.value);S.shown=24;renderCat()}
+  if(t.id==='sort'){S.sort=t.value;renderCat()}
+});
+$('#v-cat').addEventListener('click',e=>{
+  const sub=e.target.closest('[data-sub]');if(sub){S.sub=+sub.dataset.sub;S.shown=24;renderCat();return}
+  const v=e.target.closest('[data-view]');if(v){S.view=v.dataset.view;renderCat();return}
+  const u=e.target.closest('[data-unf]');if(u){const g=u.dataset.unf;if(g==='sale')S.sale=false;else S[g].delete(u.dataset.val);renderCat();return}
+  if(e.target.closest('[data-clear]')){clearFilters();renderCat();return}
+  if(e.target.closest('#moreBtn')){S.shown+=24;renderCat()}
+});
+
+/* ---------- product page ---------- */
+const FEAT={
+  origin:'Nhật Bản',pack:'1 cái / hộp',
+  key:[['Dải đo','0 – 150 mm'],['Vạch chia','0,01 mm'],['Độ chính xác','± 0,02 mm'],['Cổng dữ liệu','SPC'],['Pin','SR44'],['Bảo hành','12 tháng']],
+  spec:[['Thương hiệu','Mitutoyo'],['Xuất xứ','Nhật Bản'],['Loại thước','Thước kẹp điện tử'],['Dải đo','0 – 150 mm'],['Vạch chia','0,01 mm'],['Độ chính xác','± 0,02 mm'],['Hệ đơn vị','Mét'],['Pin','SR44'],['Cổng ra dữ liệu','SPC'],['Chiều dài tổng (L)','233 mm'],['Hàm đo ngoài (D)','40 mm'],['Hàm đo trong (A)','16,5 mm'],['Bảo hành','12 tháng'],['Đóng gói','1 cái / hộp']],
+  desc:['Thước kẹp điện tử Mitutoyo 500-151-30 đo đường kính ngoài, đường kính trong, bậc và độ sâu, dùng phổ biến trong cơ khí và gia công kim loại.','Thân thước bằng hợp kim cứng, chống gỉ và mài mòn. Hàm kẹp chắc, trượt mượt. Màn hình LCD hiển thị kết quả ngay, có nút ON/OFF và ZERO/ABS.','Cổng SPC cho phép nối cáp với máy tính để truyền và lưu dữ liệu đo.'],
+  use:['Đo kích thước ngoài (OD)','Đo kích thước trong (ID)','Đo bậc (step)','Đo độ sâu (depth)','Kiểm tra chi tiết trong gia công cơ khí, ô tô, phòng thí nghiệm, đào tạo thực hành']
+};
+let pid=D.featured,pdQty=1,DESC=null;
+fetch('data/desc.json').then(r=>r.ok?r.json():[]).then(a=>{DESC=new Map(a.map(x=>[x.id,x.t]));if(!$('#v-pd').hidden)renderPd()}).catch(()=>{DESC=new Map()});
+const ASSURE=['1 đổi 1 khi lỗi nhà sản xuất, sai mã hàng','Bảo hành chính hãng','Tặng miễn phí nếu sản phẩm không chính hãng','Hỗ trợ kỹ thuật trọn đời'];
+function leafCat(p){const cs=p.c.map(id=>C.get(id)).filter(Boolean);return cs.find(c=>!cs.some(o=>o.u===c.id))||cs[0]}
+function trail(c){const t=[];while(c){t.unshift(c);c=C.get(c.u)}return t}
+function renderPd(){
+  const p=P.get(pid),f=p.id===D.featured?FEAT:null;
+  const lc=leafCat(p),tr=lc?trail(lc):[];
+  const gal=f?D.gallery.map(g=>`img/${g}.webp`):[img(p)];
+  const spec=f?f.spec:[['Mã hàng',p.s],['Thương hiệu',p.b||'–'],['Nhóm sản phẩm',lc?lc.n:'–']].concat(p.d?[['Đường kính',String(p.d).replace('.',',')+' mm']]:[]);
+  const descT=f?f.desc:(DESC&&DESC.get(p.id)?[DESC.get(p.id)]:['Mô tả chi tiết của sản phẩm này có trên website hiện tại và sẽ được chuyển sang khi dựng giao diện thật.']);
+  const relIds=(f?D.order.c757:D.products.filter(x=>lc&&x.c.includes(lc.id)).map(x=>x.id)).filter(id=>id!==p.id).slice(0,5);
+  $('#pdRoot').innerHTML=`
+  <ol class="crumbs"><li><a href="#trang-chu">Trang chủ</a></li>${tr.map(c=>`<li><a href="#danh-muc" data-cat="${c.id}">${esc(c.n)}</a></li>`).join('')}<li>${esc(p.s)}</li></ol>
+  <div class="pd">
+    <div>
+      <div class="gal-main"><img id="galMain" src="${gal[0]}" width="900" height="900" alt="${esc(p.n)}"></div>
+      ${gal.length>1?`<div class="gal-thumbs">${gal.map((g,i)=>`<button type="button" data-gal="${g}" aria-pressed="${i===0}" aria-label="Ảnh ${i+1}"><img src="${g}" width="72" height="72" alt=""></button>`).join('')}</div>`:''}
+    </div>
+    <div>
+      <span class="pd-brand">${esc(p.b||'TPTools')}</span>
+      <h1>${esc(p.n)}</h1>
+      <div class="pd-meta">
+        <span>Mã hàng <b class="mono" id="skuText">${esc(p.s)}</b><button class="copy" type="button" id="copySku">Sao chép</button></span>
+        ${f?`<span>Xuất xứ <b>${f.origin}</b></span><span>Đóng gói <b>${f.pack}</b></span>`:''}
+        <span class="stock">Còn hàng</span>
+      </div>
+      ${f?`<dl class="keyspec">${f.key.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`:'<div style="height:16px"></div>'}
+      <div class="buy">
+        <div>${p.p?`<span class="price">${vnd(p.p)}</span>${p.r>p.p?`<span class="was">${vnd(p.r)}</span>`:''}`:`<span class="price ask" style="font-size:22px">Liên hệ báo giá</span>`}
+        <p class="buy-note">Giá có thể thay đổi theo thời điểm và theo chính sách của hãng. Đơn số lượng có giá tốt hơn.</p></div>
+        <div class="buy-row">
+          <div class="qty"><button type="button" data-q="-1" aria-label="Giảm số lượng">${ico('minus')}</button><label class="sr" for="pdQty">Số lượng</label><input id="pdQty" type="number" min="1" value="${pdQty}" inputmode="numeric"><button type="button" data-q="1" aria-label="Tăng số lượng">${ico('plus')}</button></div>
+          <button class="btn btn-primary" type="button" id="pdAdd">${ico('cart')}Thêm vào giỏ</button>
+        </div>
+        <div class="buy-alt">
+          <button class="btn btn-line" type="button" data-quote>${ico('quote')}Xin báo giá số lượng</button>
+          <a class="btn btn-zalo" href="https://zalo.me/0865573883" target="_blank" rel="noopener">${ico('chat')}Chat Zalo nhận giá</a>
+        </div>
+        <p class="buy-tel">Hotline mua hàng và kỹ thuật <b>086 557 3883</b>, T2 – T7, 8:00 – 17:30</p>
+      </div>
+      <ul class="assure">${ASSURE.map(t=>`<li>${ico('check')}<span>${t}</span></li>`).join('')}</ul>
+    </div>
+  </div>
+  <nav class="pd-nav" aria-label="Nội dung sản phẩm"><a href="#" data-jump="pd-spec">Thông số kỹ thuật</a><a href="#" data-jump="pd-desc">Mô tả</a>${f?'<a href="#" data-jump="pd-use">Ứng dụng</a>':''}<a href="#" data-jump="pd-rel">Sản phẩm cùng nhóm</a></nav>
+  <div class="pd-cols">
+    <section class="pd-sec"><h2 id="pd-spec">Thông số kỹ thuật</h2>
+      <table class="spec"><tbody>${spec.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table>
+      ${f?'':'<p class="spec-note">Sản phẩm này chưa có bảng thông số riêng trong dữ liệu hiện tại. Gọi hoặc nhắn Zalo 086 557 3883 để nhận tài liệu kỹ thuật.</p>'}
+    </section>
+    <div>
+      <section class="pd-sec"><h2 id="pd-desc">Mô tả</h2>${descT.map(t=>`<p>${esc(t)}</p>`).join('')}</section>
+      ${f?`<section class="pd-sec"><h2 id="pd-use">Ứng dụng</h2><ul class="dots">${f.use.map(t=>`<li>${t}</li>`).join('')}</ul></section>`:''}
+    </div>
+  </div>
+  ${relIds.length?`<section class="pd-sec" style="margin-top:36px"><h2 id="pd-rel">Sản phẩm cùng nhóm</h2><div class="grid grid-5 rel">${relIds.map(id=>card(P.get(id))).join('')}</div></section>`:''}`;
+  $('#mBuyText').textContent=p.p?`Thêm vào giỏ · ${vnd(p.p)}`:'Thêm vào giỏ';
+  if(OPT.onPd) OPT.onPd(p);
+}
+$('#v-pd').addEventListener('click',e=>{
+  const g=e.target.closest('[data-gal]');if(g){$('#galMain').src=g.dataset.gal;document.querySelectorAll('[data-gal]').forEach(b=>b.setAttribute('aria-pressed',b===g));return}
+  const q=e.target.closest('[data-q]');if(q){pdQty=Math.max(1,pdQty+(+q.dataset.q));$('#pdQty').value=pdQty;return}
+  if(e.target.closest('#pdAdd')){addToCart(pid,pdQty,$('#galMain'));return}
+  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();const el=document.getElementById(j.dataset.jump);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.closest('#copySku')){const b=$('#copySku'),t=$('#skuText');
+    const done=()=>{b.textContent='Đã sao chép';setTimeout(()=>b.textContent='Sao chép',1600)};
+    const sel=()=>{const r=document.createRange();r.selectNodeContents(t);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Đã chọn mã'};
+    try{navigator.clipboard.writeText(t.textContent).then(done,sel)}catch(_){sel()}}
+});
+$('#v-pd').addEventListener('change',e=>{if(e.target.id==='pdQty'){pdQty=Math.max(1,parseInt(e.target.value)||1);e.target.value=pdQty}});
+$('#mBuy').addEventListener('click',()=>addToCart(pid,pdQty));
+
+/* ---------- cart ---------- */
+const cart=new Map();
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400)}
+function addToCart(id,q=1,src){cart.set(id,(cart.get(id)||0)+q);renderCart();if(OPT.onAdd)OPT.onAdd(id,src);const p=P.get(id);toast(`Đã thêm ${q} × ${p.s||p.n} vào giỏ`)}
+function renderCart(){
+  const n=[...cart.values()].reduce((a,b)=>a+b,0);
+  document.querySelectorAll('[data-cart-count]').forEach(e=>e.textContent=n);
+  document.querySelectorAll('[data-cart-badge]').forEach(e=>{e.textContent=n;e.hidden=!n});
+  if(!cart.size){
+    $('#cartBody').innerHTML=`<div class="empty" style="margin-top:12px"><b>Giỏ hàng đang trống</b>Thêm sản phẩm từ danh mục, hoặc gửi danh sách mã để nhận báo giá số lượng.</div>`;
+    $('#cartFoot').innerHTML=`<a class="btn btn-primary" href="#danh-muc" data-close="cart">Xem sản phẩm</a>`;return;
+  }
+  let sum=0,ask=0;
+  $('#cartBody').innerHTML=[...cart].map(([id,q])=>{const p=P.get(id);sum+=p.p*q;if(!p.p)ask++;return `<div class="line">
+    <img src="${img(p)}" width="56" height="56" alt="">
+    <div><div class="line-n">${esc(p.n)}</div><div class="line-s mono">${esc(p.s)}</div>
+      <div class="qty"><button type="button" data-cq="${id}" data-d="-1" aria-label="Giảm">${ico('minus')}</button><input id="cq-${id}" type="number" min="1" value="${q}" data-cqi="${id}" aria-label="Số lượng"><button type="button" data-cq="${id}" data-d="1" aria-label="Tăng">${ico('plus')}</button></div></div>
+    <div>${p.p?`<span class="price">${vnd(p.p*q)}</span>`:`<span class="price ask">Báo giá</span>`}<button class="rm" type="button" data-rm="${id}">Xóa</button></div></div>`}).join('');
+  $('#cartFoot').innerHTML=`<div class="sum"><span>Tạm tính${ask?` (chưa gồm ${ask} mã cần báo giá)`:''}</span><span class="price">${vnd(sum)}</span></div>
+    <button class="btn btn-primary" type="button" data-proto="Bản mẫu chưa nối thanh toán. Trên website thật, bước này chuyển sang trang đặt hàng WooCommerce hiện có.">Đặt hàng</button>
+    <button class="btn btn-line" type="button" data-proto="Bản mẫu chưa gửi đi đâu. Trên website thật, danh sách này chuyển về trang Báo giá nhanh.">Xin báo giá số lượng cho giỏ này</button>
+    <p class="form-note" id="cartNote" hidden></p>`;
+}
+renderCart();
+$('#cart').addEventListener('click',e=>{
+  const b=e.target.closest('[data-cq]');if(b){const id=+b.dataset.cq;cart.set(id,Math.max(1,cart.get(id)+(+b.dataset.d)));renderCart();return}
+  const r=e.target.closest('[data-rm]');if(r){cart.delete(+r.dataset.rm);renderCart();return}
+  const p=e.target.closest('[data-proto]');if(p){const n=$('#cartNote');n.hidden=false;n.textContent=p.dataset.proto}
+});
+$('#cart').addEventListener('change',e=>{const i=e.target.dataset.cqi;if(i){cart.set(+i,Math.max(1,parseInt(e.target.value)||1));renderCart()}});
+
+/* ---------- overlays ---------- */
+const scrim=$('#scrim');
+function openPanel(name){closePanels();const el=document.getElementById(name);if(name==='filters')el.classList.add('open');else el.hidden=false;scrim.hidden=false;const x=el.querySelector('.x');if(x)x.focus()}
+function closePanels(){['cart','menu'].forEach(n=>document.getElementById(n).hidden=true);$('#filters').classList.remove('open');scrim.hidden=true}
+scrim.addEventListener('click',closePanels);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePanels();setMega(false);$('#suggest').hidden=true}});
+
+/* ---------- search ---------- */
+const qEl=$('#q'),sg=$('#suggest');
+function find(q){const ts=norm(q).split(/\s+/).filter(Boolean);return ts.length?D.products.filter(p=>ts.every(t=>p._t.includes(t))):[]}
+qEl.addEventListener('input',()=>{
+  const q=qEl.value.trim();if(q.length<2){sg.hidden=true;return}
+  const r=find(q);
+  sg.innerHTML=r.length?r.slice(0,6).map(p=>`<a href="#san-pham" data-pid="${p.id}"><img src="${img(p)}" width="44" height="44" alt=""><div style="min-width:0"><div class="sg-n">${esc(p.n)}</div><div class="sg-s mono">${esc(p.s)}</div></div>${p.p?`<span class="sg-p">${vnd(p.p)}</span>`:'<span class="sg-s">Liên hệ</span>'}</a>`).join('')+`<button class="sg-all" type="submit" form="searchForm">Xem tất cả ${r.length} kết quả cho “${esc(q)}”</button>`
+    :`<div class="sg-none">Chưa thấy “${esc(q)}” trong ${D.products.length} sản phẩm của bản mẫu. Thử mã ngắn hơn, ví dụ L550, 500-151, Unika.</div>`;
+  sg.hidden=false;
+});
+$('#searchForm').addEventListener('submit',e=>{e.preventDefault();const q=qEl.value.trim();if(!q)return;clearFilters();S.q=q;sg.hidden=true;qEl.blur();go('cat',true)});
+
+if(matchMedia('(max-width:860px)').matches) qEl.placeholder='Tìm tên, mã hàng, thương hiệu';
+
+/* ---------- global clicks + router ---------- */
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#search')) sg.hidden=true;
+  if(!e.target.closest('#mega')&&!e.target.closest('#megaBtn')) setMega(false);
+  const o=e.target.closest('[data-open]');if(o){openPanel(o.dataset.open);return}
+  const c=e.target.closest('[data-close]');if(c){closePanels()}
+  const a=e.target.closest('[data-add]');if(a){e.preventDefault();addToCart(+a.dataset.add,1,a);return}
+  const pl=e.target.closest('[data-pid]');if(pl){pid=+pl.dataset.pid;pdQty=1;sg.hidden=true;qEl.value='';closePanels();if(location.hash==='#san-pham'){show('pd')}return}
+  const cl=e.target.closest('[data-cat],[data-brand]');if(cl){clearFilters();S.q='';qEl.value='';const id=+cl.dataset.cat;if(DRILL_SUBS.includes(id))S.sub=id;if(cl.dataset.brand&&DRILL.some(p=>p.b===cl.dataset.brand))S.brand.add(cl.dataset.brand);setMega(false);closePanels();if(location.hash==='#danh-muc'){show('cat')}return}
+  const qt=e.target.closest('[data-quote]');if(qt){closePanels();location.hash='#trang-chu';show('home',false);setTimeout(()=>{$('#quoteForm').scrollIntoView({behavior:'smooth',block:'center'});$('#qq-list').focus({preventScroll:true})},60);return}
+  const h=e.target.closest('a[href="#danh-muc"]');if(h&&!e.target.closest('.crumbs')&&S.q){S.q='';qEl.value='';clearFilters();if(location.hash==='#danh-muc')show('cat')}
+});
+const setHeadH=()=>document.documentElement.style.setProperty('--head-h',$('#head').offsetHeight+'px');
+setHeadH();addEventListener('resize',setHeadH);
+const VIEWS={home:'trang-chu',cat:'danh-muc',pd:'san-pham'};
+function show(v,top=true){
+  for(const k in VIEWS) document.getElementById('v-'+k).hidden=k!==v;
+  document.querySelectorAll('[data-nav]').forEach(a=>a.dataset.nav===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('#catbar a').forEach(a=>a.classList.toggle('on',v==='cat'&&!S.q&&+a.dataset.cat===810));
+  $('#mbar').classList.toggle('buying',v==='pd');
+  if(v==='cat') renderCat();
+  if(v==='pd') renderPd();
+  if(top) window.scrollTo(0,0);
+  if(OPT.onShow) OPT.onShow(v);
+}
+function go(v,force){const h='#'+VIEWS[v];if(location.hash!==h)location.hash=h;else if(force)show(v)}
+function route(){const h=location.hash.slice(1);const v=Object.keys(VIEWS).find(k=>VIEWS[k]===h)||'home';show(v)}
+addEventListener('hashchange',route);
+route();
+
+/* ---------- shared motion: hero entrance, word-highlight, search keys ---------- */
+const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var FX={hooks:[],refresh(){this.hooks.forEach(f=>f())}};
+function splitWords(el,mask){
+  let i=0;
+  (function walk(n){
+    [...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){
+        const f=document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t=>{
+          if(!t) return;
+          if(/^\s+$/.test(t)){f.append(' ');return}
+          const w=document.createElement('span');w.className='w';
+          if(mask){const s=document.createElement('span');s.textContent=t;w.style.setProperty('--i',Math.min(i,8));w.append(s)}else w.textContent=t;
+          i++;f.append(w);
+        });
+        c.replaceWith(f);
+      }else if(c.nodeType===1) walk(c);
+    });
+  })(el);
+}
+(function enter(){
+  const hero=document.querySelector('[data-enter]');
+  if(!hero||REDUCED||$('#v-home').hidden) return;
+  const h=hero.querySelector('h1'),orig=h.innerHTML;
+  splitWords(h,true);hero.classList.add('is-entering');
+  setTimeout(()=>{hero.classList.remove('is-entering');h.innerHTML=orig},1500);
+})();
+document.querySelectorAll('.wh').forEach(el=>{
+  if(REDUCED) return;
+  splitWords(el,false);
+  const ws=[...el.querySelectorAll('.w')];el.classList.add('live');
+  let raf=0;
+  const upd=()=>{raf=0;const r=el.getBoundingClientRect();if(!r.height)return;const vh=innerHeight;
+    const p=Math.min(1,Math.max(0,(vh*.88-r.top)/(r.height+vh*.42)));const n=Math.round(p*ws.length);
+    ws.forEach((w,i)=>w.classList.toggle('on',i<n))};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+  addEventListener('resize',upd);FX.hooks.push(upd);upd();
+});
+document.addEventListener('keydown',e=>{
+  const inField=/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if(e.key==='/'&&!inField&&!e.metaKey&&!e.ctrlKey){e.preventDefault();qEl.focus();return}
+  if(e.key!=='ArrowDown'&&e.key!=='ArrowUp') return;
+  const items=[...sg.querySelectorAll('a,button')];if(sg.hidden||!items.length) return;
+  const i=items.indexOf(document.activeElement);
+  if(document.activeElement===qEl&&e.key==='ArrowDown'){e.preventDefault();items[0].focus()}
+  else if(i>=0){e.preventDefault();const n=i+(e.key==='ArrowDown'?1:-1);(n<0?qEl:items[Math.min(n,items.length-1)]).focus()}
+});
+document.querySelectorAll('.cat').forEach(c=>{c.classList.add('lift');c.querySelector('.cat-img').classList.add('zoom')});
+/* quick search chips in the hero */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-search]');if(b){qEl.value=b.dataset.search;$('#searchForm').requestSubmit()}});
+/* quick view */
+const qv=$('#qv');
+function closeQv(){qv.hidden=true}
+function openQv(id){
+  const p=P.get(id);
+  $('#qvPanel').innerHTML=`<button class="x" type="button" data-qv-close aria-label="Đóng xem nhanh">${ico('x')}</button>
+    <div class="qv-img"><img src="${img(p)}" width="360" height="360" alt="${esc(p.n)}"></div>
+    <div class="qv-body"><span class="card-brand">${esc(p.b||'TPTools')}</span><h2>${esc(p.n)}</h2>
+      <span class="card-sku mono">Mã hàng ${esc(p.s)}</span>
+      <div>${p.p?`<span class="price">${vnd(p.p)}</span>${p.r>p.p?`<span class="was">${vnd(p.r)}</span>`:''}`:`<span class="price ask">Liên hệ báo giá</span>`}</div>
+      <span class="stock">Còn hàng</span>
+      <div class="qv-actions"><button class="btn btn-primary" type="button" data-qv-add="${p.id}">${ico('cart')}Thêm vào giỏ</button>
+      <a class="btn btn-line" href="#san-pham" data-pid="${p.id}" data-qv-close>Xem đầy đủ thông số</a></div></div>`;
+  qv.hidden=false;$('#qvPanel .x').focus();
+}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-qv]');if(o){openQv(+o.dataset.qv);return}
+  const a=e.target.closest('[data-qv-add]');if(a){addToCart(+a.dataset.qvAdd,1,a);setTimeout(closeQv,650);return}
+  if(e.target===qv||e.target.closest('[data-qv-close]')) closeQv();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeQv()});
+/* photo-chapters: scrubbed to the scrollbar inside its own section; still under reduced motion or on a short screen */
+(function(){
+  const sec=$('#chapters');if(!sec||REDUCED||innerHeight<600) return;
+  sec.classList.add('live');
+  const items=[...sec.querySelectorAll('.ch')],track=sec.querySelector('.ch-track'),stage=sec.querySelector('.ch-list');
+  let raf=0;
+  const upd=()=>{raf=0;const tr=track.getBoundingClientRect();if(!tr.height)return;
+    const top=parseFloat(getComputedStyle(stage).top)||0,span=tr.height-stage.offsetHeight;
+    const y=Math.min(span,Math.max(0,top-tr.top)),p=span>0?y/span*(items.length-1):0;
+    items.forEach((el,i)=>el.style.setProperty('--p',i?Math.min(1,Math.max(0,p-(i-1))).toFixed(3):1))};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+  addEventListener('resize',upd);FX.hooks.push(upd);upd();
+})();
+/* back to top */
+const toTop=$('#toTop');
+addEventListener('scroll',()=>{toTop.hidden=scrollY<900},{passive:true});
+toTop.addEventListener('click',()=>scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}));
+OPT.onShow($('#v-home').hidden?'':'home');
+/* ----- B1: bento categories, hero search, steps pinned beside one frame ----- */
+$('#homeCats').innerHTML=TOPS.map((id,i)=>{const c=C.get(id),big=i<2;return `<a class="b1-cat lift${big?' big':''}" href="#danh-muc" data-cat="${id}"><span class="b1-cat-img zoom"><img src="img/cat-${id}.webp" width="480" height="240" loading="lazy" alt=""></span><span class="b1-cat-t"><b>${esc(c.n)}</b><small>${num(total(c))} sản phẩm</small>${big?`<span class="b1-sub">${kids(id).slice(0,4).map(k=>esc(k.n)).join(' · ')}</span>`:''}</span></a>`}).join('');
+(function(){
+  const f=$('#heroSearch'),inp=$('#hq'),box=$('#hsg');if(!f) return;
+  inp.addEventListener('input',()=>{
+    const q=inp.value.trim();if(q.length<2){box.hidden=true;return}
+    const r=find(q);
+    box.innerHTML=r.length?r.slice(0,5).map(p=>`<a href="#san-pham" data-pid="${p.id}"><img src="${img(p)}" width="44" height="44" alt=""><div style="min-width:0"><div class="sg-n">${esc(p.n)}</div><div class="sg-s mono">${esc(p.s)}</div></div>${p.p?`<span class="sg-p">${vnd(p.p)}</span>`:'<span class="sg-s">Liên hệ</span>'}</a>`).join('')+`<button class="sg-all" type="submit">Xem tất cả ${r.length} kết quả cho “${esc(q)}”</button>`
+      :`<div class="sg-none">Chưa thấy “${esc(q)}”. Thử mã ngắn hơn, ví dụ L550, 500-151, Unika.</div>`;
+    box.hidden=false;
+  });
+  f.addEventListener('submit',e=>{e.preventDefault();const q=inp.value.trim();if(!q) return;box.hidden=true;qEl.value=q;$('#searchForm').requestSubmit()});
+  document.addEventListener('click',e=>{if(!e.target.closest('#heroSearch'))box.hidden=true});
+})();
+(function(){
+  const sec=$('#pinned');if(!sec) return;
+  const steps=[...sec.querySelectorAll('.pc-step')],imgs=[...sec.querySelectorAll('.pc-frame img')];
+  const set=i=>{steps.forEach((s,k)=>s.classList.toggle('on',k===i));imgs.forEach((m,k)=>m.classList.toggle('on',k===i))};
+  let raf=0;
+  const upd=()=>{raf=0;if(!sec.offsetHeight) return;const mid=innerHeight*.5;let best=0,bd=1e9;
+    steps.forEach((s,k)=>{const r=s.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=k}});set(best)};
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
+  steps.forEach((s,k)=>s.addEventListener('focusin',()=>set(k)));
+  FX.hooks.push(upd);upd();
+})();
+</script>
+
+</body>
+</html>
