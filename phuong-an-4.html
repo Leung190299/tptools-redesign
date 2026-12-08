@@ -659,7 +659,7 @@ img{display:block;height:auto}
 .tab-ind{background:var(--brand)}
 .tab[aria-selected="true"],.chip[aria-pressed="true"],.seg button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
 .sec-head a,.copy,.active .clear,.chapters.live .ch-text a,.steps li::before{color:var(--price)}
-/* ===== Option B1: the photograph fills the hero, search is the first action; steps pinned beside one frame ===== */
+/* ===== Option B1: the photograph fills the hero, search is the first action; công đoạn list beside one frame (as option 3) ===== */
 :root{--head-a:rgba(128,0,32,.9);--head-b:rgba(92,0,23,.55);--head-dim:#dfaab6}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--head-a:rgba(92,0,23,.92);--head-b:rgba(69,0,17,.6);--head-dim:#cf9aa6}}
 :root[data-theme="dark"]{--head-a:rgba(92,0,23,.92);--head-b:rgba(69,0,17,.6);--head-dim:#cf9aa6}
@@ -693,18 +693,19 @@ img{display:block;height:auto}
 .b1-cat.big .b1-cat-t{border-top:0;border-left:1px solid var(--line);align-content:center;padding:20px 22px;gap:6px}
 .b1-cat.big .b1-cat-t b{font-size:24px}
 .b1-sub{font-size:13.5px;color:var(--ink-2);margin-top:6px}
-.pc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:48px;align-items:start}
-.pc-step{padding:28px 0 28px 24px;border-left:3px solid var(--line);min-height:min(40vh,320px);display:grid;align-content:center;justify-items:start;gap:8px;transition:border-color .2s var(--ease)}
-.pc-step>img{display:none}
-.pc-step .ch-num{color:var(--ink-3)}
-.pc-step h3{font:700 25px/1.2 var(--f-display);color:var(--ink-2);transition:color .2s var(--ease)}
-.pc-step p{color:var(--ink-2);max-width:42ch}
-.pc-step a{font-weight:600;color:var(--price);margin-top:4px}
-.pc-step.on{border-left-color:var(--brand)}
-.pc-step.on h3{color:var(--ink)}
-.pc-frame{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--head-h,112px) + 24px);height:min(calc(100vh - var(--head-h,112px) - 72px),560px);min-height:320px;border-radius:18px;overflow:hidden;background:var(--head)}
-.pc-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s var(--ease)}
-.pc-frame img:first-child,.pc-frame img.on{opacity:1}
+.pk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:stretch}
+.pk-list{display:grid;gap:10px;align-content:start}
+.pk-row{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.pk-row.on{border-color:var(--brand);box-shadow:var(--shadow)}
+.pk-row button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:16px 20px 2px;font:700 19px/1.3 var(--f-display);min-height:48px}
+.pk-row .ch-num{color:var(--ink-3)}
+.pk-row.on .ch-num{color:var(--price)}
+.pk-body{padding:0 20px 16px calc(20px + 2ch + 14px)}
+.pk-body p{color:var(--ink-2);font-size:14.5px}
+.pk-body a{display:inline-block;margin-top:8px;font-weight:600;font-size:14.5px;color:var(--price)}
+.pk-frame{position:relative;border-radius:20px;overflow:hidden;min-height:420px;background:var(--head)}
+.pk-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s var(--ease)}
+.pk-frame img.on{opacity:1}
 .b1-band{background:linear-gradient(135deg,var(--head) 0%,var(--head-2) 100%);border:0}
 .b1-band .wh,.b1-band .wh.live .w.on,.b1-band h2,.b1-band .steps b{color:var(--head-ink)}
 .b1-band .wh.live .w{color:var(--head-dim)}
@@ -726,13 +727,10 @@ img{display:block;height:auto}
   .b1-cat.big .b1-cat-t{padding:12px 14px}
   .b1-cat.big .b1-cat-t b{font-size:18px}
   .b1-sub{display:none}
-  .pc{grid-template-columns:minmax(0,1fr);gap:0}
-  .pc-frame{display:none}
-  .pc-step{min-height:0;border-left:0;padding:0 0 28px}
-  .pc-step>img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin-bottom:6px}
-  .pc-step h3{color:var(--ink);font-size:21px}
+  .pk{grid-template-columns:minmax(0,1fr);gap:14px}
+  .pk-frame{order:-1;min-height:0;aspect-ratio:16/10}
 }
-@media (prefers-reduced-motion:reduce){.pc-frame img{transition:none}}
+@media (prefers-reduced-motion:reduce){.pk-frame img{transition:none}}
 
 /* ===== Option C (phương án 4): phương án 2 làm nền, sửa theo 11 góp ý của khách ===== */
 /* 1. banner: một ảnh lớn, hai ảnh nhỏ xếp dọc */
@@ -741,11 +739,26 @@ img{display:block;height:auto}
 .c-main{grid-row:1/3;position:relative;isolation:isolate;border-radius:18px;overflow:hidden;display:flex;align-items:center}
 .c-main-in{padding:36px 44px;max-width:660px}
 .c-main h1{font-size:clamp(30px,3.5vw,48px);max-width:14ch;margin:12px 0 14px}
-.c-main .hero-lead{max-width:44ch}
+.c-main .hero-lead{max-width:32ch}
 .c-side{position:relative;isolation:isolate;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;background:var(--head);color:var(--head-ink)}
 .c-side img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .c-side::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--head-2) 0%,var(--head-b) 52%,transparent 88%)}
 .c-side:hover img{transform:scale(1.03)}
+/* banner scrim: the photograph has to stay readable. Default = thin burgundy; data-tone="light" on .c-ban = white */
+.c-ban{--head-mute:#f8dfe5;--sc-a:rgba(69,0,17,.88);--sc-b:rgba(80,0,20,.7);--sc-c:rgba(92,0,23,.3)}
+.c-main .b1-bg::after{background:linear-gradient(90deg,var(--sc-a) 0%,var(--sc-b) 30%,var(--sc-c) 52%,transparent 72%)}
+.c-side::after{background:linear-gradient(0deg,var(--sc-a) 0%,var(--sc-c) 50%,transparent 76%)}
+.c-main h1,.c-main .hero-lead,.c-main .eyebrow,.c-side-t{text-shadow:0 1px 14px rgba(40,0,10,.5)}
+.c-ban[data-tone="light"]{--sc:255,255,255;--head-ink:var(--ink);--head-mute:var(--ink-2);--head-accent:var(--price);--head-line:var(--line-2)}
+.c-ban[data-tone="light"] .c-main .b1-bg::after{background:linear-gradient(90deg,rgb(var(--sc)) 0%,rgba(var(--sc),.94) 30%,rgba(var(--sc),.62) 50%,rgba(var(--sc),0) 72%)}
+.c-ban[data-tone="light"] .c-side::after{background:linear-gradient(0deg,rgb(var(--sc)) 0%,rgba(var(--sc),.92) 36%,rgba(var(--sc),0) 72%)}
+.c-ban[data-tone="light"] :is(h1,.hero-lead,.eyebrow,.c-side-t){text-shadow:none}
+.c-ban[data-tone="light"] :is(.c-main,.c-side){box-shadow:inset 0 0 0 1px var(--line)}
+.c-ban[data-tone="light"] .hero .btn-primary{background:var(--brand);color:var(--on-brand)}
+.c-ban[data-tone="light"] .hero .btn-primary:hover{background:var(--brand-hover)}
+.c-ban[data-tone="light"] .btn-ghost{background:rgba(var(--sc),.7)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .c-ban[data-tone="light"]{--sc:22,18,20}}
+:root[data-theme="dark"] .c-ban[data-tone="light"]{--sc:22,18,20}
 .c-side-t{padding:18px 20px;display:grid;gap:3px;justify-items:start}
 .c-side small{font:500 11.5px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--head-mute)}
 .c-side b{font:700 21px/1.2 var(--f-display)}
@@ -844,6 +857,9 @@ img{display:block;height:auto}
   .c-ban-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;height:auto;gap:10px}
   .c-main{grid-column:1/-1;grid-row:auto;min-height:360px;border-radius:14px}
   .c-main-in{padding:28px 20px}
+  .c-main .hero-lead{max-width:none}
+  .c-main .b1-bg::after{background:linear-gradient(180deg,rgba(69,0,17,.8) 0%,rgba(69,0,17,.52) 100%)}
+  .c-ban[data-tone="light"] .c-main .b1-bg::after{background:linear-gradient(180deg,rgba(var(--sc),.93) 0%,rgba(var(--sc),.78) 100%)}
   .c-side{min-height:150px;border-radius:14px}
   .c-side-t{padding:12px}
   .c-side b{font-size:16.5px}
@@ -1000,21 +1016,21 @@ img{display:block;height:auto}
     </div>
   </section>
 
-  <section class="sec pinned" id="pinned">
+  <section class="sec peek" id="peek">
     <div class="wrap">
       <div class="sec-head"><h2>Chọn dụng cụ theo công đoạn</h2></div>
-      <div class="pc">
-        <ol class="pc-list">
-          <li class="pc-step"><img src="img/hero-b.webp" width="800" height="500" loading="lazy" alt="Dao phay ngón đang gia công khối thép">
-            <span class="ch-num">01 / 04</span><h3>Gia công và cắt gọt</h3><p>Khoan, phay, tạo lỗ và gia công chi tiết theo yêu cầu kỹ thuật.</p><a class="draw" href="#danh-muc" data-cat="810">Xem dụng cụ cắt gọt</a></li>
-          <li class="pc-step"><img src="img/ch-tao-ren.webp" width="800" height="500" loading="lazy" alt="Mũi taro đang tạo ren trong trên tấm thép nhiều lỗ">
-            <span class="ch-num">02 / 04</span><h3>Tạo ren và gia công lỗ</h3><p>Tạo ren trong, hoàn thiện lỗ cho chi tiết cần độ chính xác.</p><a class="draw" href="#danh-muc" data-cat="891">Xem mũi taro</a></li>
-          <li class="pc-step"><img src="img/ch-be-mat.webp" width="800" height="500" loading="lazy" alt="Máy mài cầm tay với đĩa nhám xếp đang mài bề mặt thép">
-            <span class="ch-num">03 / 04</span><h3>Hoàn thiện bề mặt</h3><p>Mài nhẵn, xử lý vết xước, làm sạch bề mặt sau gia công.</p><a class="draw" href="#danh-muc" data-cat="1275">Xem nhám và vật tư mài</a></li>
-          <li class="pc-step"><img src="img/ch-do-luong.webp" width="800" height="500" loading="lazy" alt="Thước kẹp điện tử đang đo đường kính chi tiết tiện">
-            <span class="ch-num">04 / 04</span><h3>Đo lường và kiểm tra</h3><p>Kiểm tra kích thước, dung sai, kiểm soát chất lượng chi tiết.</p><a class="draw" href="#danh-muc" data-cat="732">Xem dụng cụ đo cơ khí</a></li>
+      <div class="pk">
+        <ol class="pk-list">
+          <li class="pk-row on"><button type="button" aria-pressed="true"><span class="ch-num">01</span><span>Gia công và cắt gọt</span></button>
+            <div class="pk-body"><p>Khoan, phay, tạo lỗ và gia công chi tiết theo yêu cầu kỹ thuật.</p><a class="draw" href="#danh-muc" data-cat="810">Xem dụng cụ cắt gọt</a></div></li>
+          <li class="pk-row"><button type="button" aria-pressed="false"><span class="ch-num">02</span><span>Tạo ren và gia công lỗ</span></button>
+            <div class="pk-body"><p>Tạo ren trong, hoàn thiện lỗ cho chi tiết cần độ chính xác.</p><a class="draw" href="#danh-muc" data-cat="891">Xem mũi taro</a></div></li>
+          <li class="pk-row"><button type="button" aria-pressed="false"><span class="ch-num">03</span><span>Hoàn thiện bề mặt</span></button>
+            <div class="pk-body"><p>Mài nhẵn, xử lý vết xước, làm sạch bề mặt sau gia công.</p><a class="draw" href="#danh-muc" data-cat="1275">Xem nhám và vật tư mài</a></div></li>
+          <li class="pk-row"><button type="button" aria-pressed="false"><span class="ch-num">04</span><span>Đo lường và kiểm tra</span></button>
+            <div class="pk-body"><p>Kiểm tra kích thước, dung sai, kiểm soát chất lượng chi tiết.</p><a class="draw" href="#danh-muc" data-cat="732">Xem dụng cụ đo cơ khí</a></div></li>
         </ol>
-        <div class="pc-frame"><img src="img/hero-b.webp" width="1600" height="900" loading="lazy" alt="Dao phay ngón đang gia công khối thép"><img src="img/ch-tao-ren.webp" width="1600" height="900" loading="lazy" alt="Mũi taro đang tạo ren trong trên tấm thép nhiều lỗ"><img src="img/ch-be-mat.webp" width="1600" height="900" loading="lazy" alt="Máy mài cầm tay với đĩa nhám xếp đang mài bề mặt thép"><img src="img/ch-do-luong.webp" width="1600" height="900" loading="lazy" alt="Thước kẹp điện tử đang đo đường kính chi tiết tiện"></div>
+        <div class="pk-frame"><img class="on" src="img/hero-b.webp" width="1600" height="900" loading="lazy" alt="Dao phay ngón đang gia công khối thép"><img src="img/ch-tao-ren.webp" width="1600" height="900" loading="lazy" alt="Mũi taro đang tạo ren trong trên tấm thép nhiều lỗ"><img src="img/ch-be-mat.webp" width="1600" height="900" loading="lazy" alt="Máy mài cầm tay với đĩa nhám xếp đang mài bề mặt thép"><img src="img/ch-do-luong.webp" width="1600" height="900" loading="lazy" alt="Thước kẹp điện tử đang đo đường kính chi tiết tiện"></div>
       </div>
     </div>
   </section>
@@ -1229,6 +1245,7 @@ img{display:block;height:auto}
 <script>
 var OPT={};
 /* ----- C: nội dung lấy từ tptoolsvn.com (mục khách hàng và câu hỏi thường gặp của trang sản phẩm) ----- */
+if(/[?&]banner=trang\b/.test(location.search)) document.querySelector('.c-ban').dataset.tone='light';
 const ARROW='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>';
 const REVIEWS=[
   ['Công ty tự động hóa An Khang','Trưởng bộ phận kỹ thuật','Bắc Ninh','Thiết bị đáp ứng tốt yêu cầu vận hành, thông số rõ ràng, đội ngũ tư vấn hỗ trợ nhanh chóng.'],
@@ -1745,7 +1762,7 @@ const toTop=$('#toTop');
 addEventListener('scroll',()=>{toTop.hidden=scrollY<900},{passive:true});
 toTop.addEventListener('click',()=>scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}));
 OPT.onShow($('#v-home').hidden?'':'home');
-/* ----- B1: bento categories, hero search, steps pinned beside one frame ----- */
+/* ----- B1: bento categories; the công đoạn list swaps its photograph on hover, tap or focus (as option 3) ----- */
 $('#homeCats').innerHTML=TOPS.map((id,i)=>{const c=C.get(id),big=i<2;return `<a class="b1-cat lift${big?' big':''}" href="#danh-muc" data-cat="${id}"><span class="b1-cat-img zoom"><img src="img/cat-${id}.webp" width="480" height="240" loading="lazy" alt=""></span><span class="b1-cat-t"><b>${esc(c.n)}</b><small>${num(total(c))} sản phẩm</small>${big?`<span class="b1-sub">${kids(id).slice(0,4).map(k=>esc(k.n)).join(' · ')}</span>`:''}</span></a>`}).join('');
 (function(){
   const f=$('#heroSearch'),inp=$('#hq'),box=$('#hsg');if(!f) return;
@@ -1760,15 +1777,11 @@ $('#homeCats').innerHTML=TOPS.map((id,i)=>{const c=C.get(id),big=i<2;return `<a 
   document.addEventListener('click',e=>{if(!e.target.closest('#heroSearch'))box.hidden=true});
 })();
 (function(){
-  const sec=$('#pinned');if(!sec) return;
-  const steps=[...sec.querySelectorAll('.pc-step')],imgs=[...sec.querySelectorAll('.pc-frame img')];
-  const set=i=>{steps.forEach((s,k)=>s.classList.toggle('on',k===i));imgs.forEach((m,k)=>m.classList.toggle('on',k===i))};
-  let raf=0;
-  const upd=()=>{raf=0;if(!sec.offsetHeight) return;const mid=innerHeight*.5;let best=0,bd=1e9;
-    steps.forEach((s,k)=>{const r=s.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-mid);if(d<bd){bd=d;best=k}});set(best)};
-  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});
-  steps.forEach((s,k)=>s.addEventListener('focusin',()=>set(k)));
-  FX.hooks.push(upd);upd();
+  const sec=$('#peek');if(!sec) return;
+  const rows=[...sec.querySelectorAll('.pk-row')],imgs=[...sec.querySelectorAll('.pk-frame img')];
+  const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const set=i=>{rows.forEach((r,k)=>{r.classList.toggle('on',k===i);r.querySelector('button').setAttribute('aria-pressed',k===i)});imgs.forEach((m,k)=>m.classList.toggle('on',k===i))};
+  rows.forEach((r,k)=>{r.querySelector('button').addEventListener('click',()=>set(k));r.addEventListener('focusin',()=>set(k));if(fine)r.addEventListener('mouseenter',()=>set(k))});
 })();
 /* ----- C: khách hàng tin tưởng ở trang chủ ----- */
 $('#homeReviews').innerHTML=revHtml();
