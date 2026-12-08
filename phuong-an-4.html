@@ -805,6 +805,27 @@ img{display:block;height:auto}
 .c-rev figcaption{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:2px}
 .c-rev figcaption b{font-weight:600}
 .c-rev figcaption span{font-size:13px;color:var(--ink-3)}
+.c-slot{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--surface-2);border:1.5px dashed var(--line-2);color:var(--ink-3);font:500 12px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
+.c-slot .ico{width:18px;height:18px}
+.c-rev{overflow:hidden}
+.c-rev-img{order:-1;margin:-22px -22px 8px;aspect-ratio:2/1;border-width:0 0 1.5px}
+#homeBrands{gap:12px;background:none;border:0;border-radius:0;overflow:visible}
+#homeBrands a{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;padding:12px;min-height:0;border:1px solid var(--line);border-radius:var(--r);text-align:center}
+#homeBrands a:hover{background:var(--surface);border-color:var(--brand)}
+#homeBrands b{font-size:15px;font-weight:600}
+.c-logo{height:72px;border-radius:calc(var(--r) - 2px)}
+/* the quote band now closes the home page: it meets the footer with a hairline instead of a pale strip */
+.b1-band{margin-bottom:-36px}
+.foot{border-top:1px solid var(--head-line)}
+/* Zalo and hotline: a vertical pair at the right edge, desktop only (the phone already has both in its bottom bar) */
+.c-float{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:45;display:grid;gap:12px;justify-items:end}
+.c-fl{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px var(--surface),var(--shadow);font:700 13px/1 var(--f-display);transition:transform .15s var(--ease)}
+.c-fl:hover{transform:translateY(-2px)}
+.c-fl .ico{width:22px;height:22px}
+.c-fl-zalo{background:var(--zalo);color:var(--on-zalo)}
+.c-fl-tel{background:var(--brand);color:var(--on-brand)}
+.c-fl i{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);white-space:nowrap;font:600 13.5px/1 var(--f-body);font-style:normal;background:var(--ink);color:var(--bg);padding:9px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .15s var(--ease)}
+.c-fl:hover i,.c-fl:focus-visible i{opacity:1}
 .c-trust{margin-top:16px;text-align:center;color:var(--ink-2)}
 .c-trust b{color:var(--ink)}
 
@@ -816,13 +837,18 @@ img{display:block;height:auto}
 .c-map:hover span{text-decoration:underline}
 .c-map-c{display:block;margin-top:6px;font-size:11.5px;opacity:.8}
 .foot dt{white-space:nowrap}
-.b1-band+.sec,.b1-band+.sec[hidden]+.sec{padding-top:40px}
 
 /* 7. dải gửi danh sách mã: câu dẫn gọn trong 2 dòng trên máy tính */
 .b1-band .wh{font-size:clamp(23px,2.85vw,36px);max-width:none}
 
 /* 8. trang chi tiết: câu hỏi thường gặp */
 .c-block{margin-top:36px}
+/* the spec table is short (about a dozen cells) and the description runs long: roughly 1/3 to 2/3 */
+.pd-cols{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:40px}
+.pd-cols>div .pd-sec p{max-width:none;font-size:15.5px;line-height:1.7}
+.pd-cols .spec th{width:44%}
+@media (max-width:1100px){.pd-cols{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px}}
+@media (max-width:860px){.pd-cols{grid-template-columns:minmax(0,1fr)}}
 .c-faq-list{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden}
 .c-faq-list details+details{border-top:1px solid var(--line)}
 .c-faq-list summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:54px;padding:12px 18px;font-weight:600;cursor:pointer;list-style:none}
@@ -881,6 +907,12 @@ img{display:block;height:auto}
   .c-stats b{font-size:28px}
   .c-reviews{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
   .c-rev{flex:0 0 84%;scroll-snap-align:center}
+  .c-float{display:none}
+  #homeBrands{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #homeBrands a{padding:8px;gap:8px}
+  #homeBrands b{font-size:13px}
+  .c-logo{height:52px}
+  .c-logo span{display:none}
   .foot-in{grid-template-columns:minmax(0,1fr)}
   .pd>div:last-child{padding:16px;border-radius:14px}
   .pd .buy .price{font-size:30px}
@@ -889,7 +921,7 @@ img{display:block;height:auto}
   .c-meta{grid-template-columns:minmax(0,1fr)}
   .c-meta>div{grid-template-columns:86px minmax(0,1fr);align-items:center;gap:10px}
 }
-@media (prefers-reduced-motion:reduce){.c-side img,.c-go .ico,.sec-head a .ico,.c-faq-list summary::after{transition:none}}
+@media (prefers-reduced-motion:reduce){.c-fl,.c-fl i,.c-side img,.c-go .ico,.sec-head a .ico,.c-faq-list summary::after{transition:none}}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
@@ -1084,6 +1116,18 @@ img{display:block;height:auto}
     </div>
   </section>
 
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head"><h2>Bảng giá và hướng dẫn</h2></div>
+      <div class="posts">
+        <a href="https://tptoolsvn.com/bang-gia-mui-doa-hop-kim/" target="_blank" rel="noopener"><span>Bảng giá mũi doa hợp kim TPTools</span><time datetime="2023-06-28">28/06/2023</time></a>
+        <a href="https://tptoolsvn.com/taro-yamawa/" target="_blank" rel="noopener"><span>Bảng giá mũi taro, bàn ren Yamawa</span><time datetime="2023-06-09">09/06/2023</time></a>
+        <a href="https://tptoolsvn.com/7-cau-hoi-can-biet-khi-dung-keo-502/" target="_blank" rel="noopener"><span>7 câu hỏi cần biết khi dùng keo 502</span><time datetime="2023-02-01">01/02/2023</time></a>
+        <a href="https://tptoolsvn.com/keo-502-dan-go/" target="_blank" rel="noopener"><span>Keo 502 dán gỗ được không? Giá ra sao</span><time datetime="2023-01-31">31/01/2023</time></a>
+      </div>
+    </div>
+  </section>
+
   <section class="b2b b1-band">
     <div class="wrap">
       <p class="wh b-state">Gửi danh sách mã hàng một lần. TPTools báo giá qua Zalo, giao toàn quốc, kèm hóa đơn VAT và CO, CQ theo sản phẩm.</p>
@@ -1109,26 +1153,6 @@ img{display:block;height:auto}
           <button class="btn btn-primary btn-block" type="submit">Gửi yêu cầu báo giá</button>
           <p class="form-note" id="qq-note" hidden></p>
         </form>
-      </div>
-    </div>
-  </section>
-
-
-  <section class="sec" id="recentSec" hidden>
-    <div class="wrap">
-      <div class="sec-head"><h2>Sản phẩm vừa xem</h2></div>
-      <div class="grid grid-5 rel" id="recentGrid"></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="wrap">
-      <div class="sec-head"><h2>Bảng giá và hướng dẫn</h2></div>
-      <div class="posts">
-        <a href="https://tptoolsvn.com/bang-gia-mui-doa-hop-kim/" target="_blank" rel="noopener"><span>Bảng giá mũi doa hợp kim TPTools</span><time datetime="2023-06-28">28/06/2023</time></a>
-        <a href="https://tptoolsvn.com/taro-yamawa/" target="_blank" rel="noopener"><span>Bảng giá mũi taro, bàn ren Yamawa</span><time datetime="2023-06-09">09/06/2023</time></a>
-        <a href="https://tptoolsvn.com/7-cau-hoi-can-biet-khi-dung-keo-502/" target="_blank" rel="noopener"><span>7 câu hỏi cần biết khi dùng keo 502</span><time datetime="2023-02-01">01/02/2023</time></a>
-        <a href="https://tptoolsvn.com/keo-502-dan-go/" target="_blank" rel="noopener"><span>Keo 502 dán gỗ được không? Giá ra sao</span><time datetime="2023-01-31">31/01/2023</time></a>
       </div>
     </div>
   </section>
@@ -1216,6 +1240,10 @@ img{display:block;height:auto}
 </footer>
 
 <div class="qv" id="qv" hidden role="dialog" aria-modal="true" aria-label="Xem nhanh sản phẩm"><div class="qv-panel" id="qvPanel"></div></div>
+<div class="c-float">
+  <a class="c-fl c-fl-zalo" href="https://zalo.me/0865573883" target="_blank" rel="noopener" aria-label="Nhắn Zalo 086 557 3883">Zalo<i aria-hidden="true">Nhắn Zalo 086 557 3883</i></a>
+  <a class="c-fl c-fl-tel" href="tel:0865573883" aria-label="Gọi hotline 086 557 3883"><svg class="ico"><use href="#i-phone"/></svg><i aria-hidden="true">Hotline 086 557 3883</i></a>
+</div>
 <button class="totop" id="toTop" type="button" aria-label="Lên đầu trang" hidden><svg class="ico"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
 
 <!-- mobile bottom bar -->
@@ -1255,7 +1283,8 @@ const REVIEWS=[
   ['Công ty Thịnh Phát','Giám đốc kỹ thuật','Quảng Ninh','Mũi khoan và dụng cụ gia công hoạt động ổn định, đáp ứng tốt yêu cầu sản xuất. Dịch vụ hậu mãi tốt.'],
   ['Công ty TMDV Kỹ thuật Việt Tân','Giám sát chất lượng','TP. Hồ Chí Minh','Mũi taro Yamawa bền, tạo ren đẹp, bền bỉ. Nhân viên tư vấn hỗ trợ nhanh chóng.']
 ];
-const revHtml=()=>REVIEWS.map(([co,role,place,t])=>`<figure class="c-rev"><blockquote>${t}</blockquote><figcaption><b>${co}</b><span>${role?role+' · ':''}${place}</span></figcaption></figure>`).join('');
+const IMG_IC='<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>';
+const revHtml=photo=>REVIEWS.map(([co,role,place,t])=>`<figure class="c-rev">${photo?`<div class="c-slot c-rev-img">${IMG_IC}<span>Ảnh khách hàng</span></div>`:''}<blockquote>${t}</blockquote><figcaption><b>${co}</b><span>${role?role+' · ':''}${place}</span></figcaption></figure>`).join('');
 const FAQ=[
   ['Sản phẩm có xuất VAT không?','Có. TPTools hỗ trợ xuất hóa đơn VAT điện tử cho mọi đơn hàng, nhanh chóng và đúng quy định.'],
   ['Thời gian giao hàng là bao lâu?','Nội thành Hà Nội, TP. Hồ Chí Minh, Đà Nẵng giao trong ngày. Các tỉnh khác 1 đến 3 ngày làm việc.'],
@@ -1324,12 +1353,8 @@ OPT.onAdd=(id,src)=>{
   f.style.transform=`translate(${b.left+b.width/2-a.left-a.width*s/2}px,${b.top+b.height/2-a.top-a.height*s/2}px) scale(${s})`;f.style.opacity='.35';
   setTimeout(()=>{f.remove();bump()},620);
 };
-/* recently viewed: kept in this browser only */
-const RECENT_KEY='tp-recent';
-const recentGet=()=>{try{return JSON.parse(localStorage.getItem(RECENT_KEY)||'[]').filter(id=>P.has(id))}catch(_){return []}};
-OPT.onPd=p=>{try{localStorage.setItem(RECENT_KEY,JSON.stringify([p.id,...recentGet().filter(id=>id!==p.id)].slice(0,5)))}catch(_){};pdExtras(p)};
+OPT.onPd=p=>pdExtras(p);
 OPT.onShow=v=>{
-  if(v==='home'){const ids=recentGet();$('#recentSec').hidden=!ids.length;$('#recentGrid').innerHTML=ids.map(id=>card(P.get(id))).join('')}
   if(FX) FX.refresh();
 };
 
@@ -1784,7 +1809,8 @@ $('#homeCats').innerHTML=TOPS.map((id,i)=>{const c=C.get(id),big=i<2;return `<a 
   rows.forEach((r,k)=>{r.querySelector('button').addEventListener('click',()=>set(k));r.addEventListener('focusin',()=>set(k));if(fine)r.addEventListener('mouseenter',()=>set(k))});
 })();
 /* ----- C: khách hàng tin tưởng ở trang chủ ----- */
-$('#homeReviews').innerHTML=revHtml();
+$('#homeReviews').innerHTML=revHtml(true);
+$('#homeBrands').innerHTML=BRANDS.map(([n])=>`<a href="#danh-muc" data-brand="${esc(n)}"><span class="c-slot c-logo">${IMG_IC}<span>Logo</span></span><b>${esc(n)}</b></a>`).join('');
 </script>
 
 </body>
